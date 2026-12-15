@@ -1,0 +1,11 @@
+sources:
+  - AredeSans.designspace
+  - AredeSans-Italic.designspace
+familyName: Arede Sans
+axisOrder:
+  - wght
+buildVariable: true
+buildStatic: false
+buildOTF: false
+buildWebfont: false
+autohintTTF: false

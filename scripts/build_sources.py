@@ -23,6 +23,7 @@ from arede_sans.contours import bbox, translate, ellipse, rect
 from arede_sans import metrics
 from arede_sans.reference import ref_elements
 from arede_sans.geom import flatten_prims
+from arede_sans import kerning
 
 ROOT = Path(__file__).resolve().parent.parent
 GEN = ROOT / "build/gen"
@@ -34,6 +35,7 @@ WNAME = {100: "Thin", 200: "ExtraLight", 300: "Light", 400: "Regular", 500: "Med
 T_STROKE = dict(zip(range(100, 1000, 100), [25, 35, 45, 57, 69, 81.4, 95, 108, 121]))
 SPACE_ADV = 180.0           # largura da entrepalavra (R13: 200 entre tintas, aqui 180 + margens)
 ASC, DESC = 900, -280       # hhea/typo (comprimento de linha ~1,18 em); win calculado dos contornos
+LIKE = {}
 STYLES = {"redonda": dict(suffix="", fam="Roman", italic=False), "italico": dict(suffix="Italic", fam="Italic", italic=True)}
 
 SPACING_ACCENT_SB = 40.0
@@ -495,9 +497,18 @@ def main():
             order += [g for g in ALTERNATES.values()]
         kern = None
         if not a.no_kern:
-            kf = ROOT / f"build/kern_{style}.pkl"
-            if kf.exists():
-                kern = pickle.loads(kf.read_bytes())
+            group_of = {}
+            for n, r in rec.items():
+                base = n if r["kind"] != "comp" else r["base"]
+                base = {"idotless": "i", "jdotless": "j"}.get(base, base)
+                group_of[n] = base if base in kerning.LETTERS and (r["kind"] == "comp" or n == base) else None
+                if n in kerning.PUNCT:
+                    group_of[n] = n
+            kern = kerning.make_kern(rec, MASTERS, group_of, like=LIKE.get("redonda") if style != "redonda" else None)
+            LIKE[style] = dict(kern)
+            nz = [(k, v) for k, v in kern["pairs"].items() if any(v)]
+            kern["pairs"] = dict(nz)
+            log.append(f"{style}: {len(kern['pairs'])} pares de classes de kerning, {len(kern['groups'])} classes, fator óptico {kern['factor'] if kern['factor'] is not None else 'herdado do romano'}")
         features = make_features(style, rec)
         for mi, w in enumerate(MASTERS):
             f = ufo_for(style, rec, anchors, mi, order, features, kern)
