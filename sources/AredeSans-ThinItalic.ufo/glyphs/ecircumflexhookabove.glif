@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="ecircumflexhookabove" format="2">
-  <advance width="484"/>
+  <advance width="482"/>
   <unicode hex="1EC3"/>
   <outline>
     <component base="e"/>
-    <component base="circumflexcomb" xOffset="241.52982936940683" yOffset="531.625"/>
-    <component base="hookabovecomb" xOffset="229.37282936940687" yOffset="716.375"/>
+    <component base="circumflexcomb" xOffset="289.45853687123673" yOffset="531.625"/>
+    <component base="hookabovecomb" xOffset="277.30153687123675" yOffset="716.375"/>
   </outline>
 </glyph>

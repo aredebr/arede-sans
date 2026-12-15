@@ -8,7 +8,7 @@ e o designspace. Não toca em `heritage/` nem em `vetores/`.
 
 Uso: python scripts/build_sources.py [--styles redonda,italico]
 """
-import argparse, json, math, pickle, sys, unicodedata
+import argparse, json, math, os, pickle, sys, unicodedata
 from pathlib import Path
 import numpy as np
 import ufoLib2
@@ -33,7 +33,7 @@ UPM = 1000
 WNAME = {100: "Thin", 200: "ExtraLight", 300: "Light", 400: "Regular", 500: "Medium", 600: "SemiBold",
          700: "Bold", 800: "ExtraBold", 900: "Black"}
 T_STROKE = dict(zip(range(100, 1000, 100), [25, 35, 45, 57, 69, 81.4, 95, 108, 121]))
-SPACE_ADV = 180.0           # largura da entrepalavra (R13: 200 entre tintas, aqui 180 + margens)
+SPACE_ADV = float(os.environ.get("ARDE_SPACE", 200.0))   # largura da entrepalavra (R13: 200 entre tintas, aqui 180 + margens)
 ASC, DESC = 910, -290       # hhea/typo (soma 1,2 em, mínimo do Google Fonts; typoAscender acima de Agrave); win calculado dos contornos
 WIN = (0, 0)               # (winAscent, winDescent) da família inteira, calculado em main
 LIKE = {}
@@ -151,29 +151,42 @@ def build_style(style, log):
             rec[gname] = dict(name=gname, cp=None, kind="flat", contours=flat_of(E))
 
     # ---------------------------------------------------------------- métricas dos glifos planos
+    # espaçamento óptico (metrics.optical_margins): no itálico a medida é feita no desenho desinclinado
+    slant = math.tan(math.radians(-italic_angle(rec))) if STYLES[style]["italic"] else 0.0
     for r in rec.values():
-        r["adv"], r["dx"], r["bbox"] = [], [], []
+        r["adv"], r["dx"], r["bbox"], r["sbl"], r["sbr"] = [], [], [], [], []
+    todo = [r for r in rec.values() if r["name"] not in LIG_SB]
+    for r in todo + [r for r in rec.values() if r["name"] in LIG_SB]:
         for mi, w in enumerate(MASTERS):
             cs = r["contours"][mi]
             bb = bbox(cs)
             if bb is None:
-                r["adv"].append(0.0); r["dx"].append(0.0); r["bbox"].append((0, 0, 0, 0)); continue
+                r["adv"].append(0.0); r["dx"].append(0.0); r["bbox"].append((0, 0, 0, 0)); r["sbl"].append(0.0); r["sbr"].append(0.0); continue
             if r["kind"] == "mark":
-                r["adv"].append(0.0); r["dx"].append(0.0); r["bbox"].append(bb); continue
+                r["adv"].append(0.0); r["dx"].append(0.0); r["bbox"].append(bb); r["sbl"].append(0.0); r["sbr"].append(0.0); continue
             nameg = r["name"]
+            u0, u1 = bb[0], bb[2]
             if nameg in LIG_SB:
-                a, b = LIG_SB[nameg]
-                l = metrics.sb62(a, w, style)[0]; rr = metrics.sb62(b, w, style)[1]
+                a_, b_ = LIG_SB[nameg]
+                l, rr = rec[names[ord(a_)]]["sbl"][mi], rec[names[ord(b_)]]["sbr"][mi]
             elif r["cp"] is not None and unicodedata.category(chr(r["cp"])) == "Sk":
                 f = metrics.weight_factor(w, style)
                 l = rr = SPACING_ACCENT_SB * f
             else:
                 ch = chr(r["cp"]) if r["cp"] is not None else None
-                l, rr = metrics.sidebearings(ch, cs, w, style)
-            dx = l - bb[0]
+                om = metrics.optical_margins(ch, cs, w, style, slant)
+                if om is not None:
+                    l, rr, u0, u1 = om
+                else:
+                    l, rr = metrics.legacy_margins(ch, cs, w, style)
+                    if slant:
+                        u0, u1 = metrics.deslant_extent(cs, slant)
+            dx = l - u0
             r["dx"].append(dx)
             r["bbox"].append((bb[0] + dx, bb[1], bb[2] + dx, bb[3]))
-            r["adv"].append(l + (bb[2] - bb[0]) + rr)
+            r["adv"].append(l + (u1 - u0) + rr)
+            r["sbl"].append(l)
+            r["sbr"].append(rr)
         r["contours"] = [translate(cs, r["dx"][mi]) for mi, cs in enumerate(r["contours"])]
 
     # ---------------------------------------------------------------- acentuados como componentes
@@ -464,7 +477,7 @@ def ufo_for(style, rec, anchors, mi, order, features, kern):
     info.ascender = 800
     info.descender = -190
     info.versionMajor = 0
-    info.versionMinor = 1
+    info.versionMinor = 2
     info.copyright = "Copyright 2026 The Arede Sans Project Authors"
     info.openTypeNameDesigner = "Arede"
     info.openTypeOS2WeightClass = w

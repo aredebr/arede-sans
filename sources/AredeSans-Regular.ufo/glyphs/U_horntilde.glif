@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Uhorntilde" format="2">
-  <advance width="690"/>
+  <advance width="733"/>
   <unicode hex="1EEE"/>
   <outline>
     <component base="U"/>
-    <component base="horncomb" xOffset="658.2170000000003" yOffset="607.9749999999997"/>
-    <component base="tildecomb" xOffset="345.0" yOffset="723.0250000000008"/>
+    <component base="horncomb" xOffset="679.489231466511" yOffset="607.9749999999997"/>
+    <component base="tildecomb" xOffset="366.27223146651073" yOffset="723.0250000000008"/>
   </outline>
 </glyph>

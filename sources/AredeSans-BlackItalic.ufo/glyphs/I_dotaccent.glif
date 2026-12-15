@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Idotaccent" format="2">
-  <advance width="410"/>
+  <advance width="279"/>
   <unicode hex="0130"/>
   <outline>
     <component base="I"/>
-    <component base="dotaccentcomb" xOffset="205.01885573787126" yOffset="725.0849999999998"/>
+    <component base="dotaccentcomb" xOffset="198.80524160805447" yOffset="725.0849999999998"/>
   </outline>
 </glyph>

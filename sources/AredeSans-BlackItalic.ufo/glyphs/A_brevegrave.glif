@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Abrevegrave" format="2">
-  <advance width="653"/>
+  <advance width="635"/>
   <unicode hex="1EB0"/>
   <outline>
     <component base="A"/>
-    <component base="brevecomb" xOffset="326.6848535999036" yOffset="719.9389999999994"/>
-    <component base="gravecomb" xOffset="334.1848535999033" yOffset="942.3159999999999"/>
+    <component base="brevecomb" xOffset="327.6211815337645" yOffset="719.9389999999994"/>
+    <component base="gravecomb" xOffset="335.12118153376423" yOffset="942.3159999999999"/>
   </outline>
 </glyph>

@@ -1,21 +1,21 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="blackCircle" format="2">
-  <advance width="570"/>
+  <advance width="622"/>
   <unicode hex="25CF"/>
   <outline>
     <contour>
-      <point x="544.84" y="350.0" type="curve" smooth="yes"/>
-      <point x="544.84" y="493.59403495600634"/>
-      <point x="428.43403495600637" y="610.0"/>
-      <point x="284.84000000000003" y="610.0" type="curve" smooth="yes"/>
-      <point x="141.24596504399366" y="610.0"/>
-      <point x="24.840000000000003" y="493.59403495600634"/>
-      <point x="24.840000000000003" y="350.0" type="curve" smooth="yes"/>
-      <point x="24.840000000000003" y="206.40596504399366"/>
-      <point x="141.24596504399366" y="90.0"/>
-      <point x="284.84000000000003" y="90.0" type="curve" smooth="yes"/>
-      <point x="428.43403495600637" y="90.0"/>
-      <point x="544.84" y="206.40596504399366"/>
+      <point x="570.8264615384616" y="350.0" type="curve" smooth="yes"/>
+      <point x="570.8264615384616" y="493.59403495600634"/>
+      <point x="454.4204964944679" y="610.0"/>
+      <point x="310.82646153846156" y="610.0" type="curve" smooth="yes"/>
+      <point x="167.23242658245522" y="610.0"/>
+      <point x="50.826461538461544" y="493.59403495600634"/>
+      <point x="50.826461538461544" y="350.0" type="curve" smooth="yes"/>
+      <point x="50.826461538461544" y="206.40596504399366"/>
+      <point x="167.23242658245522" y="90.0"/>
+      <point x="310.82646153846156" y="90.0" type="curve" smooth="yes"/>
+      <point x="454.4204964944679" y="90.0"/>
+      <point x="570.8264615384616" y="206.40596504399366"/>
     </contour>
   </outline>
 </glyph>

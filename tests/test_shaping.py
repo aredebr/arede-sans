@@ -124,6 +124,52 @@ def test_weight_axis_interpolates():
         assert a != b
 
 
+def _fonte(style, wght):
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import medir
+    return medir.Fonte(str(FONTS[style]), wght, {})
+
+
+def _folga_linha(f, a, b, y):
+    """Distância horizontal entre a tinta de a e a de b (lado a lado, sem kerning) na linha y."""
+    ra, rb = f.row_runs(a, y), f.row_runs(b, y)
+    return f.g(a)["adv"] + rb[0][0] - ra[-1][1]
+
+
+def test_espacamento_otico():
+    # 0.002: a folga entre hastes (nn) deixou de ser 0,9 da haste e ficou na faixa das referências profissionais;
+    # romano e itálico têm o mesmo ritmo (a medida do itálico é feita no desenho desinclinado)
+    fr, fi = _fonte("roman", 400), _fonte("italic", 400)
+    stem = fr.row_runs("l", 250)[0]
+    haste = stem[1] - stem[0]
+    nn = _folga_linha(fr, "n", "n", 250)
+    assert 1.2 <= nn / haste <= 2.1, (nn, haste)
+    for par, y in (("nn", 250), ("oo", 250), ("no", 250), ("HH", 350)):
+        gr, gi = _folga_linha(fr, par[0], par[1], y), _folga_linha(fi, par[0], par[1], y)
+        assert 0.85 <= gi / gr <= 1.15, (par, gr, gi)
+
+
+def test_folga_minima_letra_mais_j():
+    # o gancho do j itálico é mais curto que o do romano; o kerning herdado do romano fechava o j contra a letra
+    # anterior (oj, aj, ej, rj com folga ~20). Mínimo exigido na linha de maior proximidade: 30 unidades.
+    for s in FONTS:
+        f = _fonte(s, 400)
+        for c in "oaerinugy":
+            face = hb.Face(hb.Blob.from_file_path(str(FONTS[s])))
+            font = hb.Font(face)
+            font.set_variations({"wght": 400})
+            buf = hb.Buffer()
+            buf.add_str(c + "j")
+            buf.guess_segment_properties()
+            hb.shape(font, buf, {"kern": True, "liga": False})
+            adv0 = buf.glyph_positions[0].x_advance * 1000.0 / face.upem
+            lo, hi = int(max(f.bottom(c), f.bottom("j"))), int(min(f.top(c), f.top("j")))
+            gaps = [adv0 + f.row_runs("j", y)[0][0] - f.row_runs(c, y)[-1][1] for y in range(lo, hi + 1, 6)
+                    if f.row_runs(c, y) and f.row_runs("j", y)]
+            assert min(gaps) >= 30 or c == "g" and min(gaps) >= 10, (s, c, min(gaps))
+
+
 if __name__ == "__main__":
     ok = 0
     for n, f in sorted(globals().items()):

@@ -183,3 +183,114 @@ def sidebearings(ch, contours, w, style):
             return c[0] * f, c[1] * f
     l, r = shape_sb(contours)
     return l * f, r * f
+
+
+# ================================================================ espaçamento óptico (0.002)
+# A 0.001 usava margens por tipo de forma, quase constantes (n 26, o 21, A 16, H 29): não levavam em conta o
+# branco que cada letra já traz consigo. Em fontes profissionais (Source Sans 3, Manrope) a margem cai a quase
+# zero em A/V e passa de 80 em n/H. O modelo abaixo reproduz isso: a margem de cada lado é
+#       sb = S(w) - K * W
+# com S a margem de uma haste reta no peso w e W o branco do lado, médio na zona do tipo (x-height ou capitais),
+# com cada linha limitada à profundidade D (linhas sem tinta contam D). K e D foram calibrados nas fontes de
+# referência por scripts/fit_espacamento.py; S é a escolha de design (ritmo da Arede Sans).
+# No itálico a medida é feita no desenho desinclinado, de modo que o ritmo é o do romano.
+import math
+import os
+
+OPT = dict(
+    S=float(os.environ.get("ARDE_S", 60.0)),       # margem de haste reta no peso 400 (0.001: 26)
+    K=float(os.environ.get("ARDE_K", 0.75)),       # fração do branco que a margem absorve
+    D=float(os.environ.get("ARDE_D", 100.0)),      # profundidade máxima considerada
+    FLOOR=0.13,                                    # piso da margem, em fração de S(w)
+    ITALIC=float(os.environ.get("ARDE_IT", 0.96)),  # o itálico é espaçado um pouco mais cerrado
+)
+S_OLD = 26.0                                       # margem de haste reta da 0.001 (para escalar o que não é letra)
+LOWER_ZONE = (0.0, 500.0)
+UPPER_ZONE = (0.0, 700.0)
+ZONE_STEP = 10.0
+
+
+def opt_weight_factor(w, style):
+    fac = 1.08 if w <= 200 else 1.0 - .12 * max(0, w - 500) / 400
+    return fac * (OPT["ITALIC"] if style == "italico" else 1.0)
+
+
+def stem_margin(w, style):
+    """S(w): margem de uma haste reta (n, H) no peso w."""
+    return OPT["S"] * opt_weight_factor(w, style)
+
+
+def _class_char(ch):
+    """Letra de referência cuja caixa (minúscula/maiúscula/algarismo) define a zona, ou None."""
+    if ch is None:
+        return None
+    a = analog_of(ch)
+    if a is not None:
+        return a[0]
+    if ch.isdigit():
+        return ch
+    return None
+
+
+def deslant_extent(contours, t):
+    """(xmin, xmax) do desenho desinclinado (x - t*y)."""
+    from .contours import pts
+    P = pts(contours, 24)
+    xs = P[:, 0] - t * P[:, 1]
+    return float(xs.min()), float(xs.max())
+
+
+def zone_white(contours, t, zone, D, step=ZONE_STEP):
+    """(W esquerdo, W direito, xmin, xmax) no desenho desinclinado; ver o comentário do módulo."""
+    ys, lo, hi = profiles(contours, step)
+    lo_u, hi_u = lo - t * ys, hi - t * ys
+    xmin, xmax = deslant_extent(contours, t)
+    rows = np.arange(zone[0] + step, zone[1] - step / 2 + 1e-6, step)
+    wl, wr = [], []
+    for y in rows:
+        k = int(round((y - ys[0]) / step))
+        if 0 <= k < len(ys) and not np.isnan(lo[k]):
+            wl.append(min(lo_u[k] - xmin, D))
+            wr.append(min(xmax - hi_u[k], D))
+        else:
+            wl.append(D)
+            wr.append(D)
+    return float(np.mean(wl)), float(np.mean(wr)), xmin, xmax
+
+
+def optical_margins(ch, contours, w, style, t=0.0):
+    """(l, r, u0, u1) do glifo de letra ou algarismo: margens ópticas e extremos desinclinados; None se não se aplica."""
+    base = _class_char(ch)
+    if base is None:
+        return None
+    zone = LOWER_ZONE if base.islower() else UPPER_ZONE
+    Wl, Wr, u0, u1 = zone_white(contours, t, zone, OPT["D"])
+    S = stem_margin(w, style)
+    lo = OPT["FLOOR"] * S
+    return max(lo, S - OPT["K"] * Wl), max(lo, S - OPT["K"] * Wr), u0, u1
+
+
+# quanto da escala S(0.002)/S(0.001) cada classe de glifo que não é letra acompanha (0 = mantém a margem da 0.001)
+GROWTH = dict(math=0.0, dash=0.5, other=0.8, punct=1.0)
+
+
+def growth_class(ch):
+    if ch is None:
+        return "other"
+    cat = unicodedata.category(ch)
+    if cat == "Sm":
+        return "math"
+    if cat == "Pd":
+        return "dash"
+    if cat.startswith("P") or cat == "Sc":
+        return "punct"
+    return "other"
+
+
+def legacy_margins(ch, contours, w, style):
+    """Margens da 0.001 para glifos que não são letra nem algarismo, escaladas por classe."""
+    l, r = sidebearings(ch, contours, w, style)
+    scale = OPT["S"] / S_OLD
+    g = GROWTH[growth_class(ch)]
+    f = 1.0 + g * (scale - 1.0)
+    return l * f, r * f
