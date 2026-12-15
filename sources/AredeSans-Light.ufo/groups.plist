@@ -75,6 +75,10 @@
       <string>Gcommaaccent</string>
       <string>Gdotaccent</string>
     </array>
+    <key>public.kern1.H</key>
+    <array>
+      <string>H</string>
+    </array>
     <key>public.kern1.I</key>
     <array>
       <string>I</string>
@@ -108,6 +112,14 @@
     <key>public.kern1.M</key>
     <array>
       <string>M</string>
+    </array>
+    <key>public.kern1.N</key>
+    <array>
+      <string>N</string>
+      <string>Nacute</string>
+      <string>Ncaron</string>
+      <string>Ncommaaccent</string>
+      <string>Ntilde</string>
     </array>
     <key>public.kern1.O</key>
     <array>

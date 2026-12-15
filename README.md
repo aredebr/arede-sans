@@ -25,12 +25,13 @@ scripts/
   build_sources.py  R13 -> UFOs + designspaces (5 mestres por estilo)
   build.sh          UFOs -> VFs (gftools builder) -> meta
   qa.sh             testes de modelagem + Fontbakery
+  build_specimen.py gera documentation/especime/index.html (HTML único, fontes embutidas)
   postprocess.py    tabela meta
   proof.py          provas visuais (HarfBuzz + FreeType)
   audit_svg.py, audit_compat.py, check_family.py
 sources/            fontes editáveis (UFO, designspace, config.yaml do gftools)
 fonts/variable/     AredeSans[wght].ttf, AredeSans-Italic[wght].ttf
-documentation/      espécime tipográfico
+documentation/      espécime tipográfico navegável (especime/template.html + index.html gerado)
 tests/              testes de modelagem (HarfBuzz)
 build/              saídas locais (fora do Git)
 ```
@@ -55,6 +56,7 @@ uv pip install -r requirements.txt
 source .venv/bin/activate
 ./scripts/build.sh      # gera as fontes editáveis e as VFs
 ./scripts/qa.sh         # testes de modelagem e Fontbakery (perfil Google Fonts)
+python scripts/build_specimen.py   # espécime navegável; abrir documentation/especime/index.html
 ```
 
 Os UFOs são gerados por script. Edição manual neles é sobrescrita no próximo `build_sources.py`.
@@ -101,6 +103,7 @@ Itens que não apliquei sem decisão dele, por tocarem a personalidade artístic
 - Largura dos sinais matemáticos.
 - Sem frações, sobrescritos e subscritos: dígitos reduzidos de traço único ficariam finos demais; exigem redesenho do traço.
 - Âncoras de ogonek e corno só existem nas bases pré-compostas.
+- O gancho do j é longo. O kerning de letra+j foi corrigido, mas palavras que começam com j ainda abrem um vão. Encurtar o gancho seria decisão artística. O j sem pingo (ĵ, ǰ) vem da R13 mais estreito (255) que o j comum (373).
 
 ## Fora do escopo desta fase
 

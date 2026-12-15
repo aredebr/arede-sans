@@ -26,6 +26,7 @@ PAIR_UPPER = set("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
 STEP = 10.0
 CAP = 120.0
 DEAD = 25.0
+J_HOOK = 0.52   # fração do recuo da haste do j (em relação à borda esquerda) absorvida pelo kerning
 
 
 def kind(g):
@@ -113,6 +114,13 @@ def make_kern(rec, masters, group_of, min_abs=1.5, like=None):
                     k = float(like["pairs"].get((class_name(1, c), class_name(2, n)), [0] * nm)[mi])
                 elif c + n in PAIR:
                     k = PAIR[c + n] * f
+                elif n == "j" and c in LETTERS:
+                    # o gancho do j se projeta bem à esquerda da haste e fica abaixo da linha de base, onde a letra
+                    # anterior não tem tinta. A medida óptica limitada a CAP não enxerga isso (letra+j abria quase
+                    # um espaço de palavra). A haste entra por uma fração do recuo; as folgas mínimas continuam valendo.
+                    ysj, _, llj, _, _ = prof[n][mi]
+                    sel = llj[(ysj >= 100) & (ysj <= 400) & ~np.isnan(llj)]
+                    k = -J_HOOK * float(np.mean(sel)) * f if sel.size else 0.0
                 else:
                     kc, kn = kind(c), kind(n)
                     if kc == "p" and kn == "p":

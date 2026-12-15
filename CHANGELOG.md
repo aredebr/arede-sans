@@ -14,3 +14,5 @@
 - Métricas verticais da família (hhea 910/-290, win calculado).
 - Testes de modelagem com HarfBuzz (10) e `scripts/qa.sh` com Fontbakery.
 - CI (`.github/workflows/build.yml`) e Dependabot só para atualizações de segurança, no padrão da Arede Display.
+- Kerning de letra+j: o gancho do j abria quase um espaço de palavra; agora a haste entra por uma fração do recuo (folgas mínimas mantidas).
+- Espécime navegável em HTML único (`documentation/especime/index.html`) com pesos, itálico, recursos OpenType, glifos, idiomas e cobertura medida pelo shaperglot.

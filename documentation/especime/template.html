@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Arede Sans: espécime (nome de trabalho, uso privado)</title>
+<style>
+@@FACES@@
+:root{--w:400;--size:56px;--ink:#16181a;--mute:#5c6166;--paper:#faf8f4;--line:#dcd8cf;--accent:#0f6b54;--chip:#efe9dc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Arede Sans',system-ui,sans-serif;font-weight:400;font-size:17px;line-height:1.5}
+body.it .vf{font-style:italic}
+.vf{font-weight:var(--w)}
+header.top{padding:56px 24px 24px;max-width:1120px;margin:0 auto}
+header.top h1{font-size:clamp(64px,13vw,168px);line-height:.95;margin:0 0 16px;font-weight:var(--w);letter-spacing:-.01em}
+.chip{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:14px;margin:0 8px 8px 0}
+.bar{position:sticky;top:0;z-index:5;background:rgba(250,248,244,.94);backdrop-filter:blur(6px);border-block:1px solid var(--line)}
+.bar .in{max-width:1120px;margin:0 auto;padding:10px 24px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;font-size:15px}
+.bar label{display:flex;align-items:center;gap:10px}
+.bar input[type=range]{width:200px;accent-color:var(--accent)}
+.bar output{min-width:3ch;font-variant-numeric:tabular-nums}
+.bar nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px 16px}
+.bar nav a{color:var(--mute);text-decoration:none}
+.bar nav a:hover,.bar nav a:focus{color:var(--ink);text-decoration:underline}
+main{max-width:1120px;margin:0 auto;padding:0 24px 96px}
+section{padding-top:56px}
+h2{font-size:28px;margin:0 0 6px;font-weight:600}
+h3{font-size:17px;font-weight:600;margin:28px 0 10px}
+h3 small{font-weight:400;color:var(--mute);margin-left:8px}
+.lede{color:var(--mute);margin:0 0 20px;max-width:68ch}
+.small{font-size:14px;color:var(--mute)}
+.prova{border:1px solid var(--line);background:#fff;border-radius:10px;padding:24px;min-height:180px;font-size:var(--size);line-height:1.12;outline-offset:4px;word-break:break-word}
+.row{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin:14px 0 22px;font-size:15px}
+.row input[type=range]{accent-color:var(--accent)}
+.row label{display:flex;gap:8px;align-items:center}
+.ladder{display:grid;grid-template-columns:130px 1fr 1fr;gap:6px 24px;align-items:baseline}
+.ladder .lab{color:var(--mute);font-size:14px}
+.ladder .s{font-size:38px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:760px){.ladder{grid-template-columns:90px 1fr}.ladder .s.i{display:none}.ladder .h2c{display:none}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
+.cols p{margin:0 0 12px}
+.feat{display:grid;grid-template-columns:150px 1fr 1fr;gap:6px 24px;align-items:baseline;border-top:1px solid var(--line);padding:14px 0}
+.feat .n{font-size:15px}.feat .n b{display:block;font-weight:600}.feat .n span{color:var(--mute);font-size:13px}
+.feat .t{font-size:34px;line-height:1.2}
+.feat .t em{display:block;font-style:normal;font-size:12px;color:var(--mute);font-family:system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+@media (max-width:760px){.feat{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:4px}
+.g{font:inherit;font-size:30px;font-weight:var(--w);background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 0;cursor:pointer;color:var(--ink);line-height:1.2}
+body.it .g{font-style:italic}
+.g:hover,.g:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:0}
+#detail{position:sticky;top:64px;z-index:3;display:flex;gap:20px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 20px;margin-bottom:16px}
+#detail .big{font-size:96px;line-height:1.1;min-width:1.4em;text-align:center;font-weight:var(--w)}
+body.it #detail .big{font-style:italic}
+#detail .meta{font-size:15px;color:var(--mute)}
+.lang{display:grid;grid-template-columns:170px 1fr;gap:4px 20px;align-items:baseline;border-top:1px solid var(--line);padding:12px 0}
+.lang .tag{font-size:14px;color:var(--mute)}
+.lang p{margin:0;font-size:30px;line-height:1.25;font-weight:var(--w)}
+body.it .lang p{font-style:italic}
+@media (max-width:760px){.lang{grid-template-columns:1fr}}
+.stack{font-size:60px;line-height:1.7;word-spacing:.15em}
+ul.pts{padding-left:1.2em;max-width:76ch}ul.pts li{margin:6px 0}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.88em;background:var(--chip);padding:1px 6px;border-radius:4px}
+details summary{cursor:pointer}
+footer{border-top:1px solid var(--line);padding:24px;color:var(--mute);font-size:14px;max-width:1120px;margin:0 auto}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1 class="vf" aria-label="Arede Sans">Arede Sans</h1>
+  <span class="chip">Nome de trabalho</span>
+  <span class="chip">Fonte compilada para apreciação privada</span>
+  <span class="chip">Não publicada, sem licença</span>
+  <p class="lede">Família a partir da concepção R13, aprovada como referência artística. Esta página não homologa a fonte compilada. O visual da página é provisório e não define a marca.</p>
+</header>
+
+<div class="bar" role="region" aria-label="Controles globais">
+  <div class="in">
+    <label>Peso <input id="wt" type="range" min="@@WMIN@@" max="@@WMAX@@" step="1" value="@@WDEF@@" aria-label="Peso"><output id="wo">@@WDEF@@</output></label>
+    <label><input id="it" type="checkbox"> Itálico</label>
+    <nav aria-label="Seções">
+      <a href="#prova">Prova</a><a href="#pesos">Pesos</a><a href="#texto">Texto</a><a href="#recursos">Recursos</a><a href="#glifos">Glifos</a><a href="#idiomas">Idiomas</a><a href="#qualidade">Qualidade</a><a href="#apreciacao">Apreciação</a>
+    </nav>
+  </div>
+</div>
+
+<main>
+<section id="prova">
+  <h2>Prova livre</h2>
+  <p class="lede">Clique no quadro e escreva. O peso e o itálico vêm da barra de cima.</p>
+  <div id="area" class="prova vf" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="Texto de prova">Belém do Pará, onde o rio vira rua e a rua vira feira. Ação, coração, ônibus, açaí, Marajó, às 6h30.</div>
+  <div class="row">
+    <label>Tamanho <input id="sz" type="range" min="12" max="200" value="56"><output id="so">56</output> px</label>
+    <label><input id="fk" type="checkbox" checked> Kerning</label>
+    <label><input id="fl" type="checkbox" checked> Ligaduras (liga)</label>
+    <label><input id="fd" type="checkbox"> dlig</label>
+    <label><input id="fs" type="checkbox"> ss01</label>
+    <label><input id="fz" type="checkbox"> zero</label>
+    <label><input id="ft" type="checkbox"> tnum</label>
+    <label><input id="fc" type="checkbox"> case</label>
+    <label>Amostra <select id="pre"><option value="0">Belém</option><option value="1">Maiúsculas</option><option value="2">Números</option><option value="3">Alfabeto</option><option value="4">Marcas empilhadas</option></select></label>
+  </div>
+</section>
+
+<section id="pesos">
+  <h2>Pesos</h2>
+  <p class="lede">Eixo contínuo de @@WMIN@@ a @@WMAX@@. Os nove pesos da R13 são os nomes abaixo; todos os valores intermediários também existem.</p>
+  <div class="ladder" id="ladder"></div>
+</section>
+
+<section id="texto">
+  <h2>Texto corrido</h2>
+  <p class="lede">A R13 tem espaçamento justo, de display. Aqui dá para sentir como ela se comporta em corpo de leitura.</p>
+  <div class="cols">
+    <div class="vf"><h3>14 px</h3><p style="font-size:14px">Uma família tipográfica se prova na leitura. Em corpo pequeno, o espaço entre as letras precisa respirar; em corpo grande, o desenho aparece inteiro. Este texto serve para olhar o ritmo, a cor da página e o comportamento dos acentos: coração, ação, não, é, à, ônibus, Belém, Pará, Marajó. Preço: R$ 1.234,50 em 12 de outubro de 2026.</p></div>
+    <div class="vf"><h3>18 px</h3><p style="font-size:18px">Uma família tipográfica se prova na leitura. Em corpo pequeno, o espaço entre as letras precisa respirar; em corpo grande, o desenho aparece inteiro. Este texto serve para olhar o ritmo, a cor da página e o comportamento dos acentos: coração, ação, não, é, à, ônibus, Belém, Pará, Marajó.</p></div>
+    <div class="vf"><h3>26 px</h3><p style="font-size:26px;line-height:1.3">Em corpo grande, o desenho aparece inteiro: curvas, terminais, o a sem pé, a distância entre as hastes.</p></div>
+  </div>
+</section>
+
+<section id="recursos">
+  <h2>Recursos OpenType</h2>
+  <p class="lede">Cada linha mostra o recurso desligado e ligado. Tags presentes: @@FEATS@@.</p>
+  <div id="feats"></div>
+</section>
+
+<section id="glifos">
+  <h2>Glifos</h2>
+  <p class="lede">@@NCMAP@@ caracteres codificados em @@NGLYPHS@@ glifos. Clique em um glifo para ver em tamanho grande. Marcas combinantes aparecem sobre o círculo pontilhado.</p>
+  <div id="detail"><div class="big vf" id="dbig">A</div><div class="meta" id="dmeta">Escolha um glifo.</div></div>
+  @@GLYPHS@@
+</section>
+
+<section id="idiomas">
+  <h2>Idiomas</h2>
+  <p class="lede">As frases são editáveis. O atributo de idioma de cada linha ativa o recurso <code>locl</code> quando existe (vírgula embaixo em ș e ț no romeno).</p>
+  @@LANGS@@
+  <h3>Cobertura medida</h3>
+  <p class="small">Escopo declarado: Google Fonts Latin Kernel, Core, Plus e Vietnamese. Letras africanas, fonética, cirílico e grego não fazem parte desta fase.</p>
+  @@COVERAGE@@
+</section>
+
+<section id="qualidade">
+  <h2>Qualidade</h2>
+  <ul class="pts">
+    <li>@@QA@@.</li>
+    <li>Arquivos: duas fontes variáveis TrueType, romano e itálico, eixo <code>wght</code>. Em WOFF2 embutido nesta página: @@WOFF@@.</li>
+    <li>Fora do Fontbakery por dependerem de decisão do Marcel: URL de copyright, versão 1.000 ou maior e vendor ID.</li>
+    <li>Construção reproduzível: <code>./scripts/build.sh</code> e <code>./scripts/qa.sh</code> no repositório.</li>
+  </ul>
+</section>
+
+<section id="apreciacao">
+  <h2>Para apreciação</h2>
+  <p class="lede">O que ficou para você olhar, sem eu ter mexido na personalidade da R13.</p>
+  <ul class="pts">
+    <li><b>Espaçamento.</b> A R13 é muito justa. Para leitura longa, um eixo de tamanho óptico ou uma versão de texto mais aberta pode valer. Veja a seção Texto.</li>
+    <li><b>Espaço entre palavras.</b> Usei 180 (a R13 usa 200 entre tintas).</li>
+    <li><b>Itálico.</b> O kerning herda o do romano; T, V e A ficam um pouco mais soltos. Falta ajuste fino.</li>
+    <li><b>Caron em L, d, t.</b> Hoje é igual ao caron comum. Um caron em forma de apóstrofo é opção artística.</li>
+    <li><b>Sinais matemáticos.</b> Larguras irregulares entre <code>&lt;</code>, <code>&gt;</code>, <code>≤</code>, <code>≥</code>, <code>×</code>, <code>≈</code>.</li>
+    <li><b>Sem frações, sobrescritos e subscritos.</b> Dígitos reduzidos ficariam finos demais com o traço único; exigem redesenho.</li>
+    <li><b>j.</b> O gancho do j é longo e a haste fica longe da borda esquerda. Corrigi o kerning de letra+j (hoje, ajuda, Marajó), mas palavras que começam com j ainda abrem um vão depois do espaço. Encurtar o gancho seria decisão artística. O j sem pingo (usado em ĵ e ǰ) vem da R13 mais estreito que o j comum.</li>
+    <li><b>Línguas africanas.</b> Ṣ, ṣ, Ǹ, Ḿ e ɔ ɛ ŋ ficam para uma ampliação, se fizer sentido.</li>
+  </ul>
+</section>
+</main>
+<footer>Arede Sans, nome de trabalho. Privado. Sem licença, sem publicação, sem adoção institucional.</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, body=document.body, area=document.getElementById('area');
+  var $=function(i){return document.getElementById(i)};
+  var wt=$('wt'), wo=$('wo'), it=$('it');
+  function setW(){root.style.setProperty('--w',wt.value);wo.textContent=wt.value}
+  wt.addEventListener('input',setW);
+  it.addEventListener('change',function(){body.classList.toggle('it',it.checked)});
+  var sz=$('sz'),so=$('so');
+  sz.addEventListener('input',function(){root.style.setProperty('--size',sz.value+'px');so.textContent=sz.value});
+  function feats(){
+    var f=[];
+    f.push('"kern" '+($('fk').checked?1:0));
+    f.push('"liga" '+($('fl').checked?1:0));
+    ['fd:dlig','fs:ss01','fz:zero','ft:tnum','fc:case'].forEach(function(p){var a=p.split(':');f.push('"'+a[1]+'" '+($(a[0]).checked?1:0))});
+    area.style.fontFeatureSettings=f.join(',');
+  }
+  ['fk','fl','fd','fs','fz','ft','fc'].forEach(function(i){$(i).addEventListener('change',feats)});
+  var cp=String.fromCodePoint;
+  var presets=[
+    'Belém do Pará, onde o rio vira rua e a rua vira feira. Ação, coração, ônibus, açaí, Marajó, às 6h30.',
+    'ARTE, CULTURA E PRODUÇÃO: BELÉM (PA) – «AMAZÔNIA» • ¿QUÉ?',
+    '0123456789 10.000,50 R$ 1.234 · 11 / 88 / 0O',
+    'Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz',
+    ['k','i','o','a'].map(function(b){return b+cp(0x301)+cp(0x300)}).join(' ')+' '+['e','u','y'].map(function(b){return b+cp(0x302)+cp(0x301)+cp(0x323)}).join(' ')+' '+['a','o'].map(function(b){return b+cp(0x30c)+cp(0x327)}).join(' ')
+  ];
+  $('pre').addEventListener('change',function(e){area.textContent=presets[+e.target.value]});
+  var names=['Thin','ExtraLight','Light','Regular','Medium','SemiBold','Bold','ExtraBold','Black'];
+  var lad=$('ladder'), h='';
+  names.forEach(function(n,i){
+    var w=(i+1)*100;
+    h+='<div class="lab">'+w+' '+n+'</div><div class="s" style="font-weight:'+w+'">Cultura amazônica</div><div class="s i h2c" style="font-weight:'+w+';font-style:italic">Cultura amazônica</div>';
+  });
+  lad.innerHTML=h;
+  var F=[
+    ['kern','Espaçamento por pares','AVATAR Ta To Wa Yo ra ro','font-kerning:none','font-kerning:normal'],
+    ['liga','Ligaduras comuns','fi fl ff ffi ffl afixo','font-variant-ligatures:none','font-variant-ligatures:common-ligatures'],
+    ['dlig','Ligaduras discricionárias','arede, retorno, criatividade','font-variant-ligatures:common-ligatures','font-feature-settings:&quot;dlig&quot; 1'],
+    ['ss01','a com haste (alternativo)','Amazônia, banana, a casa da Maria','font-feature-settings:&quot;ss01&quot; 0','font-feature-settings:&quot;ss01&quot; 1'],
+    ['zero','Zero cortado','0 10 2026 R$ 100','font-feature-settings:&quot;zero&quot; 0','font-feature-settings:&quot;zero&quot; 1'],
+    ['tnum','Números tabulares','1111<br>8888<br>1234','font-feature-settings:&quot;tnum&quot; 0','font-feature-settings:&quot;tnum&quot; 1'],
+    ['case','Sinais para versais','SÃO-PAULO – «BELÉM» • (PARÁ)','font-feature-settings:&quot;case&quot; 0','font-feature-settings:&quot;case&quot; 1'],
+    ['locl','Romeno: vírgula embaixo','Ș ș Ț ț','','']
+  ];
+  var fh='';
+  F.forEach(function(r){
+    var t=r[2];
+    if(r[0]==='locl'){
+      fh+='<div class="feat"><div class="n"><b>locl</b><span>'+r[1]+'</span></div><div class="t vf"><em>pt</em><span lang="pt">'+t+'</span></div><div class="t vf"><em>ro</em><span lang="ro">'+t+'</span></div></div>';
+    } else {
+      fh+='<div class="feat"><div class="n"><b>'+r[0]+'</b><span>'+r[1]+'</span></div><div class="t vf" style="'+r[3]+'"><em>desligado</em>'+t+'</div><div class="t vf" style="'+r[4]+'"><em>ligado</em>'+t+'</div></div>';
+    }
+  });
+  var marks=['k','i','o','a'].map(function(b){return b+cp(0x301)}).join(' ')+' '+['e','u'].map(function(b){return b+cp(0x302)+cp(0x301)+cp(0x323)}).join(' ')+' '+['k','i'].map(function(b){return b+cp(0x302)+cp(0x301)}).join(' ')+' '+cp(0x25cc)+cp(0x301);
+  fh+='<div class="feat"><div class="n"><b>mark, mkmk, ccmp</b><span>Marcas em qualquer letra e empilhadas</span></div><div class="t vf" style="grid-column:2 / span 2">'+marks+'</div></div>';
+  $('feats').innerHTML=fh;
+  var big=$('dbig'), meta=$('dmeta');
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.g'); if(!b)return;
+    big.textContent=b.textContent; meta.textContent=b.title;
+  });
+  setW();feats();
+})();
+</script>
+</body>
+</html>
