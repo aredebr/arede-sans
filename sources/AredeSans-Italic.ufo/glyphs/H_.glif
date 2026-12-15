@@ -2,6 +2,9 @@
 <glyph name="H" format="2">
   <advance width="711"/>
   <unicode hex="0048"/>
+  <anchor x="406.1678179623401" y="732.0083252372688" name="top"/>
+  <anchor x="305.06972747329274" y="-25.0" name="bottom"/>
+  <anchor x="296.01406282540313" y="15.96407708495829" name="cedilla"/>
   <outline>
     <contour>
       <point x="81.2135727178164" y="26.789999999999964" type="curve" smooth="yes"/>

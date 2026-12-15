@@ -2,6 +2,9 @@
 <glyph name="eth" format="2">
   <advance width="502"/>
   <unicode hex="00F0"/>
+  <anchor x="298.4992148721678" y="723.2557103606546" name="top"/>
+  <anchor x="220.29378369900056" y="-21.25" name="bottom"/>
+  <anchor x="212.30144247299694" y="10.752151923388968" name="cedilla"/>
   <outline>
     <contour>
       <point x="173.31613281258998" y="669.1068801082697" type="curve" smooth="yes"/>

@@ -2,6 +2,9 @@
 <glyph name="X" format="2">
   <advance width="655"/>
   <unicode hex="0058"/>
+  <anchor x="327.401722895031" y="732.0085481322999" name="top"/>
+  <anchor x="327.401722895031" y="-25.000222895031122" name="bottom"/>
+  <anchor x="318.3468847633427" y="15.963854189927167" name="cedilla"/>
   <outline>
     <contour>
       <point x="24.622594915339153" y="655.575633505205" type="curve" smooth="yes"/>

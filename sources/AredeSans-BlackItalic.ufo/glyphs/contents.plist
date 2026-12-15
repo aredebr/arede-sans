@@ -416,6 +416,8 @@
     <string>brokenbar.glif</string>
     <key>bullet</key>
     <string>bullet.glif</string>
+    <key>bullet.case</key>
+    <string>bullet.case.glif</string>
     <key>c</key>
     <string>c.glif</string>
     <key>cacute</key>
@@ -424,6 +426,8 @@
     <string>caron.glif</string>
     <key>caroncomb</key>
     <string>caroncomb.glif</string>
+    <key>caroncomb.alt</key>
+    <string>caroncomb.alt.glif</string>
     <key>ccaron</key>
     <string>ccaron.glif</string>
     <key>ccedilla</key>
@@ -482,6 +486,8 @@
     <string>dotaccentcomb.glif</string>
     <key>dotbelowcomb</key>
     <string>dotbelowcomb.glif</string>
+    <key>dottedcircle</key>
+    <string>dottedcircle.glif</string>
     <key>downArrow</key>
     <string>downA_rrow.glif</string>
     <key>downBlackSmallTriangle</key>
@@ -522,6 +528,8 @@
     <string>ehookabove.glif</string>
     <key>eight</key>
     <string>eight.glif</string>
+    <key>eight.tf</key>
+    <string>eight.tf.glif</string>
     <key>eightinferior</key>
     <string>eightinferior.glif</string>
     <key>eightsuperior</key>
@@ -532,10 +540,14 @@
     <string>emacron.glif</string>
     <key>emdash</key>
     <string>emdash.glif</string>
+    <key>emdash.case</key>
+    <string>emdash.case.glif</string>
     <key>emptyset</key>
     <string>emptyset.glif</string>
     <key>endash</key>
     <string>endash.glif</string>
+    <key>endash.case</key>
+    <string>endash.case.glif</string>
     <key>eogonek</key>
     <string>eogonek.glif</string>
     <key>equal</key>
@@ -556,12 +568,16 @@
     <string>f.glif</string>
     <key>five</key>
     <string>five.glif</string>
+    <key>five.tf</key>
+    <string>five.tf.glif</string>
     <key>fiveinferior</key>
     <string>fiveinferior.glif</string>
     <key>fivesuperior</key>
     <string>fivesuperior.glif</string>
     <key>four</key>
     <string>four.glif</string>
+    <key>four.tf</key>
+    <string>four.tf.glif</string>
     <key>fourinferior</key>
     <string>fourinferior.glif</string>
     <key>foursuperior</key>
@@ -594,8 +610,12 @@
     <string>guillemetright.glif</string>
     <key>guilsinglleft</key>
     <string>guilsinglleft.glif</string>
+    <key>guilsinglleft.case</key>
+    <string>guilsinglleft.case.glif</string>
     <key>guilsinglright</key>
     <string>guilsinglright.glif</string>
+    <key>guilsinglright.case</key>
+    <string>guilsinglright.case.glif</string>
     <key>h</key>
     <string>h.glif</string>
     <key>hbar</key>
@@ -612,6 +632,8 @@
     <string>hungarumlautcomb.glif</string>
     <key>hyphen</key>
     <string>hyphen.glif</string>
+    <key>hyphen.case</key>
+    <string>hyphen.case.glif</string>
     <key>i</key>
     <string>i.glif</string>
     <key>iacute</key>
@@ -672,8 +694,6 @@
     <string>leftW_hiteS_mallT_riangle.glif</string>
     <key>leftWhiteTriangle</key>
     <string>leftW_hiteT_riangle.glif</string>
-    <key>leftanglebracket-math</key>
-    <string>leftanglebracket-math.glif</string>
     <key>less</key>
     <string>less.glif</string>
     <key>lessequal</key>
@@ -718,6 +738,8 @@
     <string>ncommaaccent.glif</string>
     <key>nine</key>
     <string>nine.glif</string>
+    <key>nine.tf</key>
+    <string>nine.tf.glif</string>
     <key>nineinferior</key>
     <string>nineinferior.glif</string>
     <key>ninesuperior</key>
@@ -780,6 +802,8 @@
     <string>ohungarumlaut.glif</string>
     <key>one</key>
     <string>one.glif</string>
+    <key>one.tf</key>
+    <string>one.tf.glif</string>
     <key>onehalf</key>
     <string>onehalf.glif</string>
     <key>oneinferior</key>
@@ -814,6 +838,8 @@
     <string>period.glif</string>
     <key>periodcentered</key>
     <string>periodcentered.glif</string>
+    <key>periodcentered.case</key>
+    <string>periodcentered.case.glif</string>
     <key>perthousand</key>
     <string>perthousand.glif</string>
     <key>peso</key>
@@ -868,8 +894,6 @@
     <string>rightW_hiteS_mallT_riangle.glif</string>
     <key>rightWhiteTriangle</key>
     <string>rightW_hiteT_riangle.glif</string>
-    <key>rightanglebracket-math</key>
-    <string>rightanglebracket-math.glif</string>
     <key>ring</key>
     <string>ring.glif</string>
     <key>ringcomb</key>
@@ -898,6 +922,8 @@
     <string>semicolon.glif</string>
     <key>seven</key>
     <string>seven.glif</string>
+    <key>seven.tf</key>
+    <string>seven.tf.glif</string>
     <key>seveninferior</key>
     <string>seveninferior.glif</string>
     <key>sevensuperior</key>
@@ -906,6 +932,8 @@
     <string>sheqel.glif</string>
     <key>six</key>
     <string>six.glif</string>
+    <key>six.tf</key>
+    <string>six.tf.glif</string>
     <key>sixinferior</key>
     <string>sixinferior.glif</string>
     <key>sixsuperior</key>
@@ -934,6 +962,8 @@
     <string>thorn.glif</string>
     <key>three</key>
     <string>three.glif</string>
+    <key>three.tf</key>
+    <string>three.tf.glif</string>
     <key>threeinferior</key>
     <string>threeinferior.glif</string>
     <key>threequarters</key>
@@ -950,6 +980,8 @@
     <string>tugrik.glif</string>
     <key>two</key>
     <string>two.glif</string>
+    <key>two.tf</key>
+    <string>two.tf.glif</string>
     <key>twoinferior</key>
     <string>twoinferior.glif</string>
     <key>twosuperior</key>
@@ -988,6 +1020,10 @@
     <string>umacron.glif</string>
     <key>underscore</key>
     <string>underscore.glif</string>
+    <key>uni27E8</key>
+    <string>uni27E_8.glif</string>
+    <key>uni27E9</key>
+    <string>uni27E_9.glif</string>
     <key>uogonek</key>
     <string>uogonek.glif</string>
     <key>upArrow</key>
@@ -1060,5 +1096,7 @@
     <string>zdotaccent.glif</string>
     <key>zero</key>
     <string>zero.glif</string>
+    <key>zero.tf</key>
+    <string>zero.tf.glif</string>
   </dict>
 </plist>

@@ -4,6 +4,7 @@
   <unicode hex="0069"/>
   <anchor x="178.42355069000905" y="33.88548961270288" name="ogonek"/>
   <anchor x="132.77379137147472" y="-25.00000000000001" name="bottom"/>
+  <anchor x="71.17671830268628" y="33.886521246836566" name="cedilla"/>
   <outline>
     <contour>
       <point x="89.65431137147473" y="430.974" type="curve" smooth="yes"/>

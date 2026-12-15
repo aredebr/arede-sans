@@ -2,6 +2,7 @@
 <glyph name="ringcomb" format="2">
   <unicode hex="030A"/>
   <anchor x="-0.04999999999999716" y="-8.68848263888679" name="_top"/>
+  <anchor x="-0.04999999999999716" y="224.70377527822086" name="top"/>
   <outline>
     <contour>
       <point x="-0.02408923611110506" y="135.3115083643191" type="line"/>

@@ -2,6 +2,9 @@
 <glyph name="Hbar" format="2">
   <advance width="731"/>
   <unicode hex="0126"/>
+  <anchor x="394.91124946313084" y="732.2568510749377" name="top"/>
+  <anchor x="297.3112494631309" y="-25.25" name="bottom"/>
+  <anchor x="288.65437281816526" y="12.353355149369772" name="cedilla"/>
   <outline>
     <contour>
       <point x="133.12624946313093" y="680.0" type="curve" smooth="yes"/>

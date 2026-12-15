@@ -2,6 +2,7 @@
 <glyph name="macroncomb" format="2">
   <unicode hex="0304"/>
   <anchor x="0.0" y="20.311500000000002" name="_top"/>
+  <anchor x="0.0" y="109.7037752782215" name="top"/>
   <outline>
     <contour>
       <point x="-135.0" y="20.311500000000002" type="curve" smooth="yes"/>

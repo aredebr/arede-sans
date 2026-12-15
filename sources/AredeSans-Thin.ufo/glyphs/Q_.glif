@@ -2,6 +2,9 @@
 <glyph name="Q" format="2">
   <advance width="755"/>
   <unicode hex="0051"/>
+  <anchor x="364.24000000000007" y="732.0043941377186" name="top"/>
+  <anchor x="474.4862626375862" y="-72.25147054745676" name="bottom"/>
+  <anchor x="466.49428654457193" y="-40.24931862406788" name="cedilla"/>
   <outline>
     <contour>
       <point x="364.24" y="675.0" type="curve" smooth="yes"/>

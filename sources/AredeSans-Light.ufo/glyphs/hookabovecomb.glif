@@ -2,6 +2,7 @@
 <glyph name="hookabovecomb" format="2">
   <unicode hex="0309"/>
   <anchor x="12.145759745500506" y="-6.125" name="_top"/>
+  <anchor x="12.145759745500506" y="227.1325444207596" name="top"/>
   <outline>
     <contour>
       <point x="-39.875" y="133.0" type="curve" smooth="yes"/>

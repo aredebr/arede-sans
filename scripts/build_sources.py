@@ -34,11 +34,16 @@ WNAME = {100: "Thin", 200: "ExtraLight", 300: "Light", 400: "Regular", 500: "Med
          700: "Bold", 800: "ExtraBold", 900: "Black"}
 T_STROKE = dict(zip(range(100, 1000, 100), [25, 35, 45, 57, 69, 81.4, 95, 108, 121]))
 SPACE_ADV = 180.0           # largura da entrepalavra (R13: 200 entre tintas, aqui 180 + margens)
-ASC, DESC = 900, -280       # hhea/typo (comprimento de linha ~1,18 em); win calculado dos contornos
+ASC, DESC = 910, -290       # hhea/typo (soma 1,2 em, mínimo do Google Fonts; typoAscender acima de Agrave); win calculado dos contornos
+WIN = (0, 0)               # (winAscent, winDescent) da família inteira, calculado em main
 LIKE = {}
 STYLES = {"redonda": dict(suffix="", fam="Roman", italic=False), "italico": dict(suffix="Italic", fam="Italic", italic=True)}
 
 SPACING_ACCENT_SB = 40.0
+DIGITS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "zero.slash"]
+CASE_GLYPHS = ["hyphen", "endash", "emdash", "periodcentered", "bullet", "guillemotleft", "guillemotright",
+               "guilsinglleft", "guilsinglright"]
+MATH_AXIS = 330.0
 
 
 def style_name(w, italic):
@@ -59,7 +64,7 @@ LIG_SB = {"f_i": ("f", "i"), "f_l": ("f", "l"), "f_f": ("f", "f"), "f_f_i": ("f"
 # em que âncora cada marca combinante encaixa; (nome da âncora na base, nome na marca, ponto de referência da marca)
 TOP = set(range(0x300, 0x310)) | {0x311, 0x30F}
 MARK_ANCHOR = {cp: "top" for cp in (0x300, 0x301, 0x302, 0x303, 0x304, 0x306, 0x307, 0x308, 0x309, 0x30A, 0x30B, 0x30C)}
-MARK_ANCHOR.update({0x323: "bottom", 0x326: "bottom", 0x327: "bottom", 0x328: "ogonek", 0x31B: "horn"})
+MARK_ANCHOR.update({0x323: "bottom", 0x326: "cedilla", 0x327: "cedilla", 0x328: "ogonek", 0x31B: "horn"})
 
 
 def mark_ref(anchor, bb):
@@ -68,7 +73,7 @@ def mark_ref(anchor, bb):
     cx = (x0 + x1) / 2
     if anchor == "top":
         return (cx, y0)
-    if anchor in ("bottom", "ogonek"):
+    if anchor in ("bottom", "ogonek", "cedilla"):
         return (cx, y1)
     return (0.0, 0.0)          # horn
 
@@ -302,6 +307,142 @@ def build_style(style, log):
                     put(carrier, a, pos, name)
     if incons:
         log.append(f"{style}: {len(incons)} âncoras inconsistentes entre composições (>1 un): {incons[:12]}")
+
+    # ---------------------------------------------------------------- âncoras para todas as letras base
+    # O R13 só fixa a posição das marcas nas combinações precompostas. Para que qualquer letra receba qualquer
+    # marca combinante (sequências decompostas), as âncoras das demais letras seguem as relações medidas no R13:
+    # top = centro da região superior + folga acima do topo; bottom (ponto abaixo) = abaixo da base;
+    # cedilla (cedilha e vírgula) = dentro da base, levemente à esquerda do centro.
+    from arede_sans.metrics import profiles
+
+    def region_center(cs, y_lo, y_hi):
+        ys_, lo_, hi_ = profiles(cs, 10.0)
+        m = (ys_ >= y_lo) & (ys_ <= y_hi) & ~np.isnan(lo_)
+        return float((lo_[m].min() + hi_[m].max()) / 2) if m.any() else None
+
+    def latin_flat(n):
+        r = rec[n]
+        return (r["kind"] == "flat" and r["cp"] is not None and unicodedata.category(chr(r["cp"])) in ("Lu", "Ll")
+                and unicodedata.name(chr(r["cp"]), "").startswith("LATIN"))
+
+    carriers = [n for n in rec if latin_flat(n)]
+    med = {}
+    for mi in range(nm):
+        gt, gb, gc, dc_ = [], [], [], []
+        for n in carriers:
+            bb = rec[n]["bbox"][mi]
+            ctr = (bb[0] + bb[2]) / 2
+            a = anchors.get(n, {})
+            if "top" in a:
+                gt.append(a["top"][mi][1] - bb[3])
+            if "bottom" in a:
+                gb.append(bb[1] - a["bottom"][mi][1])
+            if "cedilla" in a:
+                gc.append(a["cedilla"][mi][1] - bb[1])
+                dc_.append(a["cedilla"][mi][0] - ctr)
+        med[mi] = dict(top=float(np.median(gt)), bottom=float(np.median(gb)), ced=float(np.median(gc)), ced_dx=float(np.median(dc_)))
+    added = 0
+    for n in carriers + ["idotless", "jdotless"]:
+        if n not in rec or n in ("i", "j") and False:
+            continue
+        a = anchors.setdefault(n, {})
+        want = {"top": n not in ("i", "j"), "bottom": True, "cedilla": True}
+        for key, need in want.items():
+            if not need or key in a:
+                continue
+            pos = []
+            for mi in range(nm):
+                cs = rec[n]["contours"][mi]
+                bb = rec[n]["bbox"][mi]
+                if key == "top":
+                    x = region_center(cs, bb[3] - 80, bb[3])
+                    pos.append((x if x is not None else (bb[0] + bb[2]) / 2, bb[3] + med[mi]["top"]))
+                else:
+                    x = region_center(cs, bb[1], bb[1] + 80)
+                    x = x if x is not None else (bb[0] + bb[2]) / 2
+                    if key == "bottom":
+                        pos.append((x, bb[1] - med[mi]["bottom"]))
+                    else:
+                        pos.append((x + med[mi]["ced_dx"], bb[1] + med[mi]["ced"]))
+            a[key] = pos
+            added += 1
+    log.append(f"{style}: {added} âncoras geradas para letras sem composição (top/bottom/cedilla)")
+    # marcas superiores empilháveis: toda marca `top` ganha também a âncora `top` (mkmk), com a folga das já medidas
+    tops = [n for n, r in rec.items() if r["kind"] == "mark" and MARK_ANCHOR.get(r["cp"]) == "top"]
+    mark_gap = [float(np.median([anchors[n]["top"][mi][1] - rec[n]["bbox"][mi][3] for n in tops if "top" in anchors.get(n, {})]))
+                for mi in range(nm)]
+    stacked = 0
+    for n in tops:
+        if "top" not in anchors[n]:
+            anchors[n]["top"] = [(anchors[n]["_top"][mi][0], rec[n]["bbox"][mi][3] + mark_gap[mi]) for mi in range(nm)]
+            stacked += 1
+    log.append(f"{style}: {stacked} marcas superiores ganharam âncora de empilhamento")
+
+    # ---------------------------------------------------------------- auxiliares do Google Fonts
+    # caroncomb.alt: forma do caron para l, d, t, L; a R13 usa o caron comum, então a forma é a mesma
+    # (o glifo existe para o encaixe dos casos e para uma eventual forma apostrofada futura)
+    import copy
+    alt = copy.deepcopy(rec["caroncomb"])
+    alt["name"], alt["cp"] = "caroncomb.alt", None
+    rec["caroncomb.alt"] = alt
+    anchors["caroncomb.alt"] = copy.deepcopy(anchors["caroncomb"])
+    for gname in ("Lcaron", "dcaron", "lcaron", "tcaron"):
+        rec[gname]["comps"] = [("caroncomb.alt" if mn == "caroncomb" else mn, offs) for mn, offs in rec[gname]["comps"]]
+
+    # círculo pontilhado (U+25CC): 12 pontos do próprio ponto da família num anel
+    Rc, NDOT = 265.0, 12
+    dc = dict(name="dottedcircle", cp=0x25CC, kind="flat", contours=[], adv=[], dx=[0.0] * nm, bbox=[])
+    for mi, w in enumerate(MASTERS):
+        pb = rec["period"]["bbox"][mi]
+        pcx, pcy = (pb[0] + pb[2]) / 2, (pb[1] + pb[3]) / 2
+        rmax = max(pb[2] - pb[0], pb[3] - pb[1]) / 2
+        sbw = SPACING_ACCENT_SB * metrics.weight_factor(w, style)
+        adv = 2 * (Rc + rmax + sbw)
+        cx, cy = adv / 2, 350.0
+        cs = []
+        for k in range(NDOT):
+            th = math.pi / 2 + 2 * math.pi * k / NDOT
+            cs += translate(rec["period"]["contours"][mi], cx + Rc * math.cos(th) - pcx, cy + Rc * math.sin(th) - pcy)
+        dc["contours"].append(cs)
+        dc["adv"].append(adv)
+        dc["bbox"].append(bbox(cs))
+    rec["dottedcircle"] = dc
+    anchors["dottedcircle"] = {}
+    for an in ("top", "bottom", "cedilla"):
+        if an in anchors.get("O", {}):
+            anchors["dottedcircle"][an] = [(anchors["O"][an][mi][0] - rec["O"]["adv"][mi] / 2 + dc["adv"][mi] / 2, anchors["O"][an][mi][1])
+                                           for mi in range(nm)]
+    # ogonek e corno no círculo pontilhado: mesma relação com a borda e o topo/base que numa letra que já os tem
+    for an, ref, edge in (("ogonek", "U", 1), ("horn", "O", 3)):
+        if an in anchors.get(ref, {}):
+            anchors["dottedcircle"][an] = [(dc["bbox"][mi][2] - (rec[ref]["bbox"][mi][2] - anchors[ref][an][mi][0]),
+                                            anchors[ref][an][mi][1] - rec[ref]["bbox"][mi][edge] + dc["bbox"][mi][edge])
+                                           for mi in range(nm)]
+    # figuras tabulares (tnum) e sinais para versais (case): derivados por deslocamento horizontal/vertical dos
+    # próprios glifos, sem desenho novo. Figuras tabulares: largura única (a maior) com a figura centralizada.
+    digs = [d for d in DIGITS if d in rec]
+    tf_adv = [max(rec[d]["adv"][mi] for d in DIGITS[:10]) for mi in range(nm)]
+    for d in digs:
+        s = rec[d]
+        dxs = [(tf_adv[mi] - s["adv"][mi]) / 2 for mi in range(nm)]
+        rec[d + ".tf"] = dict(name=d + ".tf", cp=None, kind="flat", dx=[0.0] * nm, adv=list(tf_adv),
+                              contours=[translate(s["contours"][mi], dxs[mi]) for mi in range(nm)],
+                              bbox=[(q[0] + dxs[mi], q[1], q[2] + dxs[mi], q[3]) for mi, q in enumerate(s["bbox"])])
+    # case: sinais centrados na altura das minúsculas passam ao eixo dos sinais matemáticos (330), onde ficam entre versais
+    for c in CASE_GLYPHS:
+        if c in rec:
+            s = rec[c]
+            dys = [MATH_AXIS - (q[1] + q[3]) / 2 for q in s["bbox"]]
+            rec[c + ".case"] = dict(name=c + ".case", cp=None, kind="flat", dx=[0.0] * nm, adv=list(s["adv"]),
+                                    contours=[translate(s["contours"][mi], 0.0, dys[mi]) for mi in range(nm)],
+                                    bbox=[(q[0], q[1] + dys[mi], q[2], q[3] + dys[mi]) for mi, q in enumerate(s["bbox"])])
+    # pontos de divisão das ligaduras (caret_N) para seleção e cursor de texto
+    for lg in [n for n in rec if n.split(".")[0].count("_")]:
+        parts = lg.split(".")[0].split("_")
+        for k in range(1, len(parts)):
+            anchors.setdefault(lg, {})[f"caret_{k}"] = [
+                (rec[lg]["adv"][mi] * sum(rec[q]["adv"][mi] for q in parts[:k]) / sum(rec[q]["adv"][mi] for q in parts), 0.0)
+                for mi in range(nm)]
     log += [f"{style}: {w}" for w in warn]
     return rec, anchors
 
@@ -336,10 +477,7 @@ def ufo_for(style, rec, anchors, mi, order, features, kern):
     info.openTypeHheaAscender = ASC
     info.openTypeHheaDescender = DESC
     info.openTypeHheaLineGap = 0
-    ymax = max(r["bbox"][mi][3] for r in rec.values() if r["bbox"])
-    ymin = min(r["bbox"][mi][1] for r in rec.values() if r["bbox"])
-    info.openTypeOS2WinAscent = int(math.ceil(max(ymax, ASC)))
-    info.openTypeOS2WinDescent = int(math.ceil(max(-ymin, -DESC)))
+    info.openTypeOS2WinAscent, info.openTypeOS2WinDescent = WIN
     info.postscriptFontName = f"AredeSans-{ps_style(w, st['italic'])}"
     if st["italic"]:
         info.italicAngle = st["angle"]
@@ -410,6 +548,7 @@ def make_features(style, rec):
     marks_top = [n for n, r in rec.items() if r["kind"] == "mark" and MARK_ANCHOR.get(r["cp"]) == "top"]
     marks_all = [n for n, r in rec.items() if r["kind"] == "mark"]
     out = ["languagesystem DFLT dflt;", "languagesystem latn dflt;", "languagesystem latn ROM;", "languagesystem latn MOL;", ""]
+    marks_top.append("caroncomb.alt")
     out += [f"@TopMarks = [{' '.join(sorted(marks_top))}];", f"@AllMarks = [{' '.join(sorted(marks_all))}];", ""]
     out += ["feature ccmp {",
             "    lookup ccmp_dotless {",
@@ -418,6 +557,9 @@ def make_features(style, rec):
             "        sub j' @TopMarks by jdotless;",
             "        sub j' @AllMarks @TopMarks by jdotless;",
             "    } ccmp_dotless;",
+            "    lookup ccmp_alt_caron {",
+            "        sub [l d t L] caroncomb' by caroncomb.alt;",
+            "    } ccmp_alt_caron;",
             "} ccmp;", ""]
     out += ["feature locl {",
             "    script latn;",
@@ -428,6 +570,10 @@ def make_features(style, rec):
             "    sub scedilla by scommaaccent;",
             "    sub Scedilla by Scommaaccent;",
             "} locl;", ""]
+    tf = [d for d in DIGITS if d + ".tf" in rec]
+    out += ["feature tnum {"] + [f"    sub {d} by {d}.tf;" for d in tf] + ["} tnum;", ""]
+    cs = [c for c in CASE_GLYPHS if c + ".case" in rec]
+    out += ["feature case {"] + [f"    sub {c} by {c}.case;" for c in cs] + ["} case;", ""]
     if style == "redonda":
         out += ["feature liga {",
                 "    sub f f i by f_f_i;", "    sub f f l by f_f_l;", "    sub f f by f_f;",
@@ -440,7 +586,7 @@ def make_features(style, rec):
                 "    };",
                 "    sub a by a.alt;",
                 "} ss01;", "",
-                "feature zero {", "    sub zero by zero.slash;", "} zero;", ""]
+                "feature zero {", "    sub zero by zero.slash;", "    sub zero.tf by zero.slash.tf;", "} zero;", ""]
     return "\n".join(out)
 
 
@@ -486,6 +632,7 @@ def main():
     SRC.mkdir(exist_ok=True)
     log = []
     gnames = gf_names()
+    built = []
     for style in a.styles.split(","):
         rec, anchors = build_style(style, log)
         st = STYLES[style]
@@ -495,6 +642,8 @@ def main():
         order = [".notdef"] + [n for n, cp in gnames.items() if cp is not None and (n in rec or n in ("space", "nbspace"))]
         if style == "redonda":
             order += [g for g in ALTERNATES.values()]
+        order += ["caroncomb.alt", "dottedcircle"]
+        order += [n for n in rec if n.endswith(".tf")] + [n for n in rec if n.endswith(".case")]
         kern = None
         if not a.no_kern:
             group_of = {}
@@ -510,6 +659,13 @@ def main():
             kern["pairs"] = dict(nz)
             log.append(f"{style}: {len(kern['pairs'])} pares de classes de kerning, {len(kern['groups'])} classes, fator óptico {kern['factor'] if kern['factor'] is not None else 'herdado do romano'}")
         features = make_features(style, rec)
+        built.append((style, rec, anchors, order, kern, features))
+    global WIN
+    ext = [(r["bbox"][mi][1], r["bbox"][mi][3]) for _, rec_, _, _, _, _ in built for r in rec_.values() if r.get("bbox") for mi in range(len(MASTERS))]
+    WIN = (int(math.ceil(max(max(e[1] for e in ext), ASC))) + 6, int(math.ceil(max(-min(e[0] for e in ext), -DESC))) + 6)
+    log.append(f"win da família: {WIN}")
+    for style, rec, anchors, order, kern, features in built:
+        st = STYLES[style]
         for mi, w in enumerate(MASTERS):
             f = ufo_for(style, rec, anchors, mi, order, features, kern)
             fn = SRC / ufo_name(w, st["italic"])

@@ -3,8 +3,8 @@ languagesystem latn dflt;
 languagesystem latn ROM;
 languagesystem latn MOL;
 
-@TopMarks = [acutecomb brevecomb caroncomb circumflexcomb dieresiscomb dotaccentcomb gravecomb hookabovecomb hungarumlautcomb macroncomb ringcomb tildecomb];
-@AllMarks = [acutecomb brevecomb caroncomb cedillacomb circumflexcomb commaaccentcomb dieresiscomb dotaccentcomb dotbelowcomb gravecomb hookabovecomb horncomb hungarumlautcomb macroncomb ogonekcomb ringcomb tildecomb];
+@TopMarks = [acutecomb brevecomb caroncomb caroncomb.alt circumflexcomb dieresiscomb dotaccentcomb gravecomb hookabovecomb hungarumlautcomb macroncomb ringcomb tildecomb];
+@AllMarks = [acutecomb brevecomb caroncomb caroncomb.alt cedillacomb circumflexcomb commaaccentcomb dieresiscomb dotaccentcomb dotbelowcomb gravecomb hookabovecomb horncomb hungarumlautcomb macroncomb ogonekcomb ringcomb tildecomb];
 
 feature ccmp {
     lookup ccmp_dotless {
@@ -13,6 +13,9 @@ feature ccmp {
         sub j' @TopMarks by jdotless;
         sub j' @AllMarks @TopMarks by jdotless;
     } ccmp_dotless;
+    lookup ccmp_alt_caron {
+        sub [l d t L] caroncomb' by caroncomb.alt;
+    } ccmp_alt_caron;
 } ccmp;
 
 feature locl {
@@ -24,6 +27,30 @@ feature locl {
     sub scedilla by scommaaccent;
     sub Scedilla by Scommaaccent;
 } locl;
+
+feature tnum {
+    sub zero by zero.tf;
+    sub one by one.tf;
+    sub two by two.tf;
+    sub three by three.tf;
+    sub four by four.tf;
+    sub five by five.tf;
+    sub six by six.tf;
+    sub seven by seven.tf;
+    sub eight by eight.tf;
+    sub nine by nine.tf;
+    sub zero.slash by zero.slash.tf;
+} tnum;
+
+feature case {
+    sub hyphen by hyphen.case;
+    sub endash by endash.case;
+    sub emdash by emdash.case;
+    sub periodcentered by periodcentered.case;
+    sub bullet by bullet.case;
+    sub guilsinglleft by guilsinglleft.case;
+    sub guilsinglright by guilsinglright.case;
+} case;
 
 feature liga {
     sub f f i by f_f_i;
@@ -46,4 +73,5 @@ feature ss01 {
 
 feature zero {
     sub zero by zero.slash;
+    sub zero.tf by zero.slash.tf;
 } zero;

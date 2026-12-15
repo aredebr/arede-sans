@@ -2,6 +2,9 @@
 <glyph name="Dcroat" format="2">
   <advance width="722"/>
   <unicode hex="0110"/>
+  <anchor x="372.31927363709383" y="754.7622590905258" name="top"/>
+  <anchor x="273.6947837116992" y="-47.75" name="bottom"/>
+  <anchor x="263.71034281468565" y="3.856008732100239" name="cedilla"/>
   <outline>
     <contour>
       <point x="165.131482199943" y="637.25" type="line"/>

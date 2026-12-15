@@ -2,6 +2,9 @@
 <glyph name="Eth" format="2">
   <advance width="703"/>
   <unicode hex="00D0"/>
+  <anchor x="365.10235714293026" y="766.4626119179572" name="top"/>
+  <anchor x="263.9524504855319" y="-59.45" name="bottom"/>
+  <anchor x="253.6048277544843" y="-0.5634787531634373" name="cedilla"/>
   <outline>
     <contour>
       <point x="176.3757152230853" y="625.55" type="line"/>

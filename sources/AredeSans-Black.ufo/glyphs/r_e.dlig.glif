@@ -1,6 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="r_e.dlig" format="2">
   <advance width="879"/>
+  <anchor x="395.03962389655095" y="0.0" name="caret_1"/>
   <outline>
     <contour>
       <point x="135.07999999999998" y="15.0" type="curve" smooth="yes"/>

@@ -2,6 +2,9 @@
 <glyph name="germandbls" format="2">
   <advance width="518"/>
   <unicode hex="00DF"/>
+  <anchor x="243.2641828203537" y="752.2568510749377" name="top"/>
+  <anchor x="247.48963884385125" y="-31.57773989710398" name="bottom"/>
+  <anchor x="238.83283469888605" y="6.025615252265792" name="cedilla"/>
   <outline>
     <contour>
       <point x="66.5" y="15.0" type="curve" smooth="yes"/>

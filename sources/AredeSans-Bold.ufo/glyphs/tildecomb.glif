@@ -2,6 +2,7 @@
 <glyph name="tildecomb" format="2">
   <unicode hex="0303"/>
   <anchor x="0.0" y="22.89820372946484" name="_top"/>
+  <anchor x="0.0" y="173.11549551575587" name="top"/>
   <outline>
     <contour>
       <point x="-115.77402068603735" y="40.9196681227978" type="curve" smooth="yes"/>

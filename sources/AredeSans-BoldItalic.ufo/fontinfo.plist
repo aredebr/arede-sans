@@ -15,9 +15,9 @@
     <key>italicAngle</key>
     <real>-9.65</real>
     <key>openTypeHheaAscender</key>
-    <integer>900</integer>
+    <integer>910</integer>
     <key>openTypeHheaDescender</key>
-    <integer>-280</integer>
+    <integer>-290</integer>
     <key>openTypeHheaLineGap</key>
     <integer>0</integer>
     <key>openTypeNameDesigner</key>
@@ -29,9 +29,9 @@
     <key>openTypeOS2Type</key>
     <array/>
     <key>openTypeOS2TypoAscender</key>
-    <integer>900</integer>
+    <integer>910</integer>
     <key>openTypeOS2TypoDescender</key>
-    <integer>-280</integer>
+    <integer>-290</integer>
     <key>openTypeOS2TypoLineGap</key>
     <integer>0</integer>
     <key>openTypeOS2WeightClass</key>
@@ -39,9 +39,9 @@
     <key>openTypeOS2WidthClass</key>
     <integer>5</integer>
     <key>openTypeOS2WinAscent</key>
-    <integer>1195</integer>
+    <integer>1216</integer>
     <key>openTypeOS2WinDescent</key>
-    <integer>336</integer>
+    <integer>380</integer>
     <key>postscriptFontName</key>
     <string>AredeSans-BoldItalic</string>
     <key>postscriptUnderlinePosition</key>

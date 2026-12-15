@@ -2,7 +2,9 @@
 <glyph name="K" format="2">
   <advance width="637"/>
   <unicode hex="004B"/>
-  <anchor x="310.58805510807434" y="7.002151923388883" name="bottom"/>
+  <anchor x="310.58805510807434" y="7.002151923388883" name="cedilla"/>
+  <anchor x="304.1425099154171" y="732.0043941377186" name="top"/>
+  <anchor x="318.513780194741" y="-25.0" name="bottom"/>
   <outline>
     <contour>
       <point x="19.442519731818" y="688.25" type="curve" smooth="yes"/>

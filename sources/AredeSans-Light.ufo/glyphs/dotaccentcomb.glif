@@ -2,6 +2,7 @@
 <glyph name="dotaccentcomb" format="2">
   <unicode hex="0307"/>
   <anchor x="0.0" y="0.0" name="_top"/>
+  <anchor x="0.0" y="67.10798144681243" name="top"/>
   <outline>
     <contour>
       <point x="23.55" y="23.55" type="curve" smooth="yes"/>

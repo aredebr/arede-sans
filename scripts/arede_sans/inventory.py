@@ -39,6 +39,8 @@ def gf_names():
     for n in names:
         info = glyphdata.get_glyph(n)
         cp = int(info.unicode, 16) if info and info.unicode else None
+        if "-" in n:                        # nomes GF como leftanglebracket-math não são válidos (fontbakery valid_glyphnames)
+            n = f"uni{cp:04X}" if cp else n.replace("-", "_")
         out[n] = cp
     return out
 

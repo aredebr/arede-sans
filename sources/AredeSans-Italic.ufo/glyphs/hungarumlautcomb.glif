@@ -2,6 +2,7 @@
 <glyph name="hungarumlautcomb" format="2">
   <unicode hex="030B"/>
   <anchor x="-4.999999999999986" y="-10.02429560890506" name="_top"/>
+  <anchor x="-4.999999999999986" y="187.03399444289323" name="top"/>
   <outline>
     <contour>
       <point x="-117.39589612906914" y="-1.2361683240081618" type="curve" smooth="yes"/>

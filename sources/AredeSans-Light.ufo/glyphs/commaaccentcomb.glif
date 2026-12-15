@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="commaaccentcomb" format="2">
   <unicode hex="0326"/>
-  <anchor x="-7.313054144965633" y="37.728355149369754" name="_bottom"/>
+  <anchor x="-7.313054144965633" y="37.728355149369754" name="_cedilla"/>
   <outline>
     <contour>
       <point x="5.006612291319996" y="-24.303998666123224" type="curve" smooth="yes"/>

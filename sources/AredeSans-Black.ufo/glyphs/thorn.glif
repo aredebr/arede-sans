@@ -2,6 +2,9 @@
 <glyph name="thorn" format="2">
   <advance width="588"/>
   <unicode hex="00FE"/>
+  <anchor x="79.09" y="766.462611917957" name="top"/>
+  <anchor x="79.09" y="-254.45" name="bottom"/>
+  <anchor x="68.7398933881466" y="-195.5630787531634" name="cedilla"/>
   <outline>
     <contour>
       <point x="24.64" y="680.0" type="curve" smooth="yes"/>

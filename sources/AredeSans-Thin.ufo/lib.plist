@@ -368,7 +368,7 @@
       <string>leftRightArrow</string>
       <string>leftWhiteSmallTriangle</string>
       <string>leftWhiteTriangle</string>
-      <string>leftanglebracket-math</string>
+      <string>uni27E8</string>
       <string>lessequal</string>
       <string>liraTurkish</string>
       <string>literSign</string>
@@ -401,7 +401,7 @@
       <string>rightBlackTriangle</string>
       <string>rightWhiteSmallTriangle</string>
       <string>rightWhiteTriangle</string>
-      <string>rightanglebracket-math</string>
+      <string>uni27E9</string>
       <string>ruble</string>
       <string>rupee</string>
       <string>rupeeIndian</string>
@@ -541,6 +541,26 @@
       <string>f_f_i</string>
       <string>f_f_l</string>
       <string>r_e.dlig</string>
+      <string>caroncomb.alt</string>
+      <string>dottedcircle</string>
+      <string>zero.tf</string>
+      <string>one.tf</string>
+      <string>two.tf</string>
+      <string>three.tf</string>
+      <string>four.tf</string>
+      <string>five.tf</string>
+      <string>six.tf</string>
+      <string>seven.tf</string>
+      <string>eight.tf</string>
+      <string>nine.tf</string>
+      <string>zero.slash.tf</string>
+      <string>hyphen.case</string>
+      <string>endash.case</string>
+      <string>emdash.case</string>
+      <string>periodcentered.case</string>
+      <string>bullet.case</string>
+      <string>guilsinglleft.case</string>
+      <string>guilsinglright.case</string>
     </array>
     <key>public.openTypeCategories</key>
     <dict>
@@ -958,6 +978,8 @@
       <string>base</string>
       <key>bullet</key>
       <string>base</string>
+      <key>bullet.case</key>
+      <string>base</string>
       <key>c</key>
       <string>base</string>
       <key>cacute</key>
@@ -965,6 +987,8 @@
       <key>caron</key>
       <string>base</string>
       <key>caroncomb</key>
+      <string>mark</string>
+      <key>caroncomb.alt</key>
       <string>mark</string>
       <key>ccaron</key>
       <string>base</string>
@@ -1024,6 +1048,8 @@
       <string>mark</string>
       <key>dotbelowcomb</key>
       <string>mark</string>
+      <key>dottedcircle</key>
+      <string>base</string>
       <key>downArrow</key>
       <string>base</string>
       <key>downBlackSmallTriangle</key>
@@ -1064,6 +1090,8 @@
       <string>base</string>
       <key>eight</key>
       <string>base</string>
+      <key>eight.tf</key>
+      <string>base</string>
       <key>eightinferior</key>
       <string>base</string>
       <key>eightsuperior</key>
@@ -1074,9 +1102,13 @@
       <string>base</string>
       <key>emdash</key>
       <string>base</string>
+      <key>emdash.case</key>
+      <string>base</string>
       <key>emptyset</key>
       <string>base</string>
       <key>endash</key>
+      <string>base</string>
+      <key>endash.case</key>
       <string>base</string>
       <key>eogonek</key>
       <string>base</string>
@@ -1108,11 +1140,15 @@
       <string>ligature</string>
       <key>five</key>
       <string>base</string>
+      <key>five.tf</key>
+      <string>base</string>
       <key>fiveinferior</key>
       <string>base</string>
       <key>fivesuperior</key>
       <string>base</string>
       <key>four</key>
+      <string>base</string>
+      <key>four.tf</key>
       <string>base</string>
       <key>fourinferior</key>
       <string>base</string>
@@ -1146,7 +1182,11 @@
       <string>base</string>
       <key>guilsinglleft</key>
       <string>base</string>
+      <key>guilsinglleft.case</key>
+      <string>base</string>
       <key>guilsinglright</key>
+      <string>base</string>
+      <key>guilsinglright.case</key>
       <string>base</string>
       <key>h</key>
       <string>base</string>
@@ -1163,6 +1203,8 @@
       <key>hungarumlautcomb</key>
       <string>mark</string>
       <key>hyphen</key>
+      <string>base</string>
+      <key>hyphen.case</key>
       <string>base</string>
       <key>i</key>
       <string>base</string>
@@ -1224,8 +1266,6 @@
       <string>base</string>
       <key>leftWhiteTriangle</key>
       <string>base</string>
-      <key>leftanglebracket-math</key>
-      <string>base</string>
       <key>less</key>
       <string>base</string>
       <key>lessequal</key>
@@ -1269,6 +1309,8 @@
       <key>ncommaaccent</key>
       <string>base</string>
       <key>nine</key>
+      <string>base</string>
+      <key>nine.tf</key>
       <string>base</string>
       <key>nineinferior</key>
       <string>base</string>
@@ -1332,6 +1374,8 @@
       <string>base</string>
       <key>one</key>
       <string>base</string>
+      <key>one.tf</key>
+      <string>base</string>
       <key>onehalf</key>
       <string>base</string>
       <key>oneinferior</key>
@@ -1365,6 +1409,8 @@
       <key>period</key>
       <string>base</string>
       <key>periodcentered</key>
+      <string>base</string>
+      <key>periodcentered.case</key>
       <string>base</string>
       <key>perthousand</key>
       <string>base</string>
@@ -1422,8 +1468,6 @@
       <string>base</string>
       <key>rightWhiteTriangle</key>
       <string>base</string>
-      <key>rightanglebracket-math</key>
-      <string>base</string>
       <key>ring</key>
       <string>base</string>
       <key>ringcomb</key>
@@ -1452,6 +1496,8 @@
       <string>base</string>
       <key>seven</key>
       <string>base</string>
+      <key>seven.tf</key>
+      <string>base</string>
       <key>seveninferior</key>
       <string>base</string>
       <key>sevensuperior</key>
@@ -1459,6 +1505,8 @@
       <key>sheqel</key>
       <string>base</string>
       <key>six</key>
+      <string>base</string>
+      <key>six.tf</key>
       <string>base</string>
       <key>sixinferior</key>
       <string>base</string>
@@ -1488,6 +1536,8 @@
       <string>base</string>
       <key>three</key>
       <string>base</string>
+      <key>three.tf</key>
+      <string>base</string>
       <key>threeinferior</key>
       <string>base</string>
       <key>threequarters</key>
@@ -1503,6 +1553,8 @@
       <key>tugrik</key>
       <string>base</string>
       <key>two</key>
+      <string>base</string>
+      <key>two.tf</key>
       <string>base</string>
       <key>twoinferior</key>
       <string>base</string>
@@ -1541,6 +1593,10 @@
       <key>umacron</key>
       <string>base</string>
       <key>underscore</key>
+      <string>base</string>
+      <key>uni27E8</key>
+      <string>base</string>
+      <key>uni27E9</key>
       <string>base</string>
       <key>uogonek</key>
       <string>base</string>
@@ -1615,6 +1671,10 @@
       <key>zero</key>
       <string>base</string>
       <key>zero.slash</key>
+      <string>base</string>
+      <key>zero.slash.tf</key>
+      <string>base</string>
+      <key>zero.tf</key>
       <string>base</string>
     </dict>
   </dict>

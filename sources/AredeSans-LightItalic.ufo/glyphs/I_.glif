@@ -5,6 +5,7 @@
   <anchor x="200.4667695978087" y="732.0068510749377" name="top"/>
   <anchor x="277.50048358767583" y="12.602607109855997" name="ogonek"/>
   <anchor x="200.46467639932078" y="-25.0" name="bottom"/>
+  <anchor x="136.56193364697953" y="12.605613558057064" name="cedilla"/>
   <outline>
     <contour>
       <point x="156.34025431341706" y="647.8629503268271" type="curve" smooth="yes"/>

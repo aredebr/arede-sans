@@ -4,6 +4,6 @@
   <unicode hex="013E"/>
   <outline>
     <component base="l"/>
-    <component base="caroncomb" xOffset="123.72210938253173" yOffset="716.7079999999993"/>
+    <component base="caroncomb.alt" xOffset="123.72210938253173" yOffset="716.7079999999993"/>
   </outline>
 </glyph>

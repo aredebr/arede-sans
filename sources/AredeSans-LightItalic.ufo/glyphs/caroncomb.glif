@@ -2,6 +2,7 @@
 <glyph name="caroncomb" format="2">
   <unicode hex="030C"/>
   <anchor x="1.4210854715202004e-14" y="-14.054629016023842" name="_top"/>
+  <anchor x="1.4210854715202004e-14" y="183.13128078713845" name="top"/>
   <outline>
     <contour>
       <point x="-138.78280794100337" y="133.22928080950808" type="curve" smooth="yes"/>

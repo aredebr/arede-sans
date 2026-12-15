@@ -2,6 +2,7 @@
 <glyph name="dieresiscomb" format="2">
   <unicode hex="0308"/>
   <anchor x="0.0" y="1.507000000000005" name="_top"/>
+  <anchor x="0.0" y="104.60669924522072" name="top"/>
   <outline>
     <contour>
       <point x="-44.457" y="43.050000000000004" type="curve" smooth="yes"/>

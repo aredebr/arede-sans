@@ -3,7 +3,8 @@
   <advance width="650"/>
   <unicode hex="0043"/>
   <anchor x="324.77861204695813" y="732.0068510749377" name="top"/>
-  <anchor x="316.1194647035044" y="19.224355149369767" name="bottom"/>
+  <anchor x="316.1194647035044" y="19.224355149369767" name="cedilla"/>
+  <anchor x="287.246782440754" y="-18.37919999999997" name="bottom"/>
   <outline>
     <contour>
       <point x="623.2187805844204" y="602.6323943032872" type="curve" smooth="yes"/>
