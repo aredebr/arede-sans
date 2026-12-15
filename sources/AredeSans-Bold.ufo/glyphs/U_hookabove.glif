@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Uhookabove" format="2">
+  <advance width="700"/>
+  <unicode hex="1EE6"/>
+  <outline>
+    <component base="U"/>
+    <component base="hookabovecomb" xOffset="337.9929999999995" yOffset="751.1100000000005"/>
+  </outline>
+</glyph>

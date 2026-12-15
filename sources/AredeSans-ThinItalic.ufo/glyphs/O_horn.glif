@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Ohorn" format="2">
+  <advance width="662"/>
+  <unicode hex="01A0"/>
+  <anchor x="330.9261545343531" y="755.0043941377186" name="top"/>
+  <anchor x="330.92481200015055" y="-25.0" name="bottom"/>
+  <outline>
+    <component base="O"/>
+    <component base="horncomb" xOffset="630.0538120001511" yOffset="618.375"/>
+  </outline>
+</glyph>

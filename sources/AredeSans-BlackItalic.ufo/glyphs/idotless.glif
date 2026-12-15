@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="idotless" format="2">
+  <advance width="220"/>
+  <unicode hex="0131"/>
+  <anchor x="110.20992128740241" y="566.4636119179569" name="top"/>
+  <anchor x="74.6562085656871" y="-59.45" name="bottom"/>
+  <anchor x="64.30858583463946" y="-0.5634787531634373" name="cedilla"/>
+  <outline>
+    <contour>
+      <point x="95.82311522308531" y="480.0" type="curve" smooth="yes"/>
+      <point x="22.223115223085316" y="20.0" type="line" smooth="yes"/>
+      <point x="17.411610482559446" y="-10.071904628286713"/>
+      <point x="36.42652487249582" y="-34.45"/>
+      <point x="64.6941152230853" y="-34.45" type="curve" smooth="yes"/>
+      <point x="92.96170557367482" y="-34.45"/>
+      <point x="119.77761048255944" y="-10.071904628286706"/>
+      <point x="124.58911522308533" y="20.0" type="curve" smooth="yes"/>
+      <point x="198.1891152230853" y="480.0" type="line" smooth="yes"/>
+      <point x="203.0006199636112" y="510.0719046282867"/>
+      <point x="183.9857055736748" y="534.45"/>
+      <point x="155.7181152230853" y="534.45" type="curve" smooth="yes"/>
+      <point x="127.45052487249582" y="534.45"/>
+      <point x="100.6346199636112" y="510.0719046282867"/>
+    </contour>
+  </outline>
+</glyph>

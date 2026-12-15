@@ -2,7 +2,17 @@
 
 Família tipográfica autoral da a.rede, derivada da assinatura. **Arede Sans é nome de trabalho.**
 
-Repositório privado. Estado atual: em construção. A concepção R13 foi aprovada como referência artística oficial para a realização. Isso não é homologação da fonte compilada. Licença, publicação, nome definitivo e adoção institucional continuam reservados à aprovação do Marcel e **não estão decididos**.
+Repositório privado. A concepção R13 foi aprovada como referência artística oficial para a realização. Isso não é homologação da fonte compilada. Licença, publicação, nome definitivo e adoção institucional continuam reservados à aprovação do Marcel e **não estão decididos**. Este repositório não tem licença de propósito.
+
+## Estado
+
+| Marco | Situação |
+| --- | --- |
+| Concepção R13 | aprovada como referência artística |
+| Fontes editáveis (UFO + designspace) | geradas por script a partir da R13 |
+| Fontes compiladas (VF romano e itálico, eixo `wght` 100 a 900) | compiladas, para apreciação privada |
+| Fonte qualificada | não: faltam revisão artística da compilada e decisões de publicação |
+| Publicação, licença, adoção | não decididas |
 
 ## Estrutura
 
@@ -10,33 +20,53 @@ Repositório privado. Estado atual: em construção. A concepção R13 foi aprov
 heritage/           patrimônio preservado, somente leitura
   r13/              pacote R13 (vetores SVG, medições, espaçamento, refinar.py)
   MANIFEST-R13.sha256, BASE-R12.sha256
-scripts/            construção e verificação
-  arede_sans/       geom, svgglyph, stroker, reference
+scripts/
+  arede_sans/       geom, svgglyph, stroker, reference, inventory, kerning
+  build_sources.py  R13 -> UFOs + designspaces (5 mestres por estilo)
+  build.sh          UFOs -> VFs (gftools builder) -> meta
+  qa.sh             testes de modelagem + Fontbakery
+  build_specimen.py gera documentation/especime/index.html (HTML único, fontes embutidas)
+  postprocess.py    tabela meta
+  proof.py          provas visuais (HarfBuzz + FreeType)
   audit_svg.py, audit_compat.py, check_family.py
-sources/            fontes editáveis (UFO e designspace)
-fonts/              fontes compiladas (geradas)
-documentation/      espécime tipográfico
-tests/
+sources/            fontes editáveis (UFO, designspace, config.yaml do gftools)
+fonts/variable/     AredeSans[wght].ttf, AredeSans-Italic[wght].ttf
+documentation/      espécime tipográfico navegável (especime/template.html + index.html gerado)
+tests/              testes de modelagem (HarfBuzz)
 build/              saídas locais (fora do Git)
 ```
 
-## Princípios
+## Como a família é construída
 
 - A R13 e as versões anteriores ficam intactas em `heritage/`.
-- Os contornos profissionais nascem dos esqueletos de traço da R13 por um conversor analítico próprio. Os pesos têm estrutura idêntica, o que dá compatibilidade de interpolação por construção.
-- Nunca rodar `heritage/r13/refinar.py` sobre as masters profissionais: ele regenera `vetores/`.
-- O build é reproduzível e verificável por script.
+- Os contornos nascem dos esqueletos de traço da R13 por um conversor analítico próprio. Os pesos têm estrutura idêntica, o que dá compatibilidade de interpolação por construção.
+- Cinco mestres por estilo: 100, 300, 400 (padrão), 700 e 900. A interpolação linear entre eles reproduz a R13 dentro de cerca de 1 unidade (UPM 1000), por isso não há tabela `avar`.
+- O itálico não é cisalhamento do romano. Tem glifos mais estreitos e posicionamento próprio. Ângulo -9,65°.
+- Cobertura: Google Fonts Kernel + Core + Plus + Vietnamese (glyphsets 1.1.3), 528 posições, mais 72 alternados (só romano).
+- Kerning óptico calibrado nos 40 pares da R13 (1.753 pares de classes, 120 classes). O itálico herda a tabela do romano com folga mínima reverificada.
+- Marcas: âncoras sintetizadas para todas as letras latinas a partir das medianas medidas na R13, empilhamento (`mkmk`), `ccmp` com i/j sem pingo, círculo pontilhado para marcas soltas.
+- Recursos OpenType: `kern`, `mark`, `mkmk`, `ccmp`, `locl` (romeno/moldavo), `liga` (fi fl ff ffi ffl), `dlig`, `ss01`, `zero`, `tnum`, `case`.
+- Verticais: ascender 910, descender -290 (hhea 1200); win calculado para a família inteira.
 
 ## Ambiente
 
 ```
 uv venv --python 3.12 .venv
 uv pip install -r requirements.txt
+source .venv/bin/activate
+./scripts/build.sh      # gera as fontes editáveis e as VFs
+./scripts/qa.sh         # testes de modelagem e Fontbakery (perfil Google Fonts)
+python scripts/build_specimen.py   # espécime navegável; abrir documentation/especime/index.html
 ```
 
-## Verificações já disponíveis
+Os UFOs são gerados por script. Edição manual neles é sobrescrita no próximo `build_sources.py`.
+
+**Nunca rodar `heritage/r13/refinar.py` sobre as masters profissionais:** ele regenera `vetores/`.
+
+## Verificações
 
 ```
+python tests/test_shaping.py       # 10 testes de modelagem com HarfBuzz
 python scripts/audit_svg.py        # estrutura dos 9.540 SVGs
 python scripts/audit_compat.py     # compatibilidade entre os 9 pesos
 python scripts/check_family.py --style redonda --only-compat
@@ -44,3 +74,37 @@ python scripts/check_family.py --style italico
 ```
 
 `check_family.py` converte cada glifo nos 9 pesos e compara o resultado com o desenho de referência (Skia), por rasterização.
+
+## Fontbakery
+
+Resultado atual do perfil Google Fonts (`--skip-network`): 0 ERROR e 0 FAIL, fora de duas checagens que dependem de decisão do Marcel e por isso `qa.sh` as exclui. Há ainda um aviso da mesma natureza.
+
+- `googlefonts/font_copyright` (FAIL): exige URL pública do repositório. O repositório é privado.
+- `googlefonts/name/version_format` (FAIL): exige versão 1.000 ou maior. A versão atual é 0.1.
+- `googlefonts/vendor_id` (aviso): o ID de fabricante depende da publicação.
+
+Avisos conhecidos e aceitos por ora: ausência de `avar` (progressão já linear), larguras dos sinais matemáticos (`<`, `>`, `≤`, `≥`, `¬`, `×`, `≈` fora da largura comum), sobreposições nos contornos de traço (normais em VF), pontos de partida diferentes entre mestres em alguns glifos (a interpolação foi verificada visualmente), `article` e `unreachable_subsetting` (dependem de METADATA.pb).
+
+## Alertas do Dependabot
+
+Os alertas abertos vêm todos de `heritage/r13/requirements.txt`, arquivo do patrimônio preservado que fixa uma versão antiga de Pillow. Esse arquivo não é usado na construção; o ambiente de trabalho usa o `requirements.txt` da raiz. Não alterei o patrimônio. Cabe ao Marcel decidir se os alertas são dispensados como não aplicáveis.
+
+## Pontos para apreciação do Marcel
+
+Itens que não apliquei sem decisão dele, por tocarem a personalidade artística ou a publicação:
+
+- Espaçamento da R13 é muito justo, de display. Para texto corrido talvez valha um eixo `opsz` ou uma versão de texto mais aberta.
+- Espaço entre palavras: proposta de 180 (a R13 usa 200 entre tintas).
+- Irregularidades de largura da R13 suavizadas pela interpolação (por exemplo `u` no peso 800).
+- Raio do ponto com inflexão no peso 200.
+- Conjunto de mestres mudou para incluir 400 como padrão.
+- Kerning do itálico ainda sem ajuste individual: pares T/V/A ficam um pouco mais soltos que no romano.
+- `caroncomb.alt` (caron em L, d, t) está igual ao caron comum. Um caron em forma de apóstrofo seria uma opção artística.
+- Largura dos sinais matemáticos.
+- Sem frações, sobrescritos e subscritos: dígitos reduzidos de traço único ficariam finos demais; exigem redesenho do traço.
+- Âncoras de ogonek e corno só existem nas bases pré-compostas.
+- O gancho do j é longo. O kerning de letra+j foi corrigido, mas palavras que começam com j ainda abrem um vão. Encurtar o gancho seria decisão artística. O j sem pingo (ĵ, ǰ) vem da R13 mais estreito (255) que o j comum (373).
+
+## Fora do escopo desta fase
+
+Publicação, licença, URL de copyright, versão 1.000, vendor ID, adoção em produtos, renomear a Arede Display.

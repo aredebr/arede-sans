@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="hyphen" format="2">
+  <advance width="354"/>
+  <unicode hex="002D"/>
+  <outline>
+    <contour>
+      <point x="52.077600000000004" y="231.5" type="curve" smooth="yes"/>
+      <point x="302.0776" y="231.5" type="line" smooth="yes"/>
+      <point x="309.5334441227157" y="231.5"/>
+      <point x="315.5776" y="237.54415587728428"/>
+      <point x="315.5776" y="245.0" type="curve" smooth="yes"/>
+      <point x="315.5776" y="252.45584412271572"/>
+      <point x="309.5334441227157" y="258.5"/>
+      <point x="302.0776" y="258.5" type="curve" smooth="yes"/>
+      <point x="52.077600000000004" y="258.5" type="line" smooth="yes"/>
+      <point x="44.62175587728429" y="258.5"/>
+      <point x="38.577600000000004" y="252.45584412271572"/>
+      <point x="38.577600000000004" y="245.0" type="curve" smooth="yes"/>
+      <point x="38.577600000000004" y="237.54415587728428"/>
+      <point x="44.62175587728429" y="231.5"/>
+    </contour>
+  </outline>
+</glyph>

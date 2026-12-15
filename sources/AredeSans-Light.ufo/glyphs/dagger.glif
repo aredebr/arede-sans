@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dagger" format="2">
+  <advance width="413"/>
+  <unicode hex="2020"/>
+  <outline>
+    <contour>
+      <point x="185.0" y="690.0" type="curve" smooth="yes"/>
+      <point x="185.0" y="-90.0" type="line" smooth="yes"/>
+      <point x="185.0" y="-101.80508652763321"/>
+      <point x="194.56991347236678" y="-111.375"/>
+      <point x="206.375" y="-111.375" type="curve" smooth="yes"/>
+      <point x="218.18008652763322" y="-111.375"/>
+      <point x="227.75" y="-101.80508652763321"/>
+      <point x="227.75" y="-90.0" type="curve" smooth="yes"/>
+      <point x="227.75" y="690.0" type="line" smooth="yes"/>
+      <point x="227.75" y="701.8050865276332"/>
+      <point x="218.18008652763322" y="711.375"/>
+      <point x="206.375" y="711.375" type="curve" smooth="yes"/>
+      <point x="194.56991347236678" y="711.375"/>
+      <point x="185.0" y="701.8050865276332"/>
+    </contour>
+    <contour>
+      <point x="39.375" y="438.625" type="curve" smooth="yes"/>
+      <point x="373.375" y="438.625" type="line" smooth="yes"/>
+      <point x="385.1800865276332" y="438.625"/>
+      <point x="394.75" y="448.1949134723668"/>
+      <point x="394.75" y="460.0" type="curve" smooth="yes"/>
+      <point x="394.75" y="471.8050865276332"/>
+      <point x="385.1800865276332" y="481.375"/>
+      <point x="373.375" y="481.375" type="curve" smooth="yes"/>
+      <point x="39.375" y="481.375" type="line" smooth="yes"/>
+      <point x="27.569913472366792" y="481.375"/>
+      <point x="18.0" y="471.8050865276332"/>
+      <point x="18.0" y="460.0" type="curve" smooth="yes"/>
+      <point x="18.0" y="448.1949134723668"/>
+      <point x="27.569913472366785" y="438.625"/>
+    </contour>
+  </outline>
+</glyph>

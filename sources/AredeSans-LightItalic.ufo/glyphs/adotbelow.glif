@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="adotbelow" format="2">
+  <advance width="519"/>
+  <unicode hex="1EA1"/>
+  <anchor x="259.1849605529941" y="508.1820000000004" name="top"/>
+  <outline>
+    <component base="a"/>
+    <component base="dotbelowcomb" xOffset="259.18496055299386" yOffset="-21.019000000000002"/>
+  </outline>
+</glyph>

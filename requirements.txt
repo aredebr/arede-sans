@@ -11,3 +11,4 @@ uharfbuzz
 Pillow
 numpy
 scipy
+shaperglot

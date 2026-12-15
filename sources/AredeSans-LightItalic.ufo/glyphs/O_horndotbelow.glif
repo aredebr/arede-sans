@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Ohorndotbelow" format="2">
+  <advance width="665"/>
+  <unicode hex="1EE2"/>
+  <outline>
+    <component base="O"/>
+    <component base="horncomb" xOffset="635.7528600556352" yOffset="611.875"/>
+    <component base="dotbelowcomb" xOffset="332.39186005563454" yOffset="-25.0"/>
+  </outline>
+</glyph>

@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="abrevetilde" format="2">
+  <advance width="519"/>
+  <unicode hex="1EB5"/>
+  <outline>
+    <component base="a"/>
+    <component base="brevecomb" xOffset="259.1849605529941" yOffset="491.5570000000004"/>
+    <component base="tildecomb" xOffset="259.18496055299426" yOffset="638.8070000000005"/>
+  </outline>
+</glyph>
