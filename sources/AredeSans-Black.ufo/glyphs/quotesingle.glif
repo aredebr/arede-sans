@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="quotesingle" format="2">
+  <advance width="152"/>
+  <unicode hex="0027"/>
+  <outline>
+    <contour>
+      <point x="24.64" y="705.0" type="curve" smooth="yes"/>
+      <point x="24.64" y="540.0" type="line" smooth="yes"/>
+      <point x="24.640000000000004" y="511.5244744410992"/>
+      <point x="47.7239744410992" y="488.4405"/>
+      <point x="76.1995" y="488.4405" type="curve" smooth="yes"/>
+      <point x="104.6750255589008" y="488.4405"/>
+      <point x="127.759" y="511.5244744410992"/>
+      <point x="127.759" y="540.0" type="curve" smooth="yes"/>
+      <point x="127.759" y="705.0" type="line" smooth="yes"/>
+      <point x="127.759" y="733.4755255589008"/>
+      <point x="104.6750255589008" y="756.5595"/>
+      <point x="76.1995" y="756.5595" type="curve" smooth="yes"/>
+      <point x="47.7239744410992" y="756.5595"/>
+      <point x="24.640000000000004" y="733.4755255589008"/>
+    </contour>
+  </outline>
+</glyph>

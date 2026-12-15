@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="idotless" format="2">
+  <advance width="201"/>
+  <unicode hex="0131"/>
+  <anchor x="100.52427493695595" y="554.7622590905256" name="top"/>
+  <outline>
+    <contour>
+      <point x="97.135682199943" y="480.0" type="curve" smooth="yes"/>
+      <point x="23.535682199943015" y="20.0" type="line" smooth="yes"/>
+      <point x="19.75805451110039" y="-3.610173055266422"/>
+      <point x="34.687119527992586" y="-22.75"/>
+      <point x="56.88068219994301" y="-22.75" type="curve" smooth="yes"/>
+      <point x="79.07424487189344" y="-22.75"/>
+      <point x="100.12805451110039" y="-3.6101730552664186"/>
+      <point x="103.90568219994302" y="20.0" type="curve" smooth="yes"/>
+      <point x="177.505682199943" y="480.0" type="line" smooth="yes"/>
+      <point x="181.28330988878565" y="503.61017305526644"/>
+      <point x="166.35424487189343" y="522.75"/>
+      <point x="144.160682199943" y="522.75" type="curve" smooth="yes"/>
+      <point x="121.9671195279926" y="522.75"/>
+      <point x="100.91330988878566" y="503.61017305526644"/>
+    </contour>
+  </outline>
+</glyph>

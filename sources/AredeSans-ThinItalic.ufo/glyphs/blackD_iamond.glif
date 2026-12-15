@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="blackDiamond" format="2">
+  <advance width="557"/>
+  <unicode hex="25C6"/>
+  <outline>
+    <contour>
+      <point x="278.2736" y="610.0" type="line"/>
+      <point x="18.273600000000002" y="350.0" type="line"/>
+      <point x="278.2736" y="90.0" type="line"/>
+      <point x="538.2736" y="350.0" type="line"/>
+    </contour>
+  </outline>
+</glyph>

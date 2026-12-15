@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="period" format="2">
+  <advance width="162"/>
+  <unicode hex="002E"/>
+  <outline>
+    <contour>
+      <point x="145.5696" y="65.34" type="curve" smooth="yes"/>
+      <point x="145.5696" y="101.42628555394406"/>
+      <point x="116.31588555394406" y="130.68"/>
+      <point x="80.2296" y="130.68" type="curve" smooth="yes"/>
+      <point x="44.14331444605595" y="130.68"/>
+      <point x="14.889599999999998" y="101.42628555394406"/>
+      <point x="14.889599999999998" y="65.34" type="curve" smooth="yes"/>
+      <point x="14.889599999999998" y="29.25371444605595"/>
+      <point x="44.14331444605595" y="0.0"/>
+      <point x="80.2296" y="0.0" type="curve" smooth="yes"/>
+      <point x="116.31588555394406" y="0.0"/>
+      <point x="145.5696" y="29.25371444605595"/>
+    </contour>
+  </outline>
+</glyph>

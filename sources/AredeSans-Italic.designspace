@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<designspace format="5.0">
+  <axes>
+    <axis tag="wght" name="Weight" minimum="100" maximum="900" default="400">
+      <labelname xml:lang="en">Weight</labelname>
+      <labels>
+        <label uservalue="100" name="Thin"/>
+        <label uservalue="200" name="ExtraLight"/>
+        <label uservalue="300" name="Light"/>
+        <label uservalue="400" name="Regular" elidable="true" linkeduservalue="700"/>
+        <label uservalue="500" name="Medium"/>
+        <label uservalue="600" name="SemiBold"/>
+        <label uservalue="700" name="Bold"/>
+        <label uservalue="800" name="ExtraBold"/>
+        <label uservalue="900" name="Black"/>
+      </labels>
+    </axis>
+  </axes>
+  <sources>
+    <source filename="AredeSans-ThinItalic.ufo" name="master_100" familyname="Arede Sans" stylename="Thin Italic">
+      <location>
+        <dimension name="Weight" xvalue="100"/>
+      </location>
+    </source>
+    <source filename="AredeSans-LightItalic.ufo" name="master_300" familyname="Arede Sans" stylename="Light Italic">
+      <location>
+        <dimension name="Weight" xvalue="300"/>
+      </location>
+    </source>
+    <source filename="AredeSans-Italic.ufo" name="master_400" familyname="Arede Sans" stylename="Italic">
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </source>
+    <source filename="AredeSans-BoldItalic.ufo" name="master_700" familyname="Arede Sans" stylename="Bold Italic">
+      <location>
+        <dimension name="Weight" xvalue="700"/>
+      </location>
+    </source>
+    <source filename="AredeSans-BlackItalic.ufo" name="master_900" familyname="Arede Sans" stylename="Black Italic">
+      <location>
+        <dimension name="Weight" xvalue="900"/>
+      </location>
+    </source>
+  </sources>
+  <instances>
+    <instance name="instance_100" familyname="Arede Sans" stylename="Thin Italic" stylemapfamilyname="Arede Sans Thin" stylemapstylename="italic">
+      <location>
+        <dimension name="Weight" xvalue="100"/>
+      </location>
+    </instance>
+    <instance name="instance_200" familyname="Arede Sans" stylename="ExtraLight Italic" stylemapfamilyname="Arede Sans ExtraLight" stylemapstylename="italic">
+      <location>
+        <dimension name="Weight" xvalue="200"/>
+      </location>
+    </instance>
+    <instance name="instance_300" familyname="Arede Sans" stylename="Light Italic" stylemapfamilyname="Arede Sans Light" stylemapstylename="italic">
+      <location>
+        <dimension name="Weight" xvalue="300"/>
+      </location>
+    </instance>
+    <instance name="instance_400" familyname="Arede Sans" stylename="Italic" stylemapfamilyname="Arede Sans" stylemapstylename="italic">
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </instance>
+    <instance name="instance_500" familyname="Arede Sans" stylename="Medium Italic" stylemapfamilyname="Arede Sans Medium" stylemapstylename="italic">
+      <location>
+        <dimension name="Weight" xvalue="500"/>
+      </location>
+    </instance>
+    <instance name="instance_600" familyname="Arede Sans" stylename="SemiBold Italic" stylemapfamilyname="Arede Sans SemiBold" stylemapstylename="italic">
+      <location>
+        <dimension name="Weight" xvalue="600"/>
+      </location>
+    </instance>
+    <instance name="instance_700" familyname="Arede Sans" stylename="Bold Italic" stylemapfamilyname="Arede Sans" stylemapstylename="bold italic">
+      <location>
+        <dimension name="Weight" xvalue="700"/>
+      </location>
+    </instance>
+    <instance name="instance_800" familyname="Arede Sans" stylename="ExtraBold Italic" stylemapfamilyname="Arede Sans ExtraBold" stylemapstylename="italic">
+      <location>
+        <dimension name="Weight" xvalue="800"/>
+      </location>
+    </instance>
+    <instance name="instance_900" familyname="Arede Sans" stylename="Black Italic" stylemapfamilyname="Arede Sans Black" stylemapstylename="italic">
+      <location>
+        <dimension name="Weight" xvalue="900"/>
+      </location>
+    </instance>
+  </instances>
+</designspace>

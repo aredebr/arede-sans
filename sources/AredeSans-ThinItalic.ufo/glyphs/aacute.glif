@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="aacute" format="2">
+  <advance width="517"/>
+  <unicode hex="00E1"/>
+  <outline>
+    <component base="a"/>
+    <component base="acutecomb" xOffset="250.41608055905482" yOffset="519.3160000000001"/>
+  </outline>
+</glyph>
