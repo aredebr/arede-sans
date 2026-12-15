@@ -42,6 +42,9 @@ def garantir_baseline():
 
 def faces():
     garantir_baseline()
+    faltam = [n for n in ("sourceserif4/SourceSerif4-VariableFont_opsz,wght.ttf", "SourceSans3[wght].ttf", "Manrope[wght].ttf") if not (REFS / n).exists()]
+    if faltam:
+        raise SystemExit("faltam as fontes de referência em %s (fora do Git): %s" % (REFS, ", ".join(faltam)))
     return {
         "a1": Face("A1", "Arede Sans 0.001", BASE / FONTES001[0], BASE / FONTES001[1]),
         "a2": Face("A2", "Arede Sans 0.002", ROOT / "fonts/variable" / FONTES001[0], ROOT / "fonts/variable" / FONTES001[1]),

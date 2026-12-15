@@ -55,13 +55,18 @@ def glifo(face, ch, px, flags):
 
 
 def altura(face, ch, px, flags):
-    """Altura aparente (px) = soma da cobertura da coluna mais cheia + nitidez: cobertura da linha de topo."""
+    """Altura (px) e nitidez do topo de uma haste vertical de `ch` (ı sem pingo para altura de x, H para capitais).
+
+    Na coluna mais cheia da haste, a soma da cobertura dividida pela cobertura típica (mediana) é a altura da
+    haste em pixels (a haste pode cobrir só parte do pixel na horizontal, e o fator se cancela). A nitidez do topo é a
+    cobertura da linha de cima relativa ao interior: 1 = borda alinhada à grade, perto de 0 = borda borrada.
+    """
     a, _, top, _ = glifo(face, ch, px, flags)
     if a.size == 0:
-        return 0, 0, 0
-    col = a.max(axis=0).sum() if False else a[:, a.shape[1] // 2].sum()
-    topo = a[0].max()
-    return col, topo, top
+        return 0.0, 0.0, 0
+    col = a[:, int(np.argmax(a.sum(axis=0)))]
+    interior = float(np.median(col[col > 0]))     # mediana: as linhas da travessa ou do arco somam cobertura e inflariam o máximo
+    return float(col.sum() / interior), float(col[col > 0][0] / interior), top
 
 
 def haste(face, px, flags, ch="l"):
@@ -74,12 +79,11 @@ def medir(ttf, flags):
     face = ft.Face(str(ttf))
     out = {}
     for px in TAMANHOS:
-        hx = altura(face, "x", px, flags)
+        hx = altura(face, "\u0131", px, flags)
         hh = altura(face, "H", px, flags)
         hs = haste(face, px, flags)
-        base = glifo(face, "H", px, flags)
-        out[px] = {"xh_px": round(float(hx[0]), 2), "xh_topo": round(float(hx[1]), 2),
-                   "cap_px": round(float(hh[0]), 2), "cap_topo": round(float(hh[1]), 2),
+        out[px] = {"xh_px": round(float(hx[0]), 2), "xh_nitidez": round(float(hx[1]), 2),
+                   "cap_px": round(float(hh[0]), 2), "cap_nitidez": round(float(hh[1]), 2),
                    "haste_px": round(float(hs[0]), 2), "haste_pico": round(float(hs[1]), 2)}
     return out
 
@@ -123,6 +127,7 @@ def main():
     ap.add_argument("--saida", default=str(ROOT / "build/provas"))
     ap.add_argument("--pesos", nargs="*", type=int, default=[400, 700])
     a = ap.parse_args()
+    Path(a.saida).mkdir(parents=True, exist_ok=True)
     tmp = ROOT / "build/raster"
     resultado = {}
     for w in a.pesos:
@@ -132,12 +137,12 @@ def main():
         prancha({"sem": st, "leve": st, "v40": hint}, "minimum nunc Hoje, em Belém do Pará 0123456789",
                 Path(a.saida) / f"raster_{w}.png")
     Path(a.saida, "raster.json").write_text(json.dumps(resultado, indent=1, ensure_ascii=False))
-    print("modo   px   xh   (topo)  cap  (topo)  haste(px) pico")
+    print("modo   px   alt.x (nitidez)  alt.cap (nitidez)  haste(px) pico")
     for w, modos in resultado.items():
         print(f"-- peso {w}")
         for m, tams in modos.items():
             for px, v in tams.items():
-                print(f"{m:5} {px:3}  {v['xh_px']:5.2f} {v['xh_topo']:5.2f}  {v['cap_px']:5.2f} {v['cap_topo']:5.2f}   {v['haste_px']:5.2f}  {v['haste_pico']:5.2f}")
+                print(f"{m:5} {px:3}  {v['xh_px']:5.2f} {v['xh_nitidez']:5.2f}  {v['cap_px']:5.2f} {v['cap_nitidez']:5.2f}   {v['haste_px']:5.2f}  {v['haste_pico']:5.2f}")
 
 
 if __name__ == "__main__":

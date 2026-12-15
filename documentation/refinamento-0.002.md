@@ -79,7 +79,7 @@ Instâncias estáticas (400 e 700) renderizadas em três regimes: sem hinting (m
 Achados:
 
 1. Os três regimes dão a mesma haste e a mesma cobertura nas hastes verticais (hinting só age na vertical). O ttfautohint não melhora o que é o problema real, a haste do Regular abaixo de 1 px até 16 px.
-2. Altura de x = 500 cai em pixel inteiro em 12, 14, 16, 18 e 24 px (6, 7, 8, 9, 12). Boa escolha da R13: minúsculas ficam nítidas sem hinting. A altura de caixa-alta 700 não cai em pixel inteiro (8,4; 9,8; 11,2; 12,6; 16,8); o topo das capitais sai suave em 12 e 16 px. Mudar a altura de caixa-alta seria alterar o desenho, então não foi feito.
+2. Altura de x = 500 cai em pixel inteiro em 12, 14, 16, 18 e 24 px: medida sem hinting 6,10; 7,04; 8,01; 9,01; 12,02 px, com a borda de cima alinhada à grade. Boa escolha da R13: as minúsculas ficam nítidas sem hinting. A altura de caixa-alta 700 não cai em pixel inteiro (8,4; 9,8; 11,2; 12,6; 16,8): sem hinting o topo das capitais sai borrado em 12, 16 e 18 px (cobertura da linha de cima 0,35; 0,11; 0,49 do interior da haste, contra 0,90 a 0,94 com autohint leve ou v40). Mudar a altura de caixa-alta seria alterar o desenho, então não foi feito.
 3. Fontes mantidas sem instruções TrueType. `gasp` já é 0xFFFF (grayscale e suavização simétrica em todos os tamanhos), prática do Google Fonts para variáveis.
 
 Conclusão: a limitação em corpo pequeno é o peso, não o alinhamento. Hinting não resolve; um eixo óptico resolve.
