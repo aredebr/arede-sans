@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Ocircumflexdotbelow" format="2">
-  <advance width="682"/>
+  <advance width="659"/>
   <unicode hex="1ED8"/>
   <outline>
     <component base="O"/>
-    <component base="dotbelowcomb" xOffset="341.26544095887834" yOffset="-18.084"/>
-    <component base="circumflexcomb" xOffset="341.265440958878" yOffset="742.6880000000003"/>
+    <component base="dotbelowcomb" xOffset="388.8505528132504" yOffset="-18.084"/>
+    <component base="circumflexcomb" xOffset="388.85055281325003" yOffset="742.6880000000003"/>
   </outline>
 </glyph>

@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Ohornhookabove" format="2">
-  <advance width="669"/>
+  <advance width="654"/>
   <unicode hex="1EDE"/>
   <outline>
     <component base="O"/>
-    <component base="horncomb" xOffset="640.2102604422101" yOffset="607.9749999999997"/>
-    <component base="hookabovecomb" xOffset="322.15326044220956" yOffset="765.025"/>
+    <component base="horncomb" xOffset="692.336323087086" yOffset="607.9749999999997"/>
+    <component base="hookabovecomb" xOffset="374.27932308708546" yOffset="765.025"/>
   </outline>
 </glyph>

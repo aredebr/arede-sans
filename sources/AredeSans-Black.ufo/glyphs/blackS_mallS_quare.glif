@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="blackSmallSquare" format="2">
-  <advance width="299"/>
+  <advance width="351"/>
   <unicode hex="25AA"/>
   <outline>
     <contour>
-      <point x="24.639999999999986" y="475.0" type="line"/>
-      <point x="24.639999999999986" y="225.0" type="line"/>
-      <point x="274.64" y="225.0" type="line"/>
-      <point x="274.64" y="475.0" type="line"/>
+      <point x="50.41723076923077" y="475.0" type="line"/>
+      <point x="50.41723076923077" y="225.0" type="line"/>
+      <point x="300.41723076923074" y="225.0" type="line"/>
+      <point x="300.41723076923074" y="475.0" type="line"/>
     </contour>
   </outline>
 </glyph>

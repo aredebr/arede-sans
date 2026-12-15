@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="abreve" format="2">
-  <advance width="531"/>
+  <advance width="511"/>
   <unicode hex="0103"/>
   <outline>
     <component base="a"/>
-    <component base="brevecomb" xOffset="265.11659086373777" yOffset="505.7690000000002"/>
+    <component base="brevecomb" xOffset="290.4922524098781" yOffset="505.7690000000002"/>
   </outline>
 </glyph>

@@ -1,6 +1,20 @@
 # Changelog
 
-## Não publicado
+## 0.002 (refinamento óptico, privado, não publicado)
+
+Preserva os desenhos e a direção artística da R13: nenhum contorno foi alterado. Mudam só espaçamento, kerning e métricas.
+
+- Espaçamento óptico dos glifos: a margem de cada lado deixou de ser quase constante por tipo de forma (n 26, o 21, A 16, H 29) e passou a depender do branco que a letra já traz (`metrics.optical_margins`). Calibrado em Source Sans 3 e Manrope. Folga entre hastes em n–n: 0,91 da haste (0.001) para 1,51 (referências: 1,76 a 1,91). H–H: 1,02 para 2,11.
+- Itálico espaçado no desenho desinclinado: n–n 99 → 90 (romano 86); H–H 165 → 115 (romano 120). Romano e itálico têm o mesmo ritmo.
+- Espaço entre palavras 180 → 200.
+- Kerning de letra+j recalculado na geometria do próprio itálico (o gancho do j itálico é mais curto; a herança do romano fechava o j contra a letra anterior).
+- Varredura de todos os pares A–Z a–z (romano e itálico, 400 e 700): nenhum par com folga menor que 10 unidades (`scripts/varrer_pares.py`).
+- Rasterização estudada (`scripts/raster_estudo.py`): fontes seguem sem instruções TrueType; `gasp` 0xFFFF já presente. O ttfautohint não melhora hastes nem altura de x; altura de x = 500 cai em pixel inteiro em 12, 14, 16, 18 e 24 px.
+- Ferramentas de medida e de prova: `scripts/medir.py`, `fit_espacamento.py`, `prova_lib.py`, `provas_0002.py`; provas em `provas/0.002/`.
+- Testes: `test_espacamento_otico` e `test_folga_minima_letra_mais_j` (12 no total).
+- Versão 0.002 (`head.fontRevision`, nameID 5). Abaixo de 1.000 de propósito.
+
+## 0.001 e anteriores (não publicado)
 
 - Fundação do repositório privado `aredebr/arede-sans` (nome de trabalho).
 - Patrimônio R13 copiado para `heritage/r13` com manifesto de checksums. O zip base R12 não é versionado; só o hash.

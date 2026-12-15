@@ -43,7 +43,9 @@ build/              saídas locais (fora do Git)
 - Cinco mestres por estilo: 100, 300, 400 (padrão), 700 e 900. A interpolação linear entre eles reproduz a R13 dentro de cerca de 1 unidade (UPM 1000), por isso não há tabela `avar`.
 - O itálico não é cisalhamento do romano. Tem glifos mais estreitos e posicionamento próprio. Ângulo -9,65°.
 - Cobertura: Google Fonts Kernel + Core + Plus + Vietnamese (glyphsets 1.1.3), 528 posições, mais 72 alternados (só romano).
-- Kerning óptico calibrado nos 40 pares da R13 (1.753 pares de classes, 120 classes). O itálico herda a tabela do romano com folga mínima reverificada.
+- Espaçamento óptico (0.002): a margem de cada lado vale S(peso) menos K vezes o branco do lado, medido na zona do tipo (altura de x ou capitais) e calibrado em Source Sans 3 e Manrope (`scripts/fit_espacamento.py`). No itálico a medida é feita no desenho desinclinado, então o ritmo é o do romano. Espaço entre palavras 200.
+- Kerning óptico calibrado nos 40 pares da R13 (1.753 pares de classes, 120 classes). O itálico herda a tabela do romano com folga mínima reverificada na geometria do itálico; letra+j é calculado no próprio itálico.
+- Provas e medidas: `scripts/medir.py`, `scripts/provas_0002.py`, `scripts/raster_estudo.py`, `scripts/varrer_pares.py`; relatório em `documentation/refinamento-0.002.md`.
 - Marcas: âncoras sintetizadas para todas as letras latinas a partir das medianas medidas na R13, empilhamento (`mkmk`), `ccmp` com i/j sem pingo, círculo pontilhado para marcas soltas.
 - Recursos OpenType: `kern`, `mark`, `mkmk`, `ccmp`, `locl` (romeno/moldavo), `liga` (fi fl ff ffi ffl), `dlig`, `ss01`, `zero`, `tnum`, `case`.
 - Verticais: ascender 910, descender -290 (hhea 1200); win calculado para a família inteira.

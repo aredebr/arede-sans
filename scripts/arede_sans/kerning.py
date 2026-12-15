@@ -108,9 +108,11 @@ def make_kern(rec, masters, group_of, min_abs=1.5, like=None):
                 rsb, lsb = rl(c, mi)[0], rl(n, mi)[1]
                 minimum = max(12.0, .12 * T_STROKE[w])
                 f = 1.0 if w <= 600 else .8
-                if like is not None:
+                if like is not None and not (n == "j" and c in LETTERS):
                     # itálico: mesma tabela do romano (a R13 também usa os mesmos PAIR nos dois estilos);
-                    # só a folga mínima é reverificada na geometria do itálico
+                    # só a folga mínima é reverificada na geometria do itálico. Exceção: letra+j, porque o gancho
+                    # do j itálico é bem mais curto que o do romano (recuo ~130 contra ~270) e herdar o kerning
+                    # do romano fechava o j contra a letra anterior; ali vale a regra do gancho, no próprio itálico.
                     k = float(like["pairs"].get((class_name(1, c), class_name(2, n)), [0] * nm)[mi])
                 elif c + n in PAIR:
                     k = PAIR[c + n] * f
