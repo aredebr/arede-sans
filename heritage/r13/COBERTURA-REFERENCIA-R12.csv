@@ -1,0 +1,1057 @@
+estilo,unicode,caractere,estado
+redonda,U+0020, ,espaco; metrica pendente
+italico,U+0020, ,espaco; metrica pendente
+redonda,U+0021,!,referencia vetorial candidata
+italico,U+0021,!,referencia vetorial candidata
+redonda,U+0022,"""",referencia vetorial candidata
+italico,U+0022,"""",referencia vetorial candidata
+redonda,U+0023,#,referencia vetorial candidata
+italico,U+0023,#,referencia vetorial candidata
+redonda,U+0024,$,referencia vetorial candidata
+italico,U+0024,$,referencia vetorial candidata
+redonda,U+0025,%,referencia vetorial candidata
+italico,U+0025,%,referencia vetorial candidata
+redonda,U+0026,&,referencia vetorial candidata
+italico,U+0026,&,referencia vetorial candidata
+redonda,U+0027,',referencia vetorial candidata
+italico,U+0027,',referencia vetorial candidata
+redonda,U+0028,(,referencia vetorial candidata
+italico,U+0028,(,referencia vetorial candidata
+redonda,U+0029,),referencia vetorial candidata
+italico,U+0029,),referencia vetorial candidata
+redonda,U+002A,*,referencia vetorial candidata
+italico,U+002A,*,referencia vetorial candidata
+redonda,U+002B,+,referencia vetorial candidata
+italico,U+002B,+,referencia vetorial candidata
+redonda,U+002C,",",referencia vetorial candidata
+italico,U+002C,",",referencia vetorial candidata
+redonda,U+002D,-,referencia vetorial candidata
+italico,U+002D,-,referencia vetorial candidata
+redonda,U+002E,.,referencia vetorial candidata
+italico,U+002E,.,referencia vetorial candidata
+redonda,U+002F,/,referencia vetorial candidata
+italico,U+002F,/,referencia vetorial candidata
+redonda,U+0030,0,referencia vetorial candidata
+italico,U+0030,0,referencia vetorial candidata
+redonda,U+0031,1,referencia vetorial candidata
+italico,U+0031,1,referencia vetorial candidata
+redonda,U+0032,2,referencia vetorial candidata
+italico,U+0032,2,referencia vetorial candidata
+redonda,U+0033,3,referencia vetorial candidata
+italico,U+0033,3,referencia vetorial candidata
+redonda,U+0034,4,referencia vetorial candidata
+italico,U+0034,4,referencia vetorial candidata
+redonda,U+0035,5,referencia vetorial candidata
+italico,U+0035,5,referencia vetorial candidata
+redonda,U+0036,6,referencia vetorial candidata
+italico,U+0036,6,referencia vetorial candidata
+redonda,U+0037,7,referencia vetorial candidata
+italico,U+0037,7,referencia vetorial candidata
+redonda,U+0038,8,referencia vetorial candidata
+italico,U+0038,8,referencia vetorial candidata
+redonda,U+0039,9,referencia vetorial candidata
+italico,U+0039,9,referencia vetorial candidata
+redonda,U+003A,:,referencia vetorial candidata
+italico,U+003A,:,referencia vetorial candidata
+redonda,U+003B,;,referencia vetorial candidata
+italico,U+003B,;,referencia vetorial candidata
+redonda,U+003C,<,referencia vetorial candidata
+italico,U+003C,<,referencia vetorial candidata
+redonda,U+003D,=,referencia vetorial candidata
+italico,U+003D,=,referencia vetorial candidata
+redonda,U+003E,>,referencia vetorial candidata
+italico,U+003E,>,referencia vetorial candidata
+redonda,U+003F,?,referencia vetorial candidata
+italico,U+003F,?,referencia vetorial candidata
+redonda,U+0040,@,referencia vetorial candidata
+italico,U+0040,@,referencia vetorial candidata
+redonda,U+0041,A,referencia vetorial candidata
+italico,U+0041,A,referencia vetorial candidata
+redonda,U+0042,B,referencia vetorial candidata
+italico,U+0042,B,referencia vetorial candidata
+redonda,U+0043,C,referencia vetorial candidata
+italico,U+0043,C,referencia vetorial candidata
+redonda,U+0044,D,referencia vetorial candidata
+italico,U+0044,D,referencia vetorial candidata
+redonda,U+0045,E,referencia vetorial candidata
+italico,U+0045,E,referencia vetorial candidata
+redonda,U+0046,F,referencia vetorial candidata
+italico,U+0046,F,referencia vetorial candidata
+redonda,U+0047,G,referencia vetorial candidata
+italico,U+0047,G,referencia vetorial candidata
+redonda,U+0048,H,referencia vetorial candidata
+italico,U+0048,H,referencia vetorial candidata
+redonda,U+0049,I,referencia vetorial candidata
+italico,U+0049,I,referencia vetorial candidata
+redonda,U+004A,J,referencia vetorial candidata
+italico,U+004A,J,referencia vetorial candidata
+redonda,U+004B,K,referencia vetorial candidata
+italico,U+004B,K,referencia vetorial candidata
+redonda,U+004C,L,referencia vetorial candidata
+italico,U+004C,L,referencia vetorial candidata
+redonda,U+004D,M,referencia vetorial candidata
+italico,U+004D,M,referencia vetorial candidata
+redonda,U+004E,N,referencia vetorial candidata
+italico,U+004E,N,referencia vetorial candidata
+redonda,U+004F,O,referencia vetorial candidata
+italico,U+004F,O,referencia vetorial candidata
+redonda,U+0050,P,referencia vetorial candidata
+italico,U+0050,P,referencia vetorial candidata
+redonda,U+0051,Q,referencia vetorial candidata
+italico,U+0051,Q,referencia vetorial candidata
+redonda,U+0052,R,referencia vetorial candidata
+italico,U+0052,R,referencia vetorial candidata
+redonda,U+0053,S,referencia vetorial candidata
+italico,U+0053,S,referencia vetorial candidata
+redonda,U+0054,T,referencia vetorial candidata
+italico,U+0054,T,referencia vetorial candidata
+redonda,U+0055,U,referencia vetorial candidata
+italico,U+0055,U,referencia vetorial candidata
+redonda,U+0056,V,referencia vetorial candidata
+italico,U+0056,V,referencia vetorial candidata
+redonda,U+0057,W,referencia vetorial candidata
+italico,U+0057,W,referencia vetorial candidata
+redonda,U+0058,X,referencia vetorial candidata
+italico,U+0058,X,referencia vetorial candidata
+redonda,U+0059,Y,referencia vetorial candidata
+italico,U+0059,Y,referencia vetorial candidata
+redonda,U+005A,Z,referencia vetorial candidata
+italico,U+005A,Z,referencia vetorial candidata
+redonda,U+005B,[,referencia vetorial candidata
+italico,U+005B,[,referencia vetorial candidata
+redonda,U+005C,\,referencia vetorial candidata
+italico,U+005C,\,referencia vetorial candidata
+redonda,U+005D,],referencia vetorial candidata
+italico,U+005D,],referencia vetorial candidata
+redonda,U+005E,^,referencia vetorial candidata
+italico,U+005E,^,referencia vetorial candidata
+redonda,U+005F,_,referencia vetorial candidata
+italico,U+005F,_,referencia vetorial candidata
+redonda,U+0060,`,9 referencias complementares candidatas
+italico,U+0060,`,9 referencias complementares candidatas
+redonda,U+0061,a,referencia vetorial candidata
+italico,U+0061,a,referencia vetorial candidata
+redonda,U+0062,b,referencia vetorial candidata
+italico,U+0062,b,referencia vetorial candidata
+redonda,U+0063,c,referencia vetorial candidata
+italico,U+0063,c,referencia vetorial candidata
+redonda,U+0064,d,referencia vetorial candidata
+italico,U+0064,d,referencia vetorial candidata
+redonda,U+0065,e,referencia vetorial candidata
+italico,U+0065,e,referencia vetorial candidata
+redonda,U+0066,f,referencia vetorial candidata
+italico,U+0066,f,referencia vetorial candidata
+redonda,U+0067,g,referencia vetorial candidata
+italico,U+0067,g,referencia vetorial candidata
+redonda,U+0068,h,referencia vetorial candidata
+italico,U+0068,h,referencia vetorial candidata
+redonda,U+0069,i,referencia vetorial candidata
+italico,U+0069,i,referencia vetorial candidata
+redonda,U+006A,j,referencia vetorial candidata
+italico,U+006A,j,referencia vetorial candidata
+redonda,U+006B,k,referencia vetorial candidata
+italico,U+006B,k,referencia vetorial candidata
+redonda,U+006C,l,referencia vetorial candidata
+italico,U+006C,l,referencia vetorial candidata
+redonda,U+006D,m,referencia vetorial candidata
+italico,U+006D,m,referencia vetorial candidata
+redonda,U+006E,n,referencia vetorial candidata
+italico,U+006E,n,referencia vetorial candidata
+redonda,U+006F,o,referencia vetorial candidata
+italico,U+006F,o,referencia vetorial candidata
+redonda,U+0070,p,referencia vetorial candidata
+italico,U+0070,p,referencia vetorial candidata
+redonda,U+0071,q,referencia vetorial candidata
+italico,U+0071,q,referencia vetorial candidata
+redonda,U+0072,r,referencia vetorial candidata
+italico,U+0072,r,referencia vetorial candidata
+redonda,U+0073,s,referencia vetorial candidata
+italico,U+0073,s,referencia vetorial candidata
+redonda,U+0074,t,referencia vetorial candidata
+italico,U+0074,t,referencia vetorial candidata
+redonda,U+0075,u,referencia vetorial candidata
+italico,U+0075,u,referencia vetorial candidata
+redonda,U+0076,v,referencia vetorial candidata
+italico,U+0076,v,referencia vetorial candidata
+redonda,U+0077,w,referencia vetorial candidata
+italico,U+0077,w,referencia vetorial candidata
+redonda,U+0078,x,referencia vetorial candidata
+italico,U+0078,x,referencia vetorial candidata
+redonda,U+0079,y,referencia vetorial candidata
+italico,U+0079,y,referencia vetorial candidata
+redonda,U+007A,z,referencia vetorial candidata
+italico,U+007A,z,referencia vetorial candidata
+redonda,U+007B,{,referencia vetorial candidata
+italico,U+007B,{,referencia vetorial candidata
+redonda,U+007C,|,referencia vetorial candidata
+italico,U+007C,|,referencia vetorial candidata
+redonda,U+007D,},referencia vetorial candidata
+italico,U+007D,},referencia vetorial candidata
+redonda,U+007E,~,referencia vetorial candidata
+italico,U+007E,~,referencia vetorial candidata
+redonda,U+00A0, ,espaco; metrica pendente
+italico,U+00A0, ,espaco; metrica pendente
+redonda,U+00A1,¡,referencia vetorial candidata
+italico,U+00A1,¡,referencia vetorial candidata
+redonda,U+00A2,¢,referencia vetorial candidata
+italico,U+00A2,¢,referencia vetorial candidata
+redonda,U+00A3,£,referencia vetorial candidata
+italico,U+00A3,£,referencia vetorial candidata
+redonda,U+00A5,¥,referencia vetorial candidata
+italico,U+00A5,¥,referencia vetorial candidata
+redonda,U+00A6,¦,9 referencias complementares candidatas
+italico,U+00A6,¦,9 referencias complementares candidatas
+redonda,U+00A7,§,referencia vetorial candidata
+italico,U+00A7,§,referencia vetorial candidata
+redonda,U+00A8,¨,9 referencias complementares candidatas
+italico,U+00A8,¨,9 referencias complementares candidatas
+redonda,U+00A9,©,referencia vetorial candidata
+italico,U+00A9,©,referencia vetorial candidata
+redonda,U+00AA,ª,referencia vetorial candidata
+italico,U+00AA,ª,referencia vetorial candidata
+redonda,U+00AB,«,referencia vetorial candidata
+italico,U+00AB,«,referencia vetorial candidata
+redonda,U+00AC,¬,9 referencias complementares candidatas
+italico,U+00AC,¬,9 referencias complementares candidatas
+redonda,U+00AE,®,referencia vetorial candidata
+italico,U+00AE,®,referencia vetorial candidata
+redonda,U+00AF,¯,9 referencias complementares candidatas
+italico,U+00AF,¯,9 referencias complementares candidatas
+redonda,U+00B0,°,referencia vetorial candidata
+italico,U+00B0,°,referencia vetorial candidata
+redonda,U+00B1,±,referencia vetorial candidata
+italico,U+00B1,±,referencia vetorial candidata
+redonda,U+00B2,²,9 referencias complementares candidatas
+italico,U+00B2,²,9 referencias complementares candidatas
+redonda,U+00B3,³,9 referencias complementares candidatas
+italico,U+00B3,³,9 referencias complementares candidatas
+redonda,U+00B4,´,9 referencias complementares candidatas
+italico,U+00B4,´,9 referencias complementares candidatas
+redonda,U+00B5,µ,9 referencias complementares candidatas
+italico,U+00B5,µ,9 referencias complementares candidatas
+redonda,U+00B6,¶,referencia vetorial candidata
+italico,U+00B6,¶,referencia vetorial candidata
+redonda,U+00B7,·,referencia vetorial candidata
+italico,U+00B7,·,referencia vetorial candidata
+redonda,U+00B8,¸,9 referencias complementares candidatas
+italico,U+00B8,¸,9 referencias complementares candidatas
+redonda,U+00B9,¹,9 referencias complementares candidatas
+italico,U+00B9,¹,9 referencias complementares candidatas
+redonda,U+00BA,º,referencia vetorial candidata
+italico,U+00BA,º,referencia vetorial candidata
+redonda,U+00BB,»,referencia vetorial candidata
+italico,U+00BB,»,referencia vetorial candidata
+redonda,U+00BC,¼,9 referencias complementares candidatas
+italico,U+00BC,¼,9 referencias complementares candidatas
+redonda,U+00BD,½,9 referencias complementares candidatas
+italico,U+00BD,½,9 referencias complementares candidatas
+redonda,U+00BE,¾,9 referencias complementares candidatas
+italico,U+00BE,¾,9 referencias complementares candidatas
+redonda,U+00BF,¿,referencia vetorial candidata
+italico,U+00BF,¿,referencia vetorial candidata
+redonda,U+00C0,À,9 composicoes candidatas
+italico,U+00C0,À,9 composicoes candidatas
+redonda,U+00C1,Á,9 composicoes candidatas
+italico,U+00C1,Á,9 composicoes candidatas
+redonda,U+00C2,Â,9 composicoes candidatas
+italico,U+00C2,Â,9 composicoes candidatas
+redonda,U+00C3,Ã,9 composicoes candidatas
+italico,U+00C3,Ã,9 composicoes candidatas
+redonda,U+00C4,Ä,9 composicoes candidatas
+italico,U+00C4,Ä,9 composicoes candidatas
+redonda,U+00C5,Å,9 composicoes candidatas
+italico,U+00C5,Å,9 composicoes candidatas
+redonda,U+00C6,Æ,referencia vetorial candidata
+italico,U+00C6,Æ,referencia vetorial candidata
+redonda,U+00C7,Ç,9 composicoes candidatas
+italico,U+00C7,Ç,9 composicoes candidatas
+redonda,U+00C8,È,9 composicoes candidatas
+italico,U+00C8,È,9 composicoes candidatas
+redonda,U+00C9,É,9 composicoes candidatas
+italico,U+00C9,É,9 composicoes candidatas
+redonda,U+00CA,Ê,9 composicoes candidatas
+italico,U+00CA,Ê,9 composicoes candidatas
+redonda,U+00CB,Ë,9 composicoes candidatas
+italico,U+00CB,Ë,9 composicoes candidatas
+redonda,U+00CC,Ì,9 composicoes candidatas
+italico,U+00CC,Ì,9 composicoes candidatas
+redonda,U+00CD,Í,9 composicoes candidatas
+italico,U+00CD,Í,9 composicoes candidatas
+redonda,U+00CE,Î,9 composicoes candidatas
+italico,U+00CE,Î,9 composicoes candidatas
+redonda,U+00CF,Ï,9 composicoes candidatas
+italico,U+00CF,Ï,9 composicoes candidatas
+redonda,U+00D0,Ð,referencia vetorial candidata
+italico,U+00D0,Ð,referencia vetorial candidata
+redonda,U+00D1,Ñ,9 composicoes candidatas
+italico,U+00D1,Ñ,9 composicoes candidatas
+redonda,U+00D2,Ò,9 composicoes candidatas
+italico,U+00D2,Ò,9 composicoes candidatas
+redonda,U+00D3,Ó,9 composicoes candidatas
+italico,U+00D3,Ó,9 composicoes candidatas
+redonda,U+00D4,Ô,9 composicoes candidatas
+italico,U+00D4,Ô,9 composicoes candidatas
+redonda,U+00D5,Õ,9 composicoes candidatas
+italico,U+00D5,Õ,9 composicoes candidatas
+redonda,U+00D6,Ö,9 composicoes candidatas
+italico,U+00D6,Ö,9 composicoes candidatas
+redonda,U+00D7,×,referencia vetorial candidata
+italico,U+00D7,×,referencia vetorial candidata
+redonda,U+00D8,Ø,referencia vetorial candidata
+italico,U+00D8,Ø,referencia vetorial candidata
+redonda,U+00D9,Ù,9 composicoes candidatas
+italico,U+00D9,Ù,9 composicoes candidatas
+redonda,U+00DA,Ú,9 composicoes candidatas
+italico,U+00DA,Ú,9 composicoes candidatas
+redonda,U+00DB,Û,9 composicoes candidatas
+italico,U+00DB,Û,9 composicoes candidatas
+redonda,U+00DC,Ü,9 composicoes candidatas
+italico,U+00DC,Ü,9 composicoes candidatas
+redonda,U+00DD,Ý,9 composicoes candidatas
+italico,U+00DD,Ý,9 composicoes candidatas
+redonda,U+00DE,Þ,referencia vetorial candidata
+italico,U+00DE,Þ,referencia vetorial candidata
+redonda,U+00DF,ß,referencia vetorial candidata
+italico,U+00DF,ß,referencia vetorial candidata
+redonda,U+00E0,à,9 composicoes candidatas
+italico,U+00E0,à,9 composicoes candidatas
+redonda,U+00E1,á,9 composicoes candidatas
+italico,U+00E1,á,9 composicoes candidatas
+redonda,U+00E2,â,9 composicoes candidatas
+italico,U+00E2,â,9 composicoes candidatas
+redonda,U+00E3,ã,9 composicoes candidatas
+italico,U+00E3,ã,9 composicoes candidatas
+redonda,U+00E4,ä,9 composicoes candidatas
+italico,U+00E4,ä,9 composicoes candidatas
+redonda,U+00E5,å,9 composicoes candidatas
+italico,U+00E5,å,9 composicoes candidatas
+redonda,U+00E6,æ,referencia vetorial candidata
+italico,U+00E6,æ,referencia vetorial candidata
+redonda,U+00E7,ç,9 composicoes candidatas
+italico,U+00E7,ç,9 composicoes candidatas
+redonda,U+00E8,è,9 composicoes candidatas
+italico,U+00E8,è,9 composicoes candidatas
+redonda,U+00E9,é,9 composicoes candidatas
+italico,U+00E9,é,9 composicoes candidatas
+redonda,U+00EA,ê,9 composicoes candidatas
+italico,U+00EA,ê,9 composicoes candidatas
+redonda,U+00EB,ë,9 composicoes candidatas
+italico,U+00EB,ë,9 composicoes candidatas
+redonda,U+00EC,ì,9 composicoes candidatas
+italico,U+00EC,ì,9 composicoes candidatas
+redonda,U+00ED,í,9 composicoes candidatas
+italico,U+00ED,í,9 composicoes candidatas
+redonda,U+00EE,î,9 composicoes candidatas
+italico,U+00EE,î,9 composicoes candidatas
+redonda,U+00EF,ï,9 composicoes candidatas
+italico,U+00EF,ï,9 composicoes candidatas
+redonda,U+00F0,ð,referencia vetorial candidata
+italico,U+00F0,ð,referencia vetorial candidata
+redonda,U+00F1,ñ,9 composicoes candidatas
+italico,U+00F1,ñ,9 composicoes candidatas
+redonda,U+00F2,ò,9 composicoes candidatas
+italico,U+00F2,ò,9 composicoes candidatas
+redonda,U+00F3,ó,9 composicoes candidatas
+italico,U+00F3,ó,9 composicoes candidatas
+redonda,U+00F4,ô,9 composicoes candidatas
+italico,U+00F4,ô,9 composicoes candidatas
+redonda,U+00F5,õ,9 composicoes candidatas
+italico,U+00F5,õ,9 composicoes candidatas
+redonda,U+00F6,ö,9 composicoes candidatas
+italico,U+00F6,ö,9 composicoes candidatas
+redonda,U+00F7,÷,referencia vetorial candidata
+italico,U+00F7,÷,referencia vetorial candidata
+redonda,U+00F8,ø,referencia vetorial candidata
+italico,U+00F8,ø,referencia vetorial candidata
+redonda,U+00F9,ù,9 composicoes candidatas
+italico,U+00F9,ù,9 composicoes candidatas
+redonda,U+00FA,ú,9 composicoes candidatas
+italico,U+00FA,ú,9 composicoes candidatas
+redonda,U+00FB,û,9 composicoes candidatas
+italico,U+00FB,û,9 composicoes candidatas
+redonda,U+00FC,ü,9 composicoes candidatas
+italico,U+00FC,ü,9 composicoes candidatas
+redonda,U+00FD,ý,9 composicoes candidatas
+italico,U+00FD,ý,9 composicoes candidatas
+redonda,U+00FE,þ,referencia vetorial candidata
+italico,U+00FE,þ,referencia vetorial candidata
+redonda,U+00FF,ÿ,9 composicoes candidatas
+italico,U+00FF,ÿ,9 composicoes candidatas
+redonda,U+0100,Ā,9 composicoes candidatas
+italico,U+0100,Ā,9 composicoes candidatas
+redonda,U+0101,ā,9 composicoes candidatas
+italico,U+0101,ā,9 composicoes candidatas
+redonda,U+0102,Ă,9 composicoes candidatas
+italico,U+0102,Ă,9 composicoes candidatas
+redonda,U+0103,ă,9 composicoes candidatas
+italico,U+0103,ă,9 composicoes candidatas
+redonda,U+0104,Ą,9 composicoes candidatas
+italico,U+0104,Ą,9 composicoes candidatas
+redonda,U+0105,ą,9 composicoes candidatas
+italico,U+0105,ą,9 composicoes candidatas
+redonda,U+0106,Ć,9 composicoes candidatas
+italico,U+0106,Ć,9 composicoes candidatas
+redonda,U+0107,ć,9 composicoes candidatas
+italico,U+0107,ć,9 composicoes candidatas
+redonda,U+010A,Ċ,9 composicoes candidatas
+italico,U+010A,Ċ,9 composicoes candidatas
+redonda,U+010B,ċ,9 composicoes candidatas
+italico,U+010B,ċ,9 composicoes candidatas
+redonda,U+010C,Č,9 composicoes candidatas
+italico,U+010C,Č,9 composicoes candidatas
+redonda,U+010D,č,9 composicoes candidatas
+italico,U+010D,č,9 composicoes candidatas
+redonda,U+010E,Ď,9 composicoes candidatas
+italico,U+010E,Ď,9 composicoes candidatas
+redonda,U+010F,ď,9 composicoes candidatas
+italico,U+010F,ď,9 composicoes candidatas
+redonda,U+0110,Đ,referencia vetorial candidata
+italico,U+0110,Đ,referencia vetorial candidata
+redonda,U+0111,đ,referencia vetorial candidata
+italico,U+0111,đ,referencia vetorial candidata
+redonda,U+0112,Ē,9 composicoes candidatas
+italico,U+0112,Ē,9 composicoes candidatas
+redonda,U+0113,ē,9 composicoes candidatas
+italico,U+0113,ē,9 composicoes candidatas
+redonda,U+0116,Ė,9 composicoes candidatas
+italico,U+0116,Ė,9 composicoes candidatas
+redonda,U+0117,ė,9 composicoes candidatas
+italico,U+0117,ė,9 composicoes candidatas
+redonda,U+0118,Ę,9 composicoes candidatas
+italico,U+0118,Ę,9 composicoes candidatas
+redonda,U+0119,ę,9 composicoes candidatas
+italico,U+0119,ę,9 composicoes candidatas
+redonda,U+011A,Ě,9 composicoes candidatas
+italico,U+011A,Ě,9 composicoes candidatas
+redonda,U+011B,ě,9 composicoes candidatas
+italico,U+011B,ě,9 composicoes candidatas
+redonda,U+011E,Ğ,9 composicoes candidatas
+italico,U+011E,Ğ,9 composicoes candidatas
+redonda,U+011F,ğ,9 composicoes candidatas
+italico,U+011F,ğ,9 composicoes candidatas
+redonda,U+0120,Ġ,9 composicoes candidatas
+italico,U+0120,Ġ,9 composicoes candidatas
+redonda,U+0121,ġ,9 composicoes candidatas
+italico,U+0121,ġ,9 composicoes candidatas
+redonda,U+0122,Ģ,9 composicoes candidatas
+italico,U+0122,Ģ,9 composicoes candidatas
+redonda,U+0123,ģ,9 composicoes candidatas
+italico,U+0123,ģ,9 composicoes candidatas
+redonda,U+0126,Ħ,referencia vetorial candidata
+italico,U+0126,Ħ,referencia vetorial candidata
+redonda,U+0127,ħ,referencia vetorial candidata
+italico,U+0127,ħ,referencia vetorial candidata
+redonda,U+0128,Ĩ,9 composicoes candidatas
+italico,U+0128,Ĩ,9 composicoes candidatas
+redonda,U+0129,ĩ,9 composicoes candidatas
+italico,U+0129,ĩ,9 composicoes candidatas
+redonda,U+012A,Ī,9 composicoes candidatas
+italico,U+012A,Ī,9 composicoes candidatas
+redonda,U+012B,ī,9 composicoes candidatas
+italico,U+012B,ī,9 composicoes candidatas
+redonda,U+012E,Į,9 composicoes candidatas
+italico,U+012E,Į,9 composicoes candidatas
+redonda,U+012F,į,9 composicoes candidatas
+italico,U+012F,į,9 composicoes candidatas
+redonda,U+0130,İ,9 composicoes candidatas
+italico,U+0130,İ,9 composicoes candidatas
+redonda,U+0131,ı,referencia vetorial candidata
+italico,U+0131,ı,referencia vetorial candidata
+redonda,U+0136,Ķ,9 composicoes candidatas
+italico,U+0136,Ķ,9 composicoes candidatas
+redonda,U+0137,ķ,9 composicoes candidatas
+italico,U+0137,ķ,9 composicoes candidatas
+redonda,U+0139,Ĺ,9 composicoes candidatas
+italico,U+0139,Ĺ,9 composicoes candidatas
+redonda,U+013A,ĺ,9 composicoes candidatas
+italico,U+013A,ĺ,9 composicoes candidatas
+redonda,U+013B,Ļ,9 composicoes candidatas
+italico,U+013B,Ļ,9 composicoes candidatas
+redonda,U+013C,ļ,9 composicoes candidatas
+italico,U+013C,ļ,9 composicoes candidatas
+redonda,U+013D,Ľ,9 composicoes candidatas
+italico,U+013D,Ľ,9 composicoes candidatas
+redonda,U+013E,ľ,9 composicoes candidatas
+italico,U+013E,ľ,9 composicoes candidatas
+redonda,U+0141,Ł,referencia vetorial candidata
+italico,U+0141,Ł,referencia vetorial candidata
+redonda,U+0142,ł,referencia vetorial candidata
+italico,U+0142,ł,referencia vetorial candidata
+redonda,U+0143,Ń,9 composicoes candidatas
+italico,U+0143,Ń,9 composicoes candidatas
+redonda,U+0144,ń,9 composicoes candidatas
+italico,U+0144,ń,9 composicoes candidatas
+redonda,U+0145,Ņ,9 composicoes candidatas
+italico,U+0145,Ņ,9 composicoes candidatas
+redonda,U+0146,ņ,9 composicoes candidatas
+italico,U+0146,ņ,9 composicoes candidatas
+redonda,U+0147,Ň,9 composicoes candidatas
+italico,U+0147,Ň,9 composicoes candidatas
+redonda,U+0148,ň,9 composicoes candidatas
+italico,U+0148,ň,9 composicoes candidatas
+redonda,U+0150,Ő,9 composicoes candidatas
+italico,U+0150,Ő,9 composicoes candidatas
+redonda,U+0151,ő,9 composicoes candidatas
+italico,U+0151,ő,9 composicoes candidatas
+redonda,U+0152,Œ,referencia vetorial candidata
+italico,U+0152,Œ,referencia vetorial candidata
+redonda,U+0153,œ,referencia vetorial candidata
+italico,U+0153,œ,referencia vetorial candidata
+redonda,U+0154,Ŕ,9 composicoes candidatas
+italico,U+0154,Ŕ,9 composicoes candidatas
+redonda,U+0155,ŕ,9 composicoes candidatas
+italico,U+0155,ŕ,9 composicoes candidatas
+redonda,U+0158,Ř,9 composicoes candidatas
+italico,U+0158,Ř,9 composicoes candidatas
+redonda,U+0159,ř,9 composicoes candidatas
+italico,U+0159,ř,9 composicoes candidatas
+redonda,U+015A,Ś,9 composicoes candidatas
+italico,U+015A,Ś,9 composicoes candidatas
+redonda,U+015B,ś,9 composicoes candidatas
+italico,U+015B,ś,9 composicoes candidatas
+redonda,U+015E,Ş,9 composicoes candidatas
+italico,U+015E,Ş,9 composicoes candidatas
+redonda,U+015F,ş,9 composicoes candidatas
+italico,U+015F,ş,9 composicoes candidatas
+redonda,U+0160,Š,9 composicoes candidatas
+italico,U+0160,Š,9 composicoes candidatas
+redonda,U+0161,š,9 composicoes candidatas
+italico,U+0161,š,9 composicoes candidatas
+redonda,U+0164,Ť,9 composicoes candidatas
+italico,U+0164,Ť,9 composicoes candidatas
+redonda,U+0165,ť,9 composicoes candidatas
+italico,U+0165,ť,9 composicoes candidatas
+redonda,U+0168,Ũ,9 composicoes candidatas
+italico,U+0168,Ũ,9 composicoes candidatas
+redonda,U+0169,ũ,9 composicoes candidatas
+italico,U+0169,ũ,9 composicoes candidatas
+redonda,U+016A,Ū,9 composicoes candidatas
+italico,U+016A,Ū,9 composicoes candidatas
+redonda,U+016B,ū,9 composicoes candidatas
+italico,U+016B,ū,9 composicoes candidatas
+redonda,U+016E,Ů,9 composicoes candidatas
+italico,U+016E,Ů,9 composicoes candidatas
+redonda,U+016F,ů,9 composicoes candidatas
+italico,U+016F,ů,9 composicoes candidatas
+redonda,U+0170,Ű,9 composicoes candidatas
+italico,U+0170,Ű,9 composicoes candidatas
+redonda,U+0171,ű,9 composicoes candidatas
+italico,U+0171,ű,9 composicoes candidatas
+redonda,U+0172,Ų,9 composicoes candidatas
+italico,U+0172,Ų,9 composicoes candidatas
+redonda,U+0173,ų,9 composicoes candidatas
+italico,U+0173,ų,9 composicoes candidatas
+redonda,U+0174,Ŵ,9 composicoes candidatas
+italico,U+0174,Ŵ,9 composicoes candidatas
+redonda,U+0175,ŵ,9 composicoes candidatas
+italico,U+0175,ŵ,9 composicoes candidatas
+redonda,U+0176,Ŷ,9 composicoes candidatas
+italico,U+0176,Ŷ,9 composicoes candidatas
+redonda,U+0177,ŷ,9 composicoes candidatas
+italico,U+0177,ŷ,9 composicoes candidatas
+redonda,U+0178,Ÿ,9 composicoes candidatas
+italico,U+0178,Ÿ,9 composicoes candidatas
+redonda,U+0179,Ź,9 composicoes candidatas
+italico,U+0179,Ź,9 composicoes candidatas
+redonda,U+017A,ź,9 composicoes candidatas
+italico,U+017A,ź,9 composicoes candidatas
+redonda,U+017B,Ż,9 composicoes candidatas
+italico,U+017B,Ż,9 composicoes candidatas
+redonda,U+017C,ż,9 composicoes candidatas
+italico,U+017C,ż,9 composicoes candidatas
+redonda,U+017D,Ž,9 composicoes candidatas
+italico,U+017D,Ž,9 composicoes candidatas
+redonda,U+017E,ž,9 composicoes candidatas
+italico,U+017E,ž,9 composicoes candidatas
+redonda,U+01A0,Ơ,9 composicoes candidatas
+italico,U+01A0,Ơ,9 composicoes candidatas
+redonda,U+01A1,ơ,9 composicoes candidatas
+italico,U+01A1,ơ,9 composicoes candidatas
+redonda,U+01AF,Ư,9 composicoes candidatas
+italico,U+01AF,Ư,9 composicoes candidatas
+redonda,U+01B0,ư,9 composicoes candidatas
+italico,U+01B0,ư,9 composicoes candidatas
+redonda,U+0218,Ș,9 composicoes candidatas
+italico,U+0218,Ș,9 composicoes candidatas
+redonda,U+0219,ș,9 composicoes candidatas
+italico,U+0219,ș,9 composicoes candidatas
+redonda,U+021A,Ț,9 composicoes candidatas
+italico,U+021A,Ț,9 composicoes candidatas
+redonda,U+021B,ț,9 composicoes candidatas
+italico,U+021B,ț,9 composicoes candidatas
+redonda,U+0237,ȷ,referencia vetorial candidata
+italico,U+0237,ȷ,referencia vetorial candidata
+redonda,U+02C6,ˆ,9 referencias complementares candidatas
+italico,U+02C6,ˆ,9 referencias complementares candidatas
+redonda,U+02C7,ˇ,9 referencias complementares candidatas
+italico,U+02C7,ˇ,9 referencias complementares candidatas
+redonda,U+02D8,˘,9 referencias complementares candidatas
+italico,U+02D8,˘,9 referencias complementares candidatas
+redonda,U+02D9,˙,9 referencias complementares candidatas
+italico,U+02D9,˙,9 referencias complementares candidatas
+redonda,U+02DA,˚,9 referencias complementares candidatas
+italico,U+02DA,˚,9 referencias complementares candidatas
+redonda,U+02DB,˛,9 referencias complementares candidatas
+italico,U+02DB,˛,9 referencias complementares candidatas
+redonda,U+02DC,˜,9 referencias complementares candidatas
+italico,U+02DC,˜,9 referencias complementares candidatas
+redonda,U+02DD,˝,9 referencias complementares candidatas
+italico,U+02DD,˝,9 referencias complementares candidatas
+redonda,U+0300,̀,referencia vetorial candidata
+italico,U+0300,̀,referencia vetorial candidata
+redonda,U+0301,́,referencia vetorial candidata
+italico,U+0301,́,referencia vetorial candidata
+redonda,U+0302,̂,referencia vetorial candidata
+italico,U+0302,̂,referencia vetorial candidata
+redonda,U+0303,̃,referencia vetorial candidata
+italico,U+0303,̃,referencia vetorial candidata
+redonda,U+0304,̄,referencia vetorial candidata
+italico,U+0304,̄,referencia vetorial candidata
+redonda,U+0306,̆,referencia vetorial candidata
+italico,U+0306,̆,referencia vetorial candidata
+redonda,U+0307,̇,referencia vetorial candidata
+italico,U+0307,̇,referencia vetorial candidata
+redonda,U+0308,̈,referencia vetorial candidata
+italico,U+0308,̈,referencia vetorial candidata
+redonda,U+0309,̉,referencia vetorial candidata
+italico,U+0309,̉,referencia vetorial candidata
+redonda,U+030A,̊,referencia vetorial candidata
+italico,U+030A,̊,referencia vetorial candidata
+redonda,U+030B,̋,referencia vetorial candidata
+italico,U+030B,̋,referencia vetorial candidata
+redonda,U+030C,̌,referencia vetorial candidata
+italico,U+030C,̌,referencia vetorial candidata
+redonda,U+031B,̛,referencia vetorial candidata
+italico,U+031B,̛,referencia vetorial candidata
+redonda,U+0323,̣,referencia vetorial candidata
+italico,U+0323,̣,referencia vetorial candidata
+redonda,U+0326,̦,referencia vetorial candidata
+italico,U+0326,̦,referencia vetorial candidata
+redonda,U+0327,̧,referencia vetorial candidata
+italico,U+0327,̧,referencia vetorial candidata
+redonda,U+0328,̨,referencia vetorial candidata
+italico,U+0328,̨,referencia vetorial candidata
+redonda,U+03C0,π,9 referencias complementares candidatas
+italico,U+03C0,π,9 referencias complementares candidatas
+redonda,U+0E3F,฿,9 referencias complementares candidatas
+italico,U+0E3F,฿,9 referencias complementares candidatas
+redonda,U+1E80,Ẁ,9 composicoes candidatas
+italico,U+1E80,Ẁ,9 composicoes candidatas
+redonda,U+1E81,ẁ,9 composicoes candidatas
+italico,U+1E81,ẁ,9 composicoes candidatas
+redonda,U+1E82,Ẃ,9 composicoes candidatas
+italico,U+1E82,Ẃ,9 composicoes candidatas
+redonda,U+1E83,ẃ,9 composicoes candidatas
+italico,U+1E83,ẃ,9 composicoes candidatas
+redonda,U+1E84,Ẅ,9 composicoes candidatas
+italico,U+1E84,Ẅ,9 composicoes candidatas
+redonda,U+1E85,ẅ,9 composicoes candidatas
+italico,U+1E85,ẅ,9 composicoes candidatas
+redonda,U+1E9E,ẞ,referencia vetorial candidata
+italico,U+1E9E,ẞ,referencia vetorial candidata
+redonda,U+1EA0,Ạ,9 composicoes candidatas
+italico,U+1EA0,Ạ,9 composicoes candidatas
+redonda,U+1EA1,ạ,9 composicoes candidatas
+italico,U+1EA1,ạ,9 composicoes candidatas
+redonda,U+1EA2,Ả,9 composicoes candidatas
+italico,U+1EA2,Ả,9 composicoes candidatas
+redonda,U+1EA3,ả,9 composicoes candidatas
+italico,U+1EA3,ả,9 composicoes candidatas
+redonda,U+1EA4,Ấ,9 composicoes candidatas
+italico,U+1EA4,Ấ,9 composicoes candidatas
+redonda,U+1EA5,ấ,9 composicoes candidatas
+italico,U+1EA5,ấ,9 composicoes candidatas
+redonda,U+1EA6,Ầ,9 composicoes candidatas
+italico,U+1EA6,Ầ,9 composicoes candidatas
+redonda,U+1EA7,ầ,9 composicoes candidatas
+italico,U+1EA7,ầ,9 composicoes candidatas
+redonda,U+1EA8,Ẩ,9 composicoes candidatas
+italico,U+1EA8,Ẩ,9 composicoes candidatas
+redonda,U+1EA9,ẩ,9 composicoes candidatas
+italico,U+1EA9,ẩ,9 composicoes candidatas
+redonda,U+1EAA,Ẫ,9 composicoes candidatas
+italico,U+1EAA,Ẫ,9 composicoes candidatas
+redonda,U+1EAB,ẫ,9 composicoes candidatas
+italico,U+1EAB,ẫ,9 composicoes candidatas
+redonda,U+1EAC,Ậ,9 composicoes candidatas
+italico,U+1EAC,Ậ,9 composicoes candidatas
+redonda,U+1EAD,ậ,9 composicoes candidatas
+italico,U+1EAD,ậ,9 composicoes candidatas
+redonda,U+1EAE,Ắ,9 composicoes candidatas
+italico,U+1EAE,Ắ,9 composicoes candidatas
+redonda,U+1EAF,ắ,9 composicoes candidatas
+italico,U+1EAF,ắ,9 composicoes candidatas
+redonda,U+1EB0,Ằ,9 composicoes candidatas
+italico,U+1EB0,Ằ,9 composicoes candidatas
+redonda,U+1EB1,ằ,9 composicoes candidatas
+italico,U+1EB1,ằ,9 composicoes candidatas
+redonda,U+1EB2,Ẳ,9 composicoes candidatas
+italico,U+1EB2,Ẳ,9 composicoes candidatas
+redonda,U+1EB3,ẳ,9 composicoes candidatas
+italico,U+1EB3,ẳ,9 composicoes candidatas
+redonda,U+1EB4,Ẵ,9 composicoes candidatas
+italico,U+1EB4,Ẵ,9 composicoes candidatas
+redonda,U+1EB5,ẵ,9 composicoes candidatas
+italico,U+1EB5,ẵ,9 composicoes candidatas
+redonda,U+1EB6,Ặ,9 composicoes candidatas
+italico,U+1EB6,Ặ,9 composicoes candidatas
+redonda,U+1EB7,ặ,9 composicoes candidatas
+italico,U+1EB7,ặ,9 composicoes candidatas
+redonda,U+1EB8,Ẹ,9 composicoes candidatas
+italico,U+1EB8,Ẹ,9 composicoes candidatas
+redonda,U+1EB9,ẹ,9 composicoes candidatas
+italico,U+1EB9,ẹ,9 composicoes candidatas
+redonda,U+1EBA,Ẻ,9 composicoes candidatas
+italico,U+1EBA,Ẻ,9 composicoes candidatas
+redonda,U+1EBB,ẻ,9 composicoes candidatas
+italico,U+1EBB,ẻ,9 composicoes candidatas
+redonda,U+1EBC,Ẽ,9 composicoes candidatas
+italico,U+1EBC,Ẽ,9 composicoes candidatas
+redonda,U+1EBD,ẽ,9 composicoes candidatas
+italico,U+1EBD,ẽ,9 composicoes candidatas
+redonda,U+1EBE,Ế,9 composicoes candidatas
+italico,U+1EBE,Ế,9 composicoes candidatas
+redonda,U+1EBF,ế,9 composicoes candidatas
+italico,U+1EBF,ế,9 composicoes candidatas
+redonda,U+1EC0,Ề,9 composicoes candidatas
+italico,U+1EC0,Ề,9 composicoes candidatas
+redonda,U+1EC1,ề,9 composicoes candidatas
+italico,U+1EC1,ề,9 composicoes candidatas
+redonda,U+1EC2,Ể,9 composicoes candidatas
+italico,U+1EC2,Ể,9 composicoes candidatas
+redonda,U+1EC3,ể,9 composicoes candidatas
+italico,U+1EC3,ể,9 composicoes candidatas
+redonda,U+1EC4,Ễ,9 composicoes candidatas
+italico,U+1EC4,Ễ,9 composicoes candidatas
+redonda,U+1EC5,ễ,9 composicoes candidatas
+italico,U+1EC5,ễ,9 composicoes candidatas
+redonda,U+1EC6,Ệ,9 composicoes candidatas
+italico,U+1EC6,Ệ,9 composicoes candidatas
+redonda,U+1EC7,ệ,9 composicoes candidatas
+italico,U+1EC7,ệ,9 composicoes candidatas
+redonda,U+1EC8,Ỉ,9 composicoes candidatas
+italico,U+1EC8,Ỉ,9 composicoes candidatas
+redonda,U+1EC9,ỉ,9 composicoes candidatas
+italico,U+1EC9,ỉ,9 composicoes candidatas
+redonda,U+1ECA,Ị,9 composicoes candidatas
+italico,U+1ECA,Ị,9 composicoes candidatas
+redonda,U+1ECB,ị,9 composicoes candidatas
+italico,U+1ECB,ị,9 composicoes candidatas
+redonda,U+1ECC,Ọ,9 composicoes candidatas
+italico,U+1ECC,Ọ,9 composicoes candidatas
+redonda,U+1ECD,ọ,9 composicoes candidatas
+italico,U+1ECD,ọ,9 composicoes candidatas
+redonda,U+1ECE,Ỏ,9 composicoes candidatas
+italico,U+1ECE,Ỏ,9 composicoes candidatas
+redonda,U+1ECF,ỏ,9 composicoes candidatas
+italico,U+1ECF,ỏ,9 composicoes candidatas
+redonda,U+1ED0,Ố,9 composicoes candidatas
+italico,U+1ED0,Ố,9 composicoes candidatas
+redonda,U+1ED1,ố,9 composicoes candidatas
+italico,U+1ED1,ố,9 composicoes candidatas
+redonda,U+1ED2,Ồ,9 composicoes candidatas
+italico,U+1ED2,Ồ,9 composicoes candidatas
+redonda,U+1ED3,ồ,9 composicoes candidatas
+italico,U+1ED3,ồ,9 composicoes candidatas
+redonda,U+1ED4,Ổ,9 composicoes candidatas
+italico,U+1ED4,Ổ,9 composicoes candidatas
+redonda,U+1ED5,ổ,9 composicoes candidatas
+italico,U+1ED5,ổ,9 composicoes candidatas
+redonda,U+1ED6,Ỗ,9 composicoes candidatas
+italico,U+1ED6,Ỗ,9 composicoes candidatas
+redonda,U+1ED7,ỗ,9 composicoes candidatas
+italico,U+1ED7,ỗ,9 composicoes candidatas
+redonda,U+1ED8,Ộ,9 composicoes candidatas
+italico,U+1ED8,Ộ,9 composicoes candidatas
+redonda,U+1ED9,ộ,9 composicoes candidatas
+italico,U+1ED9,ộ,9 composicoes candidatas
+redonda,U+1EDA,Ớ,9 composicoes candidatas
+italico,U+1EDA,Ớ,9 composicoes candidatas
+redonda,U+1EDB,ớ,9 composicoes candidatas
+italico,U+1EDB,ớ,9 composicoes candidatas
+redonda,U+1EDC,Ờ,9 composicoes candidatas
+italico,U+1EDC,Ờ,9 composicoes candidatas
+redonda,U+1EDD,ờ,9 composicoes candidatas
+italico,U+1EDD,ờ,9 composicoes candidatas
+redonda,U+1EDE,Ở,9 composicoes candidatas
+italico,U+1EDE,Ở,9 composicoes candidatas
+redonda,U+1EDF,ở,9 composicoes candidatas
+italico,U+1EDF,ở,9 composicoes candidatas
+redonda,U+1EE0,Ỡ,9 composicoes candidatas
+italico,U+1EE0,Ỡ,9 composicoes candidatas
+redonda,U+1EE1,ỡ,9 composicoes candidatas
+italico,U+1EE1,ỡ,9 composicoes candidatas
+redonda,U+1EE2,Ợ,9 composicoes candidatas
+italico,U+1EE2,Ợ,9 composicoes candidatas
+redonda,U+1EE3,ợ,9 composicoes candidatas
+italico,U+1EE3,ợ,9 composicoes candidatas
+redonda,U+1EE4,Ụ,9 composicoes candidatas
+italico,U+1EE4,Ụ,9 composicoes candidatas
+redonda,U+1EE5,ụ,9 composicoes candidatas
+italico,U+1EE5,ụ,9 composicoes candidatas
+redonda,U+1EE6,Ủ,9 composicoes candidatas
+italico,U+1EE6,Ủ,9 composicoes candidatas
+redonda,U+1EE7,ủ,9 composicoes candidatas
+italico,U+1EE7,ủ,9 composicoes candidatas
+redonda,U+1EE8,Ứ,9 composicoes candidatas
+italico,U+1EE8,Ứ,9 composicoes candidatas
+redonda,U+1EE9,ứ,9 composicoes candidatas
+italico,U+1EE9,ứ,9 composicoes candidatas
+redonda,U+1EEA,Ừ,9 composicoes candidatas
+italico,U+1EEA,Ừ,9 composicoes candidatas
+redonda,U+1EEB,ừ,9 composicoes candidatas
+italico,U+1EEB,ừ,9 composicoes candidatas
+redonda,U+1EEC,Ử,9 composicoes candidatas
+italico,U+1EEC,Ử,9 composicoes candidatas
+redonda,U+1EED,ử,9 composicoes candidatas
+italico,U+1EED,ử,9 composicoes candidatas
+redonda,U+1EEE,Ữ,9 composicoes candidatas
+italico,U+1EEE,Ữ,9 composicoes candidatas
+redonda,U+1EEF,ữ,9 composicoes candidatas
+italico,U+1EEF,ữ,9 composicoes candidatas
+redonda,U+1EF0,Ự,9 composicoes candidatas
+italico,U+1EF0,Ự,9 composicoes candidatas
+redonda,U+1EF1,ự,9 composicoes candidatas
+italico,U+1EF1,ự,9 composicoes candidatas
+redonda,U+1EF2,Ỳ,9 composicoes candidatas
+italico,U+1EF2,Ỳ,9 composicoes candidatas
+redonda,U+1EF3,ỳ,9 composicoes candidatas
+italico,U+1EF3,ỳ,9 composicoes candidatas
+redonda,U+1EF4,Ỵ,9 composicoes candidatas
+italico,U+1EF4,Ỵ,9 composicoes candidatas
+redonda,U+1EF5,ỵ,9 composicoes candidatas
+italico,U+1EF5,ỵ,9 composicoes candidatas
+redonda,U+1EF6,Ỷ,9 composicoes candidatas
+italico,U+1EF6,Ỷ,9 composicoes candidatas
+redonda,U+1EF7,ỷ,9 composicoes candidatas
+italico,U+1EF7,ỷ,9 composicoes candidatas
+redonda,U+1EF8,Ỹ,9 composicoes candidatas
+italico,U+1EF8,Ỹ,9 composicoes candidatas
+redonda,U+1EF9,ỹ,9 composicoes candidatas
+italico,U+1EF9,ỹ,9 composicoes candidatas
+redonda,U+2013,–,referencia vetorial candidata
+italico,U+2013,–,referencia vetorial candidata
+redonda,U+2014,—,referencia vetorial candidata
+italico,U+2014,—,referencia vetorial candidata
+redonda,U+2016,‖,9 referencias complementares candidatas
+italico,U+2016,‖,9 referencias complementares candidatas
+redonda,U+2018,‘,referencia vetorial candidata
+italico,U+2018,‘,referencia vetorial candidata
+redonda,U+2019,’,referencia vetorial candidata
+italico,U+2019,’,referencia vetorial candidata
+redonda,U+201A,‚,referencia vetorial candidata
+italico,U+201A,‚,referencia vetorial candidata
+redonda,U+201C,“,referencia vetorial candidata
+italico,U+201C,“,referencia vetorial candidata
+redonda,U+201D,”,referencia vetorial candidata
+italico,U+201D,”,referencia vetorial candidata
+redonda,U+201E,„,referencia vetorial candidata
+italico,U+201E,„,referencia vetorial candidata
+redonda,U+2020,†,9 referencias complementares candidatas
+italico,U+2020,†,9 referencias complementares candidatas
+redonda,U+2021,‡,9 referencias complementares candidatas
+italico,U+2021,‡,9 referencias complementares candidatas
+redonda,U+2022,•,referencia vetorial candidata
+italico,U+2022,•,referencia vetorial candidata
+redonda,U+2026,…,referencia vetorial candidata
+italico,U+2026,…,referencia vetorial candidata
+redonda,U+2030,‰,9 referencias complementares candidatas
+italico,U+2030,‰,9 referencias complementares candidatas
+redonda,U+2032,′,9 referencias complementares candidatas
+italico,U+2032,′,9 referencias complementares candidatas
+redonda,U+2033,″,9 referencias complementares candidatas
+italico,U+2033,″,9 referencias complementares candidatas
+redonda,U+2039,‹,referencia vetorial candidata
+italico,U+2039,‹,referencia vetorial candidata
+redonda,U+203A,›,referencia vetorial candidata
+italico,U+203A,›,referencia vetorial candidata
+redonda,U+2044,⁄,9 referencias complementares candidatas
+italico,U+2044,⁄,9 referencias complementares candidatas
+redonda,U+2074,⁴,9 referencias complementares candidatas
+italico,U+2074,⁴,9 referencias complementares candidatas
+redonda,U+2075,⁵,9 referencias complementares candidatas
+italico,U+2075,⁵,9 referencias complementares candidatas
+redonda,U+2076,⁶,9 referencias complementares candidatas
+italico,U+2076,⁶,9 referencias complementares candidatas
+redonda,U+2077,⁷,9 referencias complementares candidatas
+italico,U+2077,⁷,9 referencias complementares candidatas
+redonda,U+2078,⁸,9 referencias complementares candidatas
+italico,U+2078,⁸,9 referencias complementares candidatas
+redonda,U+2079,⁹,9 referencias complementares candidatas
+italico,U+2079,⁹,9 referencias complementares candidatas
+redonda,U+2081,₁,9 referencias complementares candidatas
+italico,U+2081,₁,9 referencias complementares candidatas
+redonda,U+2082,₂,9 referencias complementares candidatas
+italico,U+2082,₂,9 referencias complementares candidatas
+redonda,U+2083,₃,9 referencias complementares candidatas
+italico,U+2083,₃,9 referencias complementares candidatas
+redonda,U+2084,₄,9 referencias complementares candidatas
+italico,U+2084,₄,9 referencias complementares candidatas
+redonda,U+2085,₅,9 referencias complementares candidatas
+italico,U+2085,₅,9 referencias complementares candidatas
+redonda,U+2086,₆,9 referencias complementares candidatas
+italico,U+2086,₆,9 referencias complementares candidatas
+redonda,U+2087,₇,9 referencias complementares candidatas
+italico,U+2087,₇,9 referencias complementares candidatas
+redonda,U+2088,₈,9 referencias complementares candidatas
+italico,U+2088,₈,9 referencias complementares candidatas
+redonda,U+2089,₉,9 referencias complementares candidatas
+italico,U+2089,₉,9 referencias complementares candidatas
+redonda,U+20A1,₡,9 referencias complementares candidatas
+italico,U+20A1,₡,9 referencias complementares candidatas
+redonda,U+20A6,₦,9 referencias complementares candidatas
+italico,U+20A6,₦,9 referencias complementares candidatas
+redonda,U+20A8,₨,9 referencias complementares candidatas
+italico,U+20A8,₨,9 referencias complementares candidatas
+redonda,U+20A9,₩,9 referencias complementares candidatas
+italico,U+20A9,₩,9 referencias complementares candidatas
+redonda,U+20AA,₪,9 referencias complementares candidatas
+italico,U+20AA,₪,9 referencias complementares candidatas
+redonda,U+20AB,₫,9 referencias complementares candidatas
+italico,U+20AB,₫,9 referencias complementares candidatas
+redonda,U+20AC,€,referencia vetorial candidata
+italico,U+20AC,€,referencia vetorial candidata
+redonda,U+20AD,₭,9 referencias complementares candidatas
+italico,U+20AD,₭,9 referencias complementares candidatas
+redonda,U+20AE,₮,9 referencias complementares candidatas
+italico,U+20AE,₮,9 referencias complementares candidatas
+redonda,U+20B1,₱,9 referencias complementares candidatas
+italico,U+20B1,₱,9 referencias complementares candidatas
+redonda,U+20B2,₲,9 referencias complementares candidatas
+italico,U+20B2,₲,9 referencias complementares candidatas
+redonda,U+20B4,₴,9 referencias complementares candidatas
+italico,U+20B4,₴,9 referencias complementares candidatas
+redonda,U+20B5,₵,9 referencias complementares candidatas
+italico,U+20B5,₵,9 referencias complementares candidatas
+redonda,U+20B8,₸,9 referencias complementares candidatas
+italico,U+20B8,₸,9 referencias complementares candidatas
+redonda,U+20B9,₹,9 referencias complementares candidatas
+italico,U+20B9,₹,9 referencias complementares candidatas
+redonda,U+20BA,₺,9 referencias complementares candidatas
+italico,U+20BA,₺,9 referencias complementares candidatas
+redonda,U+20BC,₼,9 referencias complementares candidatas
+italico,U+20BC,₼,9 referencias complementares candidatas
+redonda,U+20BD,₽,9 referencias complementares candidatas
+italico,U+20BD,₽,9 referencias complementares candidatas
+redonda,U+20BE,₾,9 referencias complementares candidatas
+italico,U+20BE,₾,9 referencias complementares candidatas
+redonda,U+20BF,₿,9 referencias complementares candidatas
+italico,U+20BF,₿,9 referencias complementares candidatas
+redonda,U+2113,ℓ,9 referencias complementares candidatas
+italico,U+2113,ℓ,9 referencias complementares candidatas
+redonda,U+2116,№,9 referencias complementares candidatas
+italico,U+2116,№,9 referencias complementares candidatas
+redonda,U+2122,™,referencia vetorial candidata
+italico,U+2122,™,referencia vetorial candidata
+redonda,U+2126,Ω,9 referencias complementares candidatas
+italico,U+2126,Ω,9 referencias complementares candidatas
+redonda,U+212E,℮,9 referencias complementares candidatas
+italico,U+212E,℮,9 referencias complementares candidatas
+redonda,U+2153,⅓,9 referencias complementares candidatas
+italico,U+2153,⅓,9 referencias complementares candidatas
+redonda,U+2154,⅔,9 referencias complementares candidatas
+italico,U+2154,⅔,9 referencias complementares candidatas
+redonda,U+2190,←,referencia vetorial candidata
+italico,U+2190,←,referencia vetorial candidata
+redonda,U+2191,↑,referencia vetorial candidata
+italico,U+2191,↑,referencia vetorial candidata
+redonda,U+2192,→,referencia vetorial candidata
+italico,U+2192,→,referencia vetorial candidata
+redonda,U+2193,↓,referencia vetorial candidata
+italico,U+2193,↓,referencia vetorial candidata
+redonda,U+2194,↔,9 referencias complementares candidatas
+italico,U+2194,↔,9 referencias complementares candidatas
+redonda,U+2195,↕,9 referencias complementares candidatas
+italico,U+2195,↕,9 referencias complementares candidatas
+redonda,U+2196,↖,9 referencias complementares candidatas
+italico,U+2196,↖,9 referencias complementares candidatas
+redonda,U+2197,↗,9 referencias complementares candidatas
+italico,U+2197,↗,9 referencias complementares candidatas
+redonda,U+2198,↘,9 referencias complementares candidatas
+italico,U+2198,↘,9 referencias complementares candidatas
+redonda,U+2199,↙,9 referencias complementares candidatas
+italico,U+2199,↙,9 referencias complementares candidatas
+redonda,U+2202,∂,9 referencias complementares candidatas
+italico,U+2202,∂,9 referencias complementares candidatas
+redonda,U+2205,∅,9 referencias complementares candidatas
+italico,U+2205,∅,9 referencias complementares candidatas
+redonda,U+2206,∆,9 referencias complementares candidatas
+italico,U+2206,∆,9 referencias complementares candidatas
+redonda,U+220F,∏,9 referencias complementares candidatas
+italico,U+220F,∏,9 referencias complementares candidatas
+redonda,U+2211,∑,9 referencias complementares candidatas
+italico,U+2211,∑,9 referencias complementares candidatas
+redonda,U+2212,−,referencia vetorial candidata
+italico,U+2212,−,referencia vetorial candidata
+redonda,U+221A,√,referencia vetorial candidata
+italico,U+221A,√,referencia vetorial candidata
+redonda,U+221E,∞,referencia vetorial candidata
+italico,U+221E,∞,referencia vetorial candidata
+redonda,U+222B,∫,9 referencias complementares candidatas
+italico,U+222B,∫,9 referencias complementares candidatas
+redonda,U+2248,≈,9 referencias complementares candidatas
+italico,U+2248,≈,9 referencias complementares candidatas
+redonda,U+2260,≠,referencia vetorial candidata
+italico,U+2260,≠,referencia vetorial candidata
+redonda,U+2264,≤,referencia vetorial candidata
+italico,U+2264,≤,referencia vetorial candidata
+redonda,U+2265,≥,referencia vetorial candidata
+italico,U+2265,≥,referencia vetorial candidata
+redonda,U+24B9,Ⓓ,9 referencias complementares candidatas
+italico,U+24B9,Ⓓ,9 referencias complementares candidatas
+redonda,U+25A0,■,9 referencias complementares candidatas
+italico,U+25A0,■,9 referencias complementares candidatas
+redonda,U+25A1,□,9 referencias complementares candidatas
+italico,U+25A1,□,9 referencias complementares candidatas
+redonda,U+25AA,▪,9 referencias complementares candidatas
+italico,U+25AA,▪,9 referencias complementares candidatas
+redonda,U+25AB,▫,9 referencias complementares candidatas
+italico,U+25AB,▫,9 referencias complementares candidatas
+redonda,U+25B2,▲,9 referencias complementares candidatas
+italico,U+25B2,▲,9 referencias complementares candidatas
+redonda,U+25B3,△,9 referencias complementares candidatas
+italico,U+25B3,△,9 referencias complementares candidatas
+redonda,U+25B4,▴,9 referencias complementares candidatas
+italico,U+25B4,▴,9 referencias complementares candidatas
+redonda,U+25B5,▵,9 referencias complementares candidatas
+italico,U+25B5,▵,9 referencias complementares candidatas
+redonda,U+25B6,▶,9 referencias complementares candidatas
+italico,U+25B6,▶,9 referencias complementares candidatas
+redonda,U+25B7,▷,9 referencias complementares candidatas
+italico,U+25B7,▷,9 referencias complementares candidatas
+redonda,U+25B8,▸,9 referencias complementares candidatas
+italico,U+25B8,▸,9 referencias complementares candidatas
+redonda,U+25B9,▹,9 referencias complementares candidatas
+italico,U+25B9,▹,9 referencias complementares candidatas
+redonda,U+25BC,▼,9 referencias complementares candidatas
+italico,U+25BC,▼,9 referencias complementares candidatas
+redonda,U+25BD,▽,9 referencias complementares candidatas
+italico,U+25BD,▽,9 referencias complementares candidatas
+redonda,U+25BE,▾,9 referencias complementares candidatas
+italico,U+25BE,▾,9 referencias complementares candidatas
+redonda,U+25BF,▿,9 referencias complementares candidatas
+italico,U+25BF,▿,9 referencias complementares candidatas
+redonda,U+25C0,◀,9 referencias complementares candidatas
+italico,U+25C0,◀,9 referencias complementares candidatas
+redonda,U+25C1,◁,9 referencias complementares candidatas
+italico,U+25C1,◁,9 referencias complementares candidatas
+redonda,U+25C2,◂,9 referencias complementares candidatas
+italico,U+25C2,◂,9 referencias complementares candidatas
+redonda,U+25C3,◃,9 referencias complementares candidatas
+italico,U+25C3,◃,9 referencias complementares candidatas
+redonda,U+25C6,◆,9 referencias complementares candidatas
+italico,U+25C6,◆,9 referencias complementares candidatas
+redonda,U+25C7,◇,9 referencias complementares candidatas
+italico,U+25C7,◇,9 referencias complementares candidatas
+redonda,U+25CA,◊,9 referencias complementares candidatas
+italico,U+25CA,◊,9 referencias complementares candidatas
+redonda,U+25CB,○,9 referencias complementares candidatas
+italico,U+25CB,○,9 referencias complementares candidatas
+redonda,U+25CF,●,9 referencias complementares candidatas
+italico,U+25CF,●,9 referencias complementares candidatas
+redonda,U+25E6,◦,9 referencias complementares candidatas
+italico,U+25E6,◦,9 referencias complementares candidatas
+redonda,U+27E8,⟨,9 referencias complementares candidatas
+italico,U+27E8,⟨,9 referencias complementares candidatas
+redonda,U+27E9,⟩,9 referencias complementares candidatas
+italico,U+27E9,⟩,9 referencias complementares candidatas

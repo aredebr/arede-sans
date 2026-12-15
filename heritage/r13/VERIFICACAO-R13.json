@@ -1,0 +1,13 @@
+{
+  "total_referencias": 9540,
+  "alteradas": 1557,
+  "preservadas": 7983,
+  "ancoras_redondas_intactas": 45,
+  "triagem_amostras": 144,
+  "alertas_geometria": 0,
+  "nota": "Triagem raster de componentes e massa; nao certifica contornos, interpolacao, kerning ou legibilidade.",
+  "amostras_italico": 207,
+  "alertas_italico": 0,
+  "nota_italico": "Um vazio de 1 pixel na rasterizacao do Z/600 foi inspecionado; registrado separadamente como artefato de amostragem. Contorno e interpolacao ainda exigem verificacao profissional.",
+  "reproducao": "Geracao e provas completas sobre R12 recuperada. Extracao e preparacao em pasta independente concluidas; reexecucao integral nessa pasta atingiu limite de tempo. macOS nao testado."
+}

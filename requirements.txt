@@ -1,0 +1,13 @@
+fonttools[ufo,lxml,woff,unicode]>=4.60
+ufoLib2
+ufo2ft
+fontmake
+skia-pathops
+booleanOperations
+glyphsLib
+gftools
+fontbakery
+uharfbuzz
+Pillow
+numpy
+scipy
