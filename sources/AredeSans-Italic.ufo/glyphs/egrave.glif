@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="egrave" format="2">
-  <advance width="488"/>
+  <advance width="515"/>
   <unicode hex="00E8"/>
   <outline>
     <component base="e"/>
-    <component base="gravecomb" xOffset="297.40384703019845" yOffset="542.0249999999997"/>
+    <component base="gravecomb" xOffset="316.5632246067105" yOffset="582.0249999999997"/>
   </outline>
 </glyph>

@@ -1,6 +1,6 @@
 # Arede Sans: investigação óptica e candidata 0.003
 
-Privado, para apreciação. A 0.002 é a referência desta investigação (tag `v0.002`) e continua sendo a fonte de `fonts/variable/`. A candidata 0.003 fica separada, em `fonts/candidata/0.003/`, até a apreciação do Marcel. R13, 0.001 e `heritage/` não foram tocados. Nada aqui é decisão institucional registrada.
+Privado. A 0.002 foi a referência desta investigação (tag `v0.002`). Em 2026-12-16 o Marcel aprovou a candidata (altura-x 540, crescimento parcial da largura, Regular 64, overshoot, h e m) e a adotou como referência de desenvolvimento: ela passou a `fonts/variable/`; a 0.002 está em `fonts/historico/0.002/`. R13, 0.001 e `heritage/` não foram tocados. Nada aqui é decisão institucional registrada (nome, licença, publicação e adoção institucional seguem reservados).
 
 ## 1. Como a investigação foi feita
 

@@ -2,9 +2,9 @@
 <glyph name="Oslash" format="2">
   <advance width="747"/>
   <unicode hex="00D8"/>
-  <anchor x="512.9737905956875" y="841.4572629044086" name="top"/>
-  <anchor x="234.3202490417371" y="-134.44465098645165" name="bottom"/>
-  <anchor x="223.9701424298837" y="-75.55772973961506" name="cedilla"/>
+  <anchor x="512.9737905956875" y="840.5762573518912" name="top"/>
+  <anchor x="234.3202490417371" y="-132.40548856367084" name="bottom"/>
+  <anchor x="223.96976742988352" y="-69.44309024950299" name="cedilla"/>
   <outline>
     <contour>
       <point x="723.0970198187124" y="350.0" type="curve" smooth="yes"/>

@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="ccedilla" format="2">
-  <advance width="473"/>
+  <advance width="498"/>
   <unicode hex="00E7"/>
   <outline>
     <component base="c"/>
-    <component base="cedillacomb" xOffset="298.36063460616225" yOffset="-5.5249999999999915"/>
+    <component base="cedillacomb" xOffset="313.84135429835476" yOffset="-4.385167911028573"/>
   </outline>
 </glyph>

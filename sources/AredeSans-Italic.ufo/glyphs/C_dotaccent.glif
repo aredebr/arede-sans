@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Cdotaccent" format="2">
-  <advance width="609"/>
+  <advance width="615"/>
   <unicode hex="010A"/>
   <outline>
     <component base="C"/>
-    <component base="dotaccentcomb" xOffset="379.6541761757211" yOffset="732.0"/>
+    <component base="dotaccentcomb" xOffset="383.35347176294897" yOffset="732.0"/>
   </outline>
 </glyph>

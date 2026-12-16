@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Ahookabove" format="2">
-  <advance width="616"/>
+  <advance width="622"/>
   <unicode hex="1EA2"/>
   <outline>
     <component base="A"/>
-    <component base="hookabovecomb" xOffset="300.8357943063173" yOffset="742.0250000000001"/>
+    <component base="hookabovecomb" xOffset="303.81610645287884" yOffset="742.0250000000001"/>
   </outline>
 </glyph>

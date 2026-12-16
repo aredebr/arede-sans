@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="commaaccentcomb" format="2">
   <unicode hex="0326"/>
-  <anchor x="-9.006731611852839" y="75.5749212468366" name="_cedilla"/>
+  <anchor x="-9.181692450114152" y="76.93039809671006" name="_cedilla"/>
   <outline>
     <contour>
       <point x="-10.522765767312897" y="-30.064896978196714" type="curve" smooth="yes"/>
@@ -16,7 +16,7 @@
       <point x="-49.88134580293529" y="-172.1704502085657" type="curve" smooth="yes"/>
       <point x="-36.53237475619993" y="-185.91203805079329"/>
       <point x="-14.571137633661875" y="-186.23031684967066"/>
-      <point x="-0.8295497914342924" y="-172.8813458029353" type="curve" smooth="yes"/>
+      <point x="-0.8295497914342923" y="-172.8813458029353" type="curve" smooth="yes"/>
       <point x="25.074472776473623" y="-147.71743816553905"/>
       <point x="44.10931266605462" y="-121.68010186301733"/>
       <point x="54.37194811028097" y="-93.2940889321785" type="curve" smooth="yes"/>

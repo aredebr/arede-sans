@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="brevecomb" format="2">
   <unicode hex="0306"/>
-  <anchor x="0.0" y="12.061500000000002" name="_top"/>
+  <anchor x="-0.004086185603654258" y="12.074611917957306" name="_top"/>
   <anchor x="0.004006064317024993" y="199.70161191795785" name="top"/>
   <outline>
     <contour>

@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="racute" format="2">
-  <advance width="380"/>
+  <advance width="399"/>
   <unicode hex="0155"/>
   <outline>
     <component base="r"/>
-    <component base="acutecomb" xOffset="238.51396989386586" yOffset="538.125"/>
+    <component base="acutecomb" xOffset="254.65051041549953" yOffset="578.125"/>
   </outline>
 </glyph>

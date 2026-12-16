@@ -2,9 +2,9 @@
 <glyph name="T" format="2">
   <advance width="616"/>
   <unicode hex="0054"/>
-  <anchor x="307.82399999999996" y="732.045134493171" name="top"/>
-  <anchor x="299.83153537625674" y="7.00215192338888" name="cedilla"/>
-  <anchor x="307.82399999999996" y="-25.0" name="bottom"/>
+  <anchor x="307.8226306151132" y="732.0043941377187" name="top"/>
+  <anchor x="299.6723059018953" y="7.286478000324436" name="cedilla"/>
+  <anchor x="307.82399999999996" y="-20.03243390345603" name="bottom"/>
   <outline>
     <contour>
       <point x="20.924" y="675.0" type="curve" smooth="yes"/>

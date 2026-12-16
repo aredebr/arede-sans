@@ -2,11 +2,11 @@
 <glyph name="dottedcircle" format="2">
   <advance width="656"/>
   <unicode hex="25CC"/>
-  <anchor x="328.20134253420235" y="732.0043941377186" name="top"/>
-  <anchor x="328.19999999999993" y="-25.0" name="bottom"/>
-  <anchor x="320.2080239069857" y="7.002151923388883" name="cedilla"/>
-  <anchor x="444.25961083214116" y="72.00167214632143" name="ogonek"/>
-  <anchor x="604.7529999999995" y="553.375" name="horn"/>
+  <anchor x="328.2362311180799" y="732.0043941377186" name="top"/>
+  <anchor x="328.2348885838775" y="-25.0" name="bottom"/>
+  <anchor x="319.2871997938306" y="4.777394001581744" name="cedilla"/>
+  <anchor x="444.25961083214116" y="79.80167214632144" name="ogonek"/>
+  <anchor x="604.7529999999995" y="545.575" name="horn"/>
   <outline>
     <contour>
       <point x="348.19999999999993" y="615.0" type="curve" smooth="yes"/>

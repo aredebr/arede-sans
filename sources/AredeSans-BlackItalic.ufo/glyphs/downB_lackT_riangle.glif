@@ -4,9 +4,9 @@
   <unicode hex="25BC"/>
   <outline>
     <contour>
-      <point x="384.4424123076923" y="90.0" type="line"/>
-      <point x="644.4424123076923" y="552.8" type="line"/>
-      <point x="124.44241230769231" y="552.8" type="line"/>
+      <point x="384.6182505050766" y="90.0" type="line"/>
+      <point x="644.6182505050766" y="552.8" type="line"/>
+      <point x="124.61825050507662" y="552.8" type="line"/>
     </contour>
   </outline>
 </glyph>

@@ -17,7 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REFS = os.path.join(ROOT, "build", "refs")
 FONTES = {
     "Arede 0.001": ("build/baseline/v0.001/AredeSans[wght].ttf", {}),
-    "Arede 0.002": ("fonts/variable/AredeSans[wght].ttf", {}),
+    "Arede 0.002": ("fonts/historico/0.002/AredeSans[wght].ttf", {}),
     "Source Serif 4": ("build/refs/sourceserif4/SourceSerif4-VariableFont_opsz,wght.ttf", {"opsz": 14}),
     "Source Sans 3": ("build/refs/SourceSans3[wght].ttf", {}),
     "Manrope": ("build/refs/Manrope[wght].ttf", {}),

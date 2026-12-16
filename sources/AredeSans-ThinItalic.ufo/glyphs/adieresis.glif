@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="adieresis" format="2">
-  <advance width="498"/>
+  <advance width="520"/>
   <unicode hex="00E4"/>
   <outline>
     <component base="a"/>
-    <component base="dieresiscomb" xOffset="278.6139947591924" yOffset="519.6909999999999"/>
+    <component base="dieresiscomb" xOffset="294.6426725340214" yOffset="559.6909999999999"/>
   </outline>
 </glyph>

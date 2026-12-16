@@ -47,7 +47,7 @@ def faces():
         raise SystemExit("faltam as fontes de referência em %s (fora do Git): %s" % (REFS, ", ".join(faltam)))
     return {
         "a1": Face("A1", "Arede Sans 0.001", BASE / FONTES001[0], BASE / FONTES001[1]),
-        "a2": Face("A2", "Arede Sans 0.002", ROOT / "fonts/variable" / FONTES001[0], ROOT / "fonts/variable" / FONTES001[1]),
+        "a2": Face("A2", "Arede Sans 0.002", ROOT / "fonts/historico/0.002" / FONTES001[0], ROOT / "fonts/historico/0.002" / FONTES001[1]),
         "ss4": Face("S4", "Source Serif 4", REFS / "sourceserif4/SourceSerif4-VariableFont_opsz,wght.ttf",
                     REFS / "sourceserif4/SourceSerif4-Italic-VariableFont_opsz,wght.ttf", wght_range=(200, 900)),
         "ss3": Face("S3", "Source Sans 3", REFS / "SourceSans3[wght].ttf", REFS / "SourceSans3-Italic[wght].ttf", wght_range=(200, 900)),

@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uhorn" format="2">
-  <advance width="547"/>
+  <advance width="571"/>
   <unicode hex="01B0"/>
-  <anchor x="330.10380809957996" y="555.0122590905256" name="top"/>
-  <anchor x="330.1002153625672" y="-25.000000000000004" name="bottom"/>
+  <anchor x="347.8737713158964" y="593.6750880315104" name="top"/>
+  <anchor x="344.98837601576633" y="-22.94275161697635" name="bottom"/>
   <outline>
     <component base="u"/>
-    <component base="horncomb" xOffset="580.3632153625668" yOffset="398.88999999999976"/>
+    <component base="horncomb" xOffset="608.8124434355035" yOffset="433.47151772706894"/>
   </outline>
 </glyph>

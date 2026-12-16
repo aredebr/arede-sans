@@ -2,7 +2,7 @@
 <glyph name="Adotbelow" format="2">
   <advance width="660"/>
   <unicode hex="1EA0"/>
-  <anchor x="330.06345012739615" y="720.0" name="top"/>
+  <anchor x="330.0620807425093" y="720.0043941377185" name="top"/>
   <outline>
     <component base="A"/>
     <component base="dotbelowcomb" xOffset="330.0634501273959" yOffset="-21.61700000000001"/>

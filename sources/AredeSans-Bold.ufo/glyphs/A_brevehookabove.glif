@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Abrevehookabove" format="2">
-  <advance width="681"/>
+  <advance width="684"/>
   <unicode hex="1EB2"/>
   <outline>
     <component base="A"/>
-    <component base="brevecomb" xOffset="340.495531113259" yOffset="716.359"/>
-    <component base="hookabovecomb" xOffset="328.33953111325843" yOffset="931.5779999999988"/>
+    <component base="brevecomb" xOffset="342.0551803900143" yOffset="716.359"/>
+    <component base="hookabovecomb" xOffset="329.8991803900137" yOffset="931.5779999999988"/>
   </outline>
 </glyph>

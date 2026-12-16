@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="amacron" format="2">
-  <advance width="511"/>
+  <advance width="535"/>
   <unicode hex="0101"/>
   <outline>
     <component base="a"/>
-    <component base="macroncomb" xOffset="290.4922524098781" yOffset="497.5190000000001"/>
+    <component base="macroncomb" xOffset="306.68730907297163" yOffset="537.5190000000002"/>
   </outline>
 </glyph>
