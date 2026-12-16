@@ -10,7 +10,8 @@ Repositório privado. A concepção R13 foi aprovada como referência artística
 | --- | --- |
 | Concepção R13 | aprovada como referência artística |
 | Fontes editáveis (UFO + designspace) | geradas por script a partir da R13 |
-| Fontes compiladas (VF romano e itálico, eixo `wght` 100 a 900) | compiladas, para apreciação privada |
+| Fontes compiladas (VF romano e itálico, eixo `wght` 100 a 900) | 0.002 em `fonts/variable` (referência), para apreciação privada |
+| Candidata 0.003 (investigação óptica) | em `fonts/candidata/0.003`, separada da referência, aguardando apreciação |
 | Fonte qualificada | não: faltam revisão artística da compilada e decisões de publicação |
 | Publicação, licença, adoção | não decididas |
 
@@ -30,7 +31,8 @@ scripts/
   proof.py          provas visuais (HarfBuzz + FreeType)
   audit_svg.py, audit_compat.py, check_family.py
 sources/            fontes editáveis (UFO, designspace, config.yaml do gftools)
-fonts/variable/     AredeSans[wght].ttf, AredeSans-Italic[wght].ttf
+fonts/variable/     AredeSans[wght].ttf, AredeSans-Italic[wght].ttf (referência, 0.002)
+fonts/candidata/    candidata 0.003 (não adotada)
 documentation/      espécime tipográfico navegável (especime/template.html + index.html gerado)
 tests/              testes de modelagem (HarfBuzz)
 build/              saídas locais (fora do Git)
@@ -46,6 +48,7 @@ build/              saídas locais (fora do Git)
 - Espaçamento óptico (0.002): a margem de cada lado vale S(peso) menos K vezes o branco do lado, medido na zona do tipo (altura de x ou capitais) e calibrado em Source Sans 3 e Manrope (`scripts/fit_espacamento.py`). No itálico a medida é feita no desenho desinclinado, então o ritmo é o do romano. Espaço entre palavras 200.
 - Kerning óptico calibrado nos 40 pares da R13 (1.753 pares de classes, 120 classes). O itálico herda a tabela do romano com folga mínima reverificada na geometria do itálico; letra+j é calculado no próprio itálico.
 - Provas e medidas: `scripts/medir.py`, `scripts/provas_0002.py`, `scripts/raster_estudo.py`, `scripts/varrer_pares.py`; relatório em `documentation/refinamento-0.002.md`.
+- Investigação 0.003 (candidata separada, para apreciação): `fonts/candidata/0.003/`, compilada por `./scripts/candidata.sh` a partir da 0.002 com os operadores de `scripts/arede_sans/optica.py` (inativos por padrão). Variantes experimentais: `./scripts/exp.sh <nome>` em `build/exp/`. Provas em `provas/0.003/` (`scripts/provas_0003.py`), medidas em `scripts/medir_0003.py`, relatório em `documentation/investigacao-0.003.md`.
 - Marcas: âncoras sintetizadas para todas as letras latinas a partir das medianas medidas na R13, empilhamento (`mkmk`), `ccmp` com i/j sem pingo, círculo pontilhado para marcas soltas.
 - Recursos OpenType: `kern`, `mark`, `mkmk`, `ccmp`, `locl` (romeno/moldavo), `liga` (fi fl ff ffi ffl), `dlig`, `ss01`, `zero`, `tnum`, `case`.
 - Verticais: ascender 910, descender -290 (hhea 1200); win calculado para a família inteira.
@@ -57,7 +60,7 @@ uv venv --python 3.12 .venv
 uv pip install -r requirements.txt
 source .venv/bin/activate
 ./scripts/build.sh      # gera as fontes editáveis e as VFs
-./scripts/qa.sh         # testes de modelagem e Fontbakery (perfil Google Fonts)
+./scripts/qa.sh         # testes de modelagem e Fontbakery (perfil Google Fonts); ./scripts/qa.sh fonts/candidata/0.003
 python scripts/build_specimen.py   # espécime navegável; abrir documentation/especime/index.html
 ```
 
@@ -68,7 +71,7 @@ Os UFOs são gerados por script. Edição manual neles é sobrescrita no próxim
 ## Verificações
 
 ```
-python tests/test_shaping.py       # 10 testes de modelagem com HarfBuzz
+python tests/test_shaping.py       # 12 testes de modelagem com HarfBuzz (ARDE_FONTS_DIR troca a pasta das fontes)
 python scripts/audit_svg.py        # estrutura dos 9.540 SVGs
 python scripts/audit_compat.py     # compatibilidade entre os 9 pesos
 python scripts/check_family.py --style redonda --only-compat

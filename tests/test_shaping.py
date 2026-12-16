@@ -4,12 +4,14 @@ posicionamento de marcas (mark/mkmk), caron alternativo, círculo pontilhado e k
 
 Uso: python tests/test_shaping.py   (ou pytest tests/)
 """
+import os
 from pathlib import Path
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parent.parent
-FONTS = {"roman": ROOT / "fonts/variable/AredeSans[wght].ttf", "italic": ROOT / "fonts/variable/AredeSans-Italic[wght].ttf"}
+FONTS_DIR = Path(os.environ["ARDE_FONTS_DIR"]) if os.environ.get("ARDE_FONTS_DIR") else ROOT / "fonts/variable"
+FONTS = {"roman": FONTS_DIR / "AredeSans[wght].ttf", "italic": FONTS_DIR / "AredeSans-Italic[wght].ttf"}
 ACUTE, CIRC, CARON, DOTBELOW, DOTTED = chr(0x301), chr(0x302), chr(0x30C), chr(0x323), chr(0x25CC)
 SCEDILLA, SCEDILLA_UP = chr(0x15F), chr(0x15E)
 

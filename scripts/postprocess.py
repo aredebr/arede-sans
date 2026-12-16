@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def main():
-    for fn in sorted((ROOT / "fonts" / "variable").glob("*.ttf")):
+    d = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "fonts" / "variable"
+    for fn in sorted(d.glob("*.ttf")):
         f = TTFont(fn)
         meta = newTable("meta")
         meta.data = {"dlng": "Latn", "slng": "Latn"}
