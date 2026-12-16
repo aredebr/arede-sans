@@ -466,7 +466,10 @@ def xh_glyph(contours, T, t, asc, desc, log, name, force=None):
         Jx = (F(nodes + ex) - F(nodes - ex)) / (2 * h)
         Jy = (F(nodes + ey) - F(nodes - ey)) / (2 * h)
         jac.append([np.array([[Jx[i, 0], Jy[i, 0]], [Jx[i, 1], Jy[i, 1]]]) for i in range(len(nodes))])
-    info = {}
+    info = {"F": F_body, "top0": XH0, "dtop": dlt}
+    if S:
+        info["top0"] = float(top0)
+        info["dtop"] = float(tgt_up - top0) if top0 > XH0 + 100 else dlt
     for a_ in adj:
         side = "up" if a_[0].endswith("_up") else "dn"
         info[side] = "zone" if a_[0].startswith("zone") else "shift"
@@ -475,21 +478,27 @@ def xh_glyph(contours, T, t, asc, desc, log, name, force=None):
     return out, kinds, jac, info
 
 
-def mark_map(t, T):
-    """Posição nova de um ponto de encaixe de marca sobre a minúscula transformada: as bordas externas vão
-    de 0..500 para 0..xh (proporcional), acima da altura-x a folga até a marca se mantém. T fica na assinatura
-    para mapas que dependam do traço do mestre."""
+def mark_map(t, info):
+    """Posição nova de um ponto de encaixe de marca sobre a minúscula transformada (info de xh_glyph).
+
+    Abaixo da base: igual. Até a altura-x: as bordas externas vão de 0..500 para 0..xh. Entre a altura-x e o
+    topo de uma ascendente (caron do ď, ponto do ŀ): a própria transformação do corpo. Acima do topo: a folga
+    até a marca se mantém, e a marca anda o que o topo andou (xh - 500 nas minúsculas da altura-x; zero nas
+    ascendentes cheias, como no ĺ e no ĥ; metade do ganho no t)."""
     k, sx = xh_params()
-    dlt = xh() - XH0
+    top0, dtop, F = info["top0"], info["dtop"], info["F"]
 
     def f(x, y):
+        if XH0 < y <= top0:
+            q = F(np.array([[x, y]], float))[0]
+            return float(q[0]), float(q[1])
         xd = (x - t * y) * sx
         if y <= 0:
             y2 = y
         elif y <= XH0:
             y2 = y * xh() / XH0
         else:
-            y2 = y + dlt
+            y2 = y + dtop
         return xd + t * y2, y2
     return f
 
@@ -547,9 +556,9 @@ def apply(style, rec, masters, slant, name_to_cp, log, extra=None):
                             force[side] = "zone"
                             force["r" + side] = all(i_.get("r" + side, False) for i_ in infos if i_.get(side) == "zone") and \
                                 all(i_.get(side) == "zone" for i_ in infos)
-                cs, kinds, jac, _ = xh_glyph(cs, T, t, asc, -190.0, log if mi == 0 else [], f"{style}/{name}", force)
+                cs, kinds, jac, xinfo = xh_glyph(cs, T, t, asc, -190.0, log if mi == 0 else [], f"{style}/{name}", force)
                 k_l, sx_l = xh_params()
-                r["optica"].setdefault("mark_maps", [None] * len(masters))[mi] = mark_map(t, T)
+                r["optica"].setdefault("mark_maps", [None] * len(masters))[mi] = mark_map(t, xinfo)
             elif "xh" in P and cps in XH_PUNCT:
                 k = xh() / XH0
                 nc = []
@@ -625,7 +634,7 @@ def apply(style, rec, masters, slant, name_to_cp, log, extra=None):
                 if jac is not None:
                     J = jac[ci][pj]
                     v = J.T @ np.array([nx, ny])     # espessura nova = T * |J^T n|
-                    d = T * (math.hypot(v[0], v[1]) - 1.0) / 2.0
+                    d += T * (math.hypot(v[0], v[1]) - 1.0) / 2.0
                 if ct:                               # só nos lados de traço (não nas pontas das hastes)
                     d += ct * Teff / 2.0 * ny * ny * sw[ci][pj]
                 if dd:
