@@ -1,6 +1,6 @@
 # Arede Sans: guia de uso institucional privado
 
-A Arede Sans 0.004 está aprovada artisticamente e o nome é definitivo (decisões do Marcel em 2026-12-16). Este guia serve a Marca, Comunicação, Experience e Sistema de Design. Não há licença nem publicação externa decididas: até lá, os arquivos ficam dentro da a.rede. Condições em `documentation/licenciamento.md`.
+A Arede Sans 0.004 está aprovada artisticamente e o nome é definitivo (decisões do Marcel em 2026-12-16). Este guia serve a Marca, Comunicação, Experience e Sistema de Design. A licença é a SIL Open Font License 1.1, sem Reserved Font Name (`OFL.txt`), decidida em 2026-12-16; publicação externa ainda não está decidida, e até lá os arquivos circulam dentro da a.rede. Detalhes em `documentation/licenciamento.md`.
 
 ## Qual arquivo usar
 
@@ -32,7 +32,7 @@ h1   { font-weight: 800; }
 .tabela { font-variant-numeric: tabular-nums; }
 ```
 
-O `arede-sans.css` declara as duas variáveis com `font-weight: 100 900`. O WOFF2 tem cerca de 135 KB por estilo. Atenção: servir a fonte em site ou produto é entregá-la a quem visita. Ver `licenciamento.md`.
+O `arede-sans.css` declara as duas variáveis com `font-weight: 100 900`. O WOFF2 tem cerca de 135 KB por estilo. Servir a fonte em site ou produto é entregá-la a quem visita; com a OFL isso é permitido.
 
 ## Recursos OpenType
 
@@ -58,4 +58,4 @@ A integração contínua reconstrói tudo e exige que o resultado seja igual aos
 
 ## Regras em vigor
 
-Sem publicação, sem licença adicionada e sem adoção em produto fora do que a a.rede decidir. A Arede Display não muda. Mudanças de desenho não entram mais; só correção de funcionamento, legibilidade, integridade ou compatibilidade, que voltam ao Marcel se tocarem a personalidade.
+Sem publicação externa e sem adoção em produto fora do que a a.rede decidir. A Arede Display não muda. Mudanças de desenho não entram mais; só correção de funcionamento, legibilidade, integridade ou compatibilidade, que voltam ao Marcel se tocarem a personalidade.

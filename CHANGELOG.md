@@ -1,5 +1,9 @@
 # Changelog
 
+## Licença (2026-12-16)
+
+SIL Open Font License 1.1 sem Reserved Font Name, decidida pelo Marcel; titulares Marcel Arêde e Márcio Arêde. Acrescenta `OFL.txt`, `AUTHORS.txt` e as strings de licença nas tabelas `name` (IDs 13 e 14). Desenho idêntico ao da 0.004: só `name` e `head.modified` mudam. A versão da fonte segue 0.004. `scripts/qa.sh` passa a excluir também `googlefonts/license/OFL_copyright`, que só fecha com a URL do repositório público.
+
 ## 0.004 (referência desde 2026-12-16; uso institucional privado, não publicada)
 
 Aprovada artisticamente pelo Marcel em 2026-12-16, com o nome **Arede Sans** definitivo e a investigação artística encerrada. `fonts/variable` e `sources/` passam a ser a 0.004 (build padrão); a 0.003 fica em `fonts/historico/0.003` (reproduzível com `ARDE_EXP=c0003`) e a 0.002 em `fonts/historico/0.002`, ambas verificadas bit a bit na CI. Relatório: `documentation/investigacao-0.004.md`.

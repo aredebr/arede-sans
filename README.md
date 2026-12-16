@@ -2,7 +2,7 @@
 
 Família tipográfica autoral da a.rede, derivada da assinatura. **Arede Sans é o nome definitivo da família** (aprovado pelo Marcel em 2026-12-16).
 
-Repositório privado. A concepção R13 é a referência artística oficial e a versão **0.004 foi aprovada artisticamente em 2026-12-16**, com o que a investigação artística da família está encerrada. A família entra em uso institucional privado nas aplicações da a.rede. Licença e publicação externa continuam reservadas ao Marcel e **não estão decididas** (condições em `documentation/licenciamento.md`). Este repositório não tem licença de propósito. Guia de uso: `documentation/uso-institucional.md`.
+Repositório privado. A concepção R13 é a referência artística oficial e a versão **0.004 foi aprovada artisticamente em 2026-12-16**, com o que a investigação artística da família está encerrada. A família entra em uso institucional privado nas aplicações da a.rede. Licença decidida em 2026-12-16: **SIL Open Font License 1.1, sem Reserved Font Name** (`OFL.txt`), titulares Marcel Arêde e Márcio Arêde (`AUTHORS.txt`). A publicação externa, inclusive no Google Fonts, continua reservada ao Marcel e **não está decidida**. Guia de uso: `documentation/uso-institucional.md`.
 
 ## Estado
 
@@ -14,7 +14,8 @@ Repositório privado. A concepção R13 é a referência artística oficial e a 
 | Distribuição interna | 18 instâncias estáticas em `fonts/estaticas`, WOFF2 e CSS em `fonts/web`, variáveis sem hinting em `fonts/sem-hinting` |
 | Versões anteriores | 0.003 em `fonts/historico/0.003` e 0.002 em `fonts/historico/0.002`, reproduzíveis com `ARDE_EXP=c0003` e `ARDE_EXP=v0002`; tags `v0.002`, `v0.003` |
 | Uso | institucional privado, nas aplicações da a.rede |
-| Publicação externa, licença, adoção institucional formal | não decididas (reservadas ao Marcel) |
+| Licença | SIL OFL 1.1, sem Reserved Font Name (decidida em 2026-12-16); `OFL.txt` e `AUTHORS.txt` na raiz |
+| Publicação externa, Google Fonts, adoção institucional formal | não decididas (reservadas ao Marcel) |
 
 ## Estrutura
 
@@ -116,4 +117,4 @@ A investigação artística está encerrada (2026-12-16). Estes itens ficam regi
 
 ## Fora do escopo desta fase
 
-Publicação externa, licença, URL de copyright, versão 1.000, vendor ID, renomear a Arede Display.
+Publicação externa, submissão ao Google Fonts, URL de copyright (só com o repositório público), versão 1.000, vendor ID, renomear a Arede Display.

@@ -1,6 +1,16 @@
 # Arede Sans: condições de licenciamento para decisão
 
-Documento de apoio à decisão do Marcel. Não é parecer jurídico, não adiciona licença ao repositório e não publica nada. A licença, a titularidade e qualquer publicação externa seguem reservadas a ele.
+## Decisão (2026-12-16)
+
+Marcel decidiu por **código aberto, com o Google Fonts em vista**: SIL Open Font License 1.1 (opção B), **sem Reserved Font Name** porque o Google Fonts não aceita. Titulares do copyright: Marcel Arêde e Márcio Arêde (`AUTHORS.txt`). A publicação externa e a submissão ao Google Fonts continuam sem decisão; o repositório segue privado.
+
+Aplicado: `OFL.txt`, `AUTHORS.txt` e as strings de licença (nameID 13 e 14) em todas as fontes. O texto de copyright (nameID 0) segue "Copyright 2026 The Arede Sans Project Authors". Falta para publicar: pôr a URL do repositório público nessa linha e na primeira linha de `OFL.txt`, a versão 1.000, o vendor ID, o acordo de contribuinte (CLA) do Google Fonts assinado pelos titulares, e retirar as duas exclusões correspondentes de `scripts/qa.sh`. Sobre o nome, Marcel pesquisou no Google e não encontrou nada igual; uma busca de anterioridade no INPI é opcional e não bloqueia.
+
+O texto abaixo é o documento de apoio original, mantido como registro das opções.
+
+---
+
+Documento de apoio à decisão do Marcel. Não é parecer jurídico.
 
 ## O que está fixado
 
