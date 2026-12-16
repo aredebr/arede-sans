@@ -71,7 +71,7 @@ EXPERIMENTS = {
     # largura única dos sinais matemáticos, margens do 1 proporcional)
     "c0004": dict(xh=540, wx=0.5, dens=7.0, ov=6.0, enc=dict(m=0.06, h=1.0),
                   pesados=dict(fonte={700: 800, 900: ["ext", 900, 700, 0.6]}, cap=2.6),
-                  laco=1, alinha=1, barras=1, extras=1, matematica=1, numerais=1, fillers_eixo=1, version=4),
+                  laco=1, alinha=1, barras=1, extras=1, matematica=1, numerais=1, fillers_eixo=1, major=1, version=0),
     "p_todos": dict(pesados=dict(T={700: 106, 900: 144}, wx={700: 0.02, 900: 0.04}, cap=2.8, ap=0.22)),
     "ct6": dict(ct=0.06), "ct10": dict(ct=0.10),
     # E3 densidade

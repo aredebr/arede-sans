@@ -5,9 +5,9 @@
 #   3. fontes de origem (UFO + designspace)                                         -> sources/
 #   4. fontes variáveis (gftools builder)                                           -> fonts/variable/
 #   5. pós-processamento (tabela meta)
-#   6. hinting (ttfautohint, conferido): a variável sem hinting fica em fonts/sem-hinting/, a com hinting
-#      em fonts/variable/
-#   7. distribuição: instâncias estáticas (fonts/estaticas/) e WOFF2 + CSS (fonts/web/)
+#   6. hinting (ttfautohint, conferido): fonts/variable/ fica SEM hinting (é o que o Google Fonts recebe para
+#      famílias novas); a variável com hinting vai para fonts/com-hinting/
+#   7. distribuição: instâncias estáticas com hinting (fonts/ttf/) e WOFF2 + CSS (fonts/webfonts/)
 # Requer o ambiente virtual (.venv) com as dependências de requirements.txt.
 # Não roda refinar.py (heritage/r13): ele regenera vetores e não deve tocar as masters profissionais.
 #
@@ -28,9 +28,8 @@ fi
 python scripts/build_sources.py
 (cd sources && gftools builder config.yaml)
 python scripts/postprocess.py
-mkdir -p fonts/sem-hinting
+mkdir -p fonts/com-hinting
 for f in fonts/variable/*.ttf; do
-  cp "$f" "fonts/sem-hinting/$(basename "$f")"
-  python scripts/autohint.py "fonts/sem-hinting/$(basename "$f")" "$f"
+  python scripts/autohint.py "$f" "fonts/com-hinting/$(basename "$f")"
 done
 python scripts/distribuicao.py

@@ -2,9 +2,9 @@
 
 ## Decisão (2026-12-16)
 
-Marcel decidiu por **código aberto, com o Google Fonts em vista**: SIL Open Font License 1.1 (opção B), **sem Reserved Font Name** porque o Google Fonts não aceita. Titulares do copyright: Marcel Arêde e Márcio Arêde (`AUTHORS.txt`). A publicação externa e a submissão ao Google Fonts continuam sem decisão; o repositório segue privado.
+Marcel decidiu por **código aberto, com o Google Fonts em vista**: SIL Open Font License 1.1 (opção B), **sem Reserved Font Name** porque o Google Fonts não aceita. Titulares do copyright: Marcel Arêde e Márcio Arêde (`AUTHORS.txt`). Em 2026-12-16, em seguida, o Marcel autorizou a publicação pública sob a OFL 1.1 e a submissão ao Google Fonts (versão 1.000, repositório aberto).
 
-Aplicado: `OFL.txt`, `AUTHORS.txt` e as strings de licença (nameID 13 e 14) em todas as fontes. O texto de copyright (nameID 0) segue "Copyright 2026 The Arede Sans Project Authors". Falta para publicar: pôr a URL do repositório público nessa linha e na primeira linha de `OFL.txt`, a versão 1.000, o vendor ID, o acordo de contribuinte (CLA) do Google Fonts assinado pelos titulares, e retirar as duas exclusões correspondentes de `scripts/qa.sh`. Sobre o nome, Marcel pesquisou no Google e não encontrou nada igual; uma busca de anterioridade no INPI é opcional e não bloqueia.
+Aplicado: `OFL.txt`, `AUTHORS.txt` e as strings de licença (nameID 13 e 14) em todas as fontes. O texto de copyright (nameID 0) e a primeira linha de `OFL.txt` agora levam a URL do repositório (`Copyright 2026 The Arede Sans Project Authors (https://github.com/aredebr/arede-sans)`), a versão é 1.000 e `scripts/qa.sh` não exclui mais nenhuma checagem. O vendor ID fica vazio: o Google Fonts o define na entrada. Resta, e é ato pessoal dos titulares, o acordo de contribuinte (CLA) do Google Fonts e as declarações da submissão. Sobre o nome, Marcel pesquisou no Google e não encontrou nada igual; uma busca de anterioridade no INPI é opcional e não bloqueia.
 
 O texto abaixo é o documento de apoio original, mantido como registro das opções.
 

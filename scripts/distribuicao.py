@@ -3,13 +3,13 @@
 
 Não desenha nada: só empacota o que já existe, para os lugares onde a fonte variável não funciona bem.
 
-  fonts/estaticas/  18 instâncias TTF (9 pesos x romano e itálico), com hinting, para Word, PowerPoint,
+  fonts/ttf/        18 instâncias TTF (9 pesos x romano e itálico), com hinting, para Word, PowerPoint,
                     Keynote, Pages, Canva, impressão e qualquer aplicativo sem suporte a eixos.
-  fonts/web/        as duas variáveis em WOFF2 e o arquivo arede-sans.css.
+  fonts/webfonts/   as duas variáveis em WOFF2 e o arquivo arede-sans.css.
 
-As instâncias saem da variável sem hinting (fonts/sem-hinting) por fontTools.varLib.instancer e depois
+As instâncias saem da variável sem hinting (fonts/variable) por fontTools.varLib.instancer e depois
 passam pelo ttfautohint (scripts/autohint.py), que confere contornos, métricas e recursos OpenType.
-O WOFF2 sai da variável com hinting (fonts/variable).
+O WOFF2 sai da variável com hinting (fonts/com-hinting).
 
 Uso: python scripts/distribuicao.py
 """
@@ -21,10 +21,10 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 
 ROOT = Path(__file__).resolve().parent.parent
-SEM = ROOT / "fonts" / "sem-hinting"
-VAR = ROOT / "fonts" / "variable"
-EST = ROOT / "fonts" / "estaticas"
-WEB = ROOT / "fonts" / "web"
+SEM = ROOT / "fonts" / "variable"
+VAR = ROOT / "fonts" / "com-hinting"
+EST = ROOT / "fonts" / "ttf"
+WEB = ROOT / "fonts" / "webfonts"
 TMP = ROOT / "build" / "dist"
 
 PESOS = [(100, "Thin"), (200, "ExtraLight"), (300, "Light"), (400, "Regular"), (500, "Medium"),
@@ -106,10 +106,10 @@ def main():
         f.save(saida)
         print("web:", saida.name, saida.stat().st_size // 1024, "KB")
     (WEB / "arede-sans.css").write_text(CSS, encoding="utf-8")
-    print("css: fonts/web/arede-sans.css")
+    print("css: fonts/webfonts/arede-sans.css")
 
 
-CSS = """/* Arede Sans 0.004. Uso institucional privado.
+CSS = """/* Arede Sans 1.000. SIL Open Font License 1.1.
    Variáveis (eixo wght 100 a 900). Para usar:  font-family: "Arede Sans", system-ui, sans-serif; */
 @font-face {
   font-family: "Arede Sans";
