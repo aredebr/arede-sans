@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Arede Sans — prova nativa de renderização (com e sem hinting)</title>
+<style>
+  @font-face { font-family: "SemHinting"; src: url("fontes/sem/AredeSans[wght].ttf"); font-weight: 100 900; }
+  @font-face { font-family: "SemHinting"; src: url("fontes/sem/AredeSans-Italic[wght].ttf"); font-weight: 100 900; font-style: italic; }
+  @font-face { font-family: "ComHinting"; src: url("fontes/com/AredeSans[wght].ttf"); font-weight: 100 900; }
+  @font-face { font-family: "ComHinting"; src: url("fontes/com/AredeSans-Italic[wght].ttf"); font-weight: 100 900; font-style: italic; }
+  html { background: #fff; color: #000; }
+  body { margin: 12px; font: 11px/1.2 sans-serif; }
+  h1 { font: 13px sans-serif; margin: 0 0 8px; }
+  table { border-collapse: collapse; }
+  td { padding: 1px 8px 1px 0; white-space: nowrap; vertical-align: baseline; }
+  td.r { color: #666; font: 10px monospace; }
+  .s { font-family: "SemHinting"; }
+  .c { font-family: "ComHinting"; }
+</style>
+</head>
+<body>
+<h1 id="sistema">Arede Sans 0.004 — sem hinting (s) e com ttfautohint (c), renderização nativa do sistema</h1>
+<table id="t"></table>
+<script>
+  // linhas: corpo x peso x estilo, a mesma frase nas duas fontes, uma embaixo da outra
+  const frase = "Mais possibilidades para as pessoas. Tecnologia para pessoas e organizações. 0123456789 R$ 1.234,56";
+  const t = document.getElementById("t");
+  for (const px of [9, 10, 11, 12, 13, 14, 16, 18]) {
+    for (const w of [300, 400, 700, 900]) {
+      for (const it of [false, true]) {
+        for (const f of ["s", "c"]) {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `<td class="r">${f} ${px}px ${w}${it ? " it" : ""}</td>` +
+            `<td class="${f}" style="font-size:${px}px;font-weight:${w};font-style:${it ? "italic" : "normal"}">${frase}</td>`;
+          t.appendChild(tr);
+        }
+      }
+    }
+  }
+  document.getElementById("sistema").textContent += " — " + navigator.userAgent;
+</script>
+</body>
+</html>

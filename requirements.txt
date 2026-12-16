@@ -12,3 +12,4 @@ Pillow
 numpy
 scipy
 shaperglot
+ttfautohint-py==0.6.1

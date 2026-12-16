@@ -8,17 +8,17 @@ import argparse, pickle, sys, traceback
 from pathlib import Path
 from multiprocessing import Pool
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from arede_sans.glyphdata import load_glyph, VEC, MASTERS
+from arede_sans.glyphdata import load_glyph, VEC, MASTERS, ALL_WEIGHTS
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "build/gen"
 
 
 def work(args):
-    style, name = args
+    style, name, todos = args
     try:
-        elems = load_glyph(style, name)
-        d = OUT / style
+        elems = load_glyph(style, name, ALL_WEIGHTS) if todos else load_glyph(style, name)
+        d = (OUT.parent / "gen9" if todos else OUT) / style
         d.mkdir(parents=True, exist_ok=True)
         (d / (name[:-4] + ".pkl")).write_bytes(pickle.dumps(elems))
         return (style, name, sum(e is None for e in elems), len(elems), "")
@@ -29,11 +29,13 @@ def work(args):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--jobs", type=int, default=10)
+    ap.add_argument("--todos", action="store_true")
     a = ap.parse_args()
+
     jobs = []
     for style in ("redonda", "italico"):
-        jobs += [(style, p.name) for p in sorted((VEC / style / "600").glob("*.svg"))]
-    jobs += [("alternativos", p.name) for p in sorted((VEC / "alternativos" / "600").glob("*.svg"))]
+        jobs += [(style, p.name, a.todos) for p in sorted((VEC / style / "600").glob("*.svg"))]
+    jobs += [("alternativos", p.name, a.todos) for p in sorted((VEC / "alternativos" / "600").glob("*.svg"))]
     with Pool(a.jobs) as pool:
         res = pool.map(work, jobs, chunksize=4)
     bad = [r for r in res if r[2] != 0]

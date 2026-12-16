@@ -11,6 +11,7 @@ Repositório privado. A concepção R13 foi aprovada como referência artística
 | Concepção R13 | aprovada como referência artística |
 | Fontes editáveis (UFO + designspace) | geradas por script a partir da R13 |
 | Fontes compiladas (VF romano e itálico, eixo `wght` 100 a 900) | 0.003 em `fonts/variable`, referência de desenvolvimento adotada em 2026-12-16, para apreciação privada |
+| Candidata | 0.004 em `fonts/candidata/0.004` (com hinting; sem hinting em `sem-hinting/`), para apreciação: `documentation/investigacao-0.004.md` |
 | Versões anteriores | 0.002 em `fonts/historico/0.002` (reproduzível com `./scripts/exp.sh v0002 v0002`), tags `v0.002` e `v0.003` |
 | Fonte qualificada | não: faltam revisão artística da compilada e decisões de publicação |
 | Publicação, licença, adoção | não decididas |
@@ -50,6 +51,7 @@ build/              saídas locais (fora do Git)
 - Kerning óptico calibrado nos 40 pares da R13 (1.753 pares de classes, 120 classes). O itálico herda a tabela do romano com folga mínima reverificada na geometria do itálico; letra+j é calculado no próprio itálico.
 - Provas e medidas: `scripts/medir.py`, `scripts/provas_0002.py`, `scripts/raster_estudo.py`, `scripts/varrer_pares.py`; relatório em `documentation/refinamento-0.002.md`.
 - 0.003 (referência): altura-x 540 com metade do crescimento na largura, Regular com haste 64, overshoot, h com o arco do n e m 6% mais largo, aplicados no build pelos operadores de `scripts/arede_sans/optica.py` (`REFERENCIA`). `ARDE_EXP=v0002` desliga tudo e reproduz a 0.002 bit a bit. Variantes experimentais: `./scripts/exp.sh <nome>` em `build/exp/`; candidatas: `./scripts/candidata.sh <versão> <experimento>`. Provas em `provas/0.003/`, medidas em `scripts/medir_0003.py`, relatório em `documentation/investigacao-0.003.md`.
+- 0.004 (candidata, `c0004`): a 0.003 mais pesos fortes remapeados da R13 (requer `python scripts/gen_stage1.py --todos`), correções de contorno e alinhamento, ŀ Ŀ ⁰ ₀, sinais matemáticos com largura única e hinting (`scripts/autohint.py`). Provas em `provas/0.004/`.
 - Marcas: âncoras sintetizadas para todas as letras latinas a partir das medianas medidas na R13, empilhamento (`mkmk`), `ccmp` com i/j sem pingo, círculo pontilhado para marcas soltas.
 - Recursos OpenType: `kern`, `mark`, `mkmk`, `ccmp`, `locl` (romeno/moldavo), `liga` (fi fl ff ffi ffl), `dlig`, `ss01`, `zero`, `tnum`, `case`.
 - Verticais: ascender 910, descender -290 (hhea 1200); win calculado para a família inteira.
@@ -61,7 +63,7 @@ uv venv --python 3.12 .venv
 uv pip install -r requirements.txt
 source .venv/bin/activate
 ./scripts/build.sh      # gera as fontes editáveis e as VFs
-./scripts/qa.sh         # testes de modelagem e Fontbakery (perfil Google Fonts); ./scripts/qa.sh fonts/candidata/0.003
+./scripts/qa.sh         # testes de modelagem e Fontbakery (perfil Google Fonts); ./scripts/qa.sh fonts/candidata/0.004
 python scripts/build_specimen.py   # espécime navegável; abrir documentation/especime/index.html
 ```
 
@@ -89,7 +91,7 @@ Resultado atual do perfil Google Fonts (`--skip-network`): 0 ERROR e 0 FAIL, for
 - `googlefonts/name/version_format` (FAIL): exige versão 1.000 ou maior. A versão atual é 0.1.
 - `googlefonts/vendor_id` (aviso): o ID de fabricante depende da publicação.
 
-Avisos conhecidos e aceitos por ora: ausência de `avar` (progressão já linear), larguras dos sinais matemáticos (`<`, `>`, `≤`, `≥`, `¬`, `×`, `≈` fora da largura comum), sobreposições nos contornos de traço (normais em VF), pontos de partida diferentes entre mestres em alguns glifos (a interpolação foi verificada visualmente), `article` e `unreachable_subsetting` (dependem de METADATA.pb).
+Avisos conhecidos e aceitos por ora: ausência de `avar` (progressão já linear), sobreposições nos contornos de traço (normais em VF), pontos de partida diferentes entre mestres em alguns glifos (a interpolação foi verificada visualmente), `article` e `unreachable_subsetting` (dependem de METADATA.pb).
 
 ## Alertas do Dependabot
 
@@ -106,8 +108,7 @@ Itens que não apliquei sem decisão dele, por tocarem a personalidade artístic
 - Conjunto de mestres mudou para incluir 400 como padrão.
 - Kerning do itálico ainda sem ajuste individual: pares T/V/A ficam um pouco mais soltos que no romano.
 - `caroncomb.alt` (caron em L, d, t) está igual ao caron comum. Um caron em forma de apóstrofo seria uma opção artística.
-- Largura dos sinais matemáticos.
-- Sem frações, sobrescritos e subscritos: dígitos reduzidos de traço único ficariam finos demais; exigem redesenho do traço.
+- Superiores, inferiores e frações vêm da R13 em escala reduzida; ⁴ e ¼ fecham a contraforma a partir de 800. Refazê-los com compensação de traço é decisão de desenho.
 - Âncoras de ogonek e corno só existem nas bases pré-compostas.
 - O gancho do j é longo. O kerning de letra+j foi corrigido, mas palavras que começam com j ainda abrem um vão. Encurtar o gancho seria decisão artística. O j sem pingo (ĵ, ǰ) vem da R13 mais estreito (255) que o j comum (373).
 

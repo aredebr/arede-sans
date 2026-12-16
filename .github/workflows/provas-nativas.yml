@@ -1,0 +1,61 @@
+# Provas nativas de renderização: a mesma página (tests/nativas) aberta no Chrome de cada sistema,
+# com a candidata sem hinting e com ttfautohint lado a lado. Windows (DirectWrite), macOS (Core Text)
+# e Linux (FreeType) rasterizam de verdade; as simulações locais (scripts/hinting.py) são só FreeType.
+# Roda só quando a candidata ou a página mudam, para economizar minutos.
+name: provas-nativas
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["maturidade/**"]
+    paths:
+      - "fonts/candidata/**"
+      - "tests/nativas/**"
+      - ".github/workflows/provas-nativas.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  prova:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - name: Fontes na página
+        run: |
+          V=$(ls -d fonts/candidata/*/ | sort | tail -1)
+          mkdir -p tests/nativas/fontes/sem tests/nativas/fontes/com
+          cp "$V"sem-hinting/*.ttf tests/nativas/fontes/sem/
+          cp "$V"*.ttf tests/nativas/fontes/com/
+          ls -R tests/nativas/fontes
+      - name: Servidor local
+        run: |
+          python -m http.server 8123 > /dev/null 2>&1 &
+          sleep 3
+      - name: Captura no Chrome do sistema
+        run: |
+          case "$RUNNER_OS" in
+            Linux)   CHROME=google-chrome ;;
+            Windows) CHROME="/c/Program Files/Google/Chrome/Application/chrome.exe" ;;
+            macOS)   CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" ;;
+          esac
+          "$CHROME" --headless=new --hide-scrollbars --force-device-scale-factor=1 \
+            --window-size=1700,2350 --virtual-time-budget=8000 \
+            --screenshot="$PWD/prova-$RUNNER_OS.png" "http://localhost:8123/tests/nativas/index.html"
+          ls -l prova-*.png
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: prova-${{ runner.os }}
+          path: prova-*.png
+          retention-days: 14

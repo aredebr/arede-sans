@@ -158,7 +158,12 @@ def apply(contours, sq, T, t):
     bw = bowls(D, T)
     if not bw:
         return contours
-    f = field(bw, sq, T)
+    return deform(contours, field(bw, sq, T), t)
+
+
+def deform(contours, f, t):
+    """Aplica o campo de deslocamento f (no desenho desinclinado) aos contornos, refazendo as cúbicas."""
+    D = [[(p[0],) + tuple(_deslant(q, t) for q in p[1:]) for p in c] for c in contours]
     # curvas: as pontas seguem o campo; as alças mantêm a direção da tangente (transportada pelo campo)
     # e só o comprimento é ajustado (mínimos quadrados) para a cúbica passar pelos pontos deslocados.
     # Assim os pontos de tangência nos eixos continuam verticais/horizontais, sem dobras.

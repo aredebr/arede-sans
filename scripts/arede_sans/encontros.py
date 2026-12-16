@@ -114,7 +114,7 @@ def prepare(rec, masters, style, t):
 
 
 def T_of(w):
-    return optica.T_STROKE[w]
+    return optica.T_master(w)
 
 
 def hook():

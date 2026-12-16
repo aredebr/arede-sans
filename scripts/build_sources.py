@@ -138,18 +138,21 @@ def build_style(style, log):
     for cp, name in names.items():
         if cp in (0x20, 0xA0):
             continue
-        E = load_elems(style, cp)
+        E = optica.remap(style, f"U+{cp:04X}.pkl", load_elems(style, cp), MASTERS)
         c = comps.get(str(cp))
         if c and c["status"] == "ok":
             continue                                # componente: depois
-        ring = ring_numero(MASTERS) if (style == "redonda" and cp == 0x2116) else None
+        ring = ring_numero([optica.peso_fonte(w) for w in MASTERS]) if (style == "redonda" and cp == 0x2116) else None
         if any(e is None for e in E) and ring is None:
             warn.append(f"{name}: elemento nulo")
         rec[name] = dict(name=name, cp=cp, kind="mark" if 0x300 <= cp < 0x370 else "flat", contours=flat_of(E, ring))
     if style == "redonda":
         for fn, gname in ALTERNATES.items():
-            E = load_elems(style, alt=fn[:-4])
+            E = optica.remap("alternativos", f"{fn[:-4]}.pkl", load_elems(style, alt=fn[:-4]), MASTERS)
             rec[gname] = dict(name=gname, cp=None, kind="flat", contours=flat_of(E))
+
+    if optica.P.get("extras"):
+        extras_planos(rec, names)
 
     # ---------------------------------------------------------------- investigação óptica (0.003; inativa sem ARDE_EXP)
     if optica.active():
@@ -197,6 +200,11 @@ def build_style(style, log):
             r["sbr"].append(rr)
         r["contours"] = [translate(cs, r["dx"][mi]) for mi, cs in enumerate(r["contours"])]
 
+    if optica.P.get("matematica"):
+        largura_matematica(rec, slant)
+    if optica.P.get("numerais"):
+        margens_um(rec)
+
     # ---------------------------------------------------------------- acentuados como componentes
     for cp, name in names.items():
         c = comps.get(str(cp))
@@ -234,6 +242,9 @@ def build_style(style, log):
                 bb.append((x0 + offs[mi][0], y0 + offs[mi][1], x1 + offs[mi][0], y1 + offs[mi][1]))
             bbs.append((min(q[0] for q in bb), min(q[1] for q in bb), max(q[2] for q in bb), max(q[3] for q in bb)))
         rec[name]["bbox"] = bbs
+
+    if optica.P.get("extras"):
+        extras_componentes(rec, names, slant)
 
     # ---------------------------------------------------------------- âncoras (das compensações medidas)
     anchors = {n: {} for n in rec}               # nome -> {âncora: [(x,y) por mestre]}
@@ -582,6 +593,138 @@ def draw(pen, contour):
     pen.closePath()
 
 
+def margens_um(rec):
+    """O 1 proporcional da R13 tem pé largo e margens de 7 a 8 unidades: em 111 ou 11:11 os pés se
+    encostavam (no Black viravam uma barra só). As margens passam a 70% das do H, de cada lado."""
+    for n in ("one",):
+        r = rec.get(n)
+        if r is None:
+            continue
+        for mi in range(len(MASTERS)):
+            alvo = 0.7 * rec["H"]["sbl"][mi]
+            d = alvo - r["sbl"][mi]
+            if d <= 0:
+                continue
+            r["contours"][mi] = translate(r["contours"][mi], d)
+            r["dx"][mi] += d
+            x0, y0, x1, y1 = r["bbox"][mi]
+            r["bbox"][mi] = (x0 + d, y0, x1 + d, y1)
+            r["sbl"][mi] += d
+            r["sbr"][mi] += d
+            r["adv"][mi] += 2 * d
+
+
+MATEMATICA = ("plus", "minus", "multiply", "divide", "equal", "notequal", "less", "greater", "lessequal",
+              "greaterequal", "plusminus", "logicalnot", "approxequal")
+
+
+def largura_matematica(rec, slant):
+    """Sinais matemáticos com a mesma largura (a do +), centrados: em planilhas e tabelas eles se alinham
+    entre si como os numerais tabulares. O ≈ e o ¬, mais largos que o +, estreitam o mínimo necessário
+    (até ~6%) para manter respiro dos lados."""
+    pl = rec["plus"]
+    for mi in range(len(MASTERS)):
+        W, sbp = pl["adv"][mi], pl["sbl"][mi]
+        for n in MATEMATICA:
+            r = rec.get(n)
+            if r is None or n == "plus":
+                continue
+            cs = r["contours"][mi]
+            u0, u1 = metrics.deslant_extent(cs, slant) if slant else (bbox(cs)[0], bbox(cs)[2])
+            ink = u1 - u0
+            alvo = min(ink, W - 1.1 * sbp)
+            k = alvo / ink
+            c = (u0 + u1) / 2
+            nl = (W - alvo) / 2
+
+            def mv(q, k=k, c=c, nl=nl, alvo=alvo):
+                x, y = float(q[0]), float(q[1])
+                xd = x - slant * y
+                xd = nl + alvo / 2 + (xd - c) * k
+                return np.array([xd + slant * y, y])
+
+            cs = [[(pr[0],) + tuple(mv(q) for q in pr[1:]) for pr in cc] for cc in cs]
+            r["contours"][mi] = cs
+            b = bbox(cs)
+            r["adv"][mi] = W
+            r["sbl"][mi] = nl
+            r["sbr"][mi] = W - nl - alvo
+            r["bbox"][mi] = b
+
+
+# ---------------------------------------------------------------- glifos acrescentados à R13 (0.004)
+EXTRAS = ("ldot", "Ldot", "zerosuperior", "zeroinferior")
+def _corridas(cs, y):
+    xs = []
+    for c in cs:
+        P = flatten_prims(c, 24)
+        Q = np.roll(P, -1, axis=0)
+        for p, q in zip(P, Q):
+            if (p[1] - y) * (q[1] - y) < 0:
+                xs.append(p[0] + (y - p[1]) * (q[0] - p[0]) / (q[1] - p[1]))
+    xs.sort()
+    return [xs[i + 1] - xs[i] for i in range(0, len(xs) - 1, 2)]
+
+
+def extras_planos(rec, names):
+    """⁰ e ₀, que faltavam entre os numerais superiores e inferiores da R13: o 0 reduzido à altura do ¹
+    e com o traço engrossado até o do ¹ (a medida é feita no próprio ¹, mestre a mestre)."""
+    from arede_sans.optica import offset
+    z, one, sup, inf = rec["zero"], rec["one"], rec["onesuperior"], rec["oneinferior"]
+    cs_sup, cs_inf = [], []
+    for mi in range(len(MASTERS)):
+        b1, bs, bi = bbox(one["contours"][mi]), bbox(sup["contours"][mi]), bbox(inf["contours"][mi])
+        s_ = (bs[3] - bs[1]) / (b1[3] - b1[1])
+        t1 = _corridas(one["contours"][mi], (b1[1] + b1[3]) / 2)
+        ts = _corridas(sup["contours"][mi], (bs[1] + bs[3]) / 2)
+        T1, Ts = (min(t1) if t1 else 0.0), (min(ts) if ts else 0.0)
+        bz = bbox(z["contours"][mi])
+        cs = [[(pr[0],) + tuple(np.array([float(q[0]) * s_, (float(q[1]) - bz[1]) * s_ + bs[1]]) for q in pr[1:])
+               for pr in c] for c in z["contours"][mi]]
+        extra = (Ts - s_ * T1) / 2.0
+        if abs(extra) > 0.2:
+            cs = offset(cs, lambda nx, ny, x, y, ci, pj, e=extra: -e, skip=set())
+        b2 = bbox(cs)
+        dy = bs[1] - b2[1]                  # a mesma linha de base do ¹ (o engrossamento passa um pouco)
+        cs = [[(pr[0],) + tuple(np.asarray(q, float) + np.array([0.0, dy]) for q in pr[1:]) for pr in c] for c in cs]
+        cs_sup.append(cs)
+        dyi = bi[1] - bs[1]
+        cs_inf.append([[(pr[0],) + tuple(np.asarray(q, float) + np.array([0.0, dyi]) for q in pr[1:]) for pr in c]
+                       for c in cs])
+    rec["zerosuperior"] = dict(name="zerosuperior", cp=0x2070, kind="flat", contours=cs_sup)
+    rec["zeroinferior"] = dict(name="zeroinferior", cp=0x2080, kind="flat", contours=cs_inf)
+
+
+def extras_componentes(rec, names, slant):
+    """ŀ e Ŀ (l e L com ponto central), que faltavam na R13."""
+    nm = len(MASTERS)
+    pc = rec["periodcentered"]
+    for nome, cp, base, alto in (("ldot", 0x140, "l", False), ("Ldot", 0x13F, "L", True)):
+        b = rec[base]
+        offs, adv, bbs = [], [], []
+        for mi, w in enumerate(MASTERS):
+            T = optica.T_master(w)
+            x0, y0, x1, y1 = b["bbox"][mi]
+            px0, py0, px1, py1 = pc["bbox"][mi]
+            dy = (350.0 - (py0 + py1) / 2) if alto else 0.0
+            cy = (py0 + py1) / 2 + dy
+            if alto:
+                # dentro do L, logo depois da haste (na altura do meio das maiúsculas)
+                xh0 = x0 + slant * cy
+                dx = xh0 + T + 0.9 * T - (px0 + slant * cy)
+                a_ = b["adv"][mi]
+            else:
+                # à direita do l, com o espaço de uma contraforma estreita
+                xh1 = x1 - slant * (y1 - cy)
+                dx = xh1 + 0.75 * T + 35 - (px0)
+                a_ = px1 + dx + b["sbr"][mi]
+            offs.append((dx, dy))
+            adv.append(a_)
+            bbs.append((min(x0, px0 + dx), min(y0, py0 + dy), max(x1, px1 + dx), max(y1, py1 + dy)))
+        rec[nome] = dict(name=nome, cp=cp, kind="comp", base=base, adv=adv, bbox=bbs,
+                         comps=[("periodcentered", offs)], nfd=[ord(base)])
+
+
 def make_features(style, rec):
     marks_top = [n for n, r in rec.items() if r["kind"] == "mark" and MARK_ANCHOR.get(r["cp"]) == "top"]
     marks_all = [n for n, r in rec.items() if r["kind"] == "mark"]
@@ -681,6 +824,7 @@ def main():
         if style == "redonda":
             order += [g for g in ALTERNATES.values()]
         order += ["caroncomb.alt", "dottedcircle"]
+        order += [n for n in EXTRAS if n in rec]
         order += [n for n in rec if n.endswith(".tf")] + [n for n in rec if n.endswith(".case")]
         kern = None
         if not a.no_kern:
