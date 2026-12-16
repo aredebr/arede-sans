@@ -5,7 +5,7 @@
 # publicação não for decidida: URL de copyright (o repositório é privado), versão >= 1.000 e vendor ID.
 # Quando houver decisão, remover as exclusões abaixo.
 #
-# Uso: ./scripts/qa.sh [pasta das fontes]   (padrão: fonts/variable; a candidata: fonts/candidata/0.003)
+# Uso: ./scripts/qa.sh [pasta das fontes]   (padrão: fonts/variable)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 DIR="${1:-fonts/variable}"

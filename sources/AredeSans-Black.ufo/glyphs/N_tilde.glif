@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Ntilde" format="2">
-  <advance width="782"/>
+  <advance width="786"/>
   <unicode hex="00D1"/>
   <outline>
     <component base="N"/>
-    <component base="tildecomb" xOffset="390.86831680788936" yOffset="712.6880000000002"/>
+    <component base="tildecomb" xOffset="390.61881464398306" yOffset="712.6880000000002"/>
   </outline>
 </glyph>

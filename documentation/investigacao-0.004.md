@@ -1,5 +1,8 @@
 # Candidata 0.004: pesos fortes, correções e hinting
 
+> **Estado (2026-12-16):** a 0.004 foi aprovada artisticamente pelo Marcel e passou a ser a referência. O texto abaixo é o relatório da candidata, preservado como foi entregue; os arquivos hoje estão em `fonts/variable` (com hinting) e `fonts/sem-hinting`, e a 0.003 em `fonts/historico/0.003`.
+
+
 Último passe de maturidade artística e técnica pedido pelo Marcel em 2026-12-16, sobre a 0.003 (referência de desenvolvimento). A candidata fica em `fonts/candidata/0.004/` (com hinting) e `fonts/candidata/0.004/sem-hinting/`, separada da referência (`fonts/variable`, que segue sendo a 0.003, idêntica). Compila com `./scripts/candidata.sh 0.004 c0004`; a CI reproduz os dois pares de arquivos e roda os testes e o Fontbakery neles.
 
 Continuam reservados ao Marcel: nome definitivo, licença, publicação e adoção institucional.

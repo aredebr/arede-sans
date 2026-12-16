@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Abreveacute" format="2">
-  <advance width="635"/>
+  <advance width="640"/>
   <unicode hex="1EAE"/>
   <outline>
     <component base="A"/>
-    <component base="brevecomb" xOffset="327.6396773734281" yOffset="719.9389999999994"/>
-    <component base="acutecomb" xOffset="320.1396773734279" yOffset="942.3159999999999"/>
+    <component base="brevecomb" xOffset="328.776556124269" yOffset="719.9389999999994"/>
+    <component base="acutecomb" xOffset="321.2765561242688" yOffset="942.3159999999999"/>
   </outline>
 </glyph>

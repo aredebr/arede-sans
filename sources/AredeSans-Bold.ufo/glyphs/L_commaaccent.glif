@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Lcommaaccent" format="2">
-  <advance width="607"/>
+  <advance width="609"/>
   <unicode hex="013B"/>
   <outline>
     <component base="L"/>
-    <component base="cedillacomb" xOffset="331.4922652334691" yOffset="-4.509000000000008"/>
+    <component base="cedillacomb" xOffset="329.3625743013527" yOffset="-4.509000000000008"/>
   </outline>
 </glyph>

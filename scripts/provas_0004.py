@@ -32,7 +32,7 @@ def arede(key, label, d):
 
 
 A3 = arede("a3", "Arede Sans 0.003 (referência)", ROOT / "fonts/variable")
-A4 = arede("a4", "Arede Sans 0.004 (candidata)", ROOT / "fonts/candidata/0.004")
+A4 = arede("a4", "Arede Sans 0.004", ROOT / "fonts/variable")
 SS3 = Face("ss3", "Source Sans 3", REFS / "SourceSans3[wght].ttf", REFS / "SourceSans3-Italic[wght].ttf", wght_range=(200, 900))
 MR = Face("mr", "Manrope", REFS / "Manrope[wght].ttf", None, wght_range=(200, 800))
 SS4 = Face("ss4", "Source Serif 4", REFS / "sourceserif4/SourceSerif4-VariableFont_opsz,wght.ttf",

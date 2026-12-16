@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Uring" format="2">
-  <advance width="738"/>
+  <advance width="743"/>
   <unicode hex="016E"/>
   <outline>
     <component base="U"/>
-    <component base="ringcomb" xOffset="369.23397387704006" yOffset="740.6879999999993"/>
+    <component base="ringcomb" xOffset="369.0464271720317" yOffset="740.6879999999993"/>
   </outline>
 </glyph>

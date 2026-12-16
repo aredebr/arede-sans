@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="ucircumflex" format="2">
-  <advance width="627"/>
+  <advance width="674"/>
   <unicode hex="00FB"/>
   <outline>
     <component base="u"/>
-    <component base="circumflexcomb" xOffset="313.68056497115003" yOffset="591.1100000000005"/>
+    <component base="circumflexcomb" xOffset="311.2016603231211" yOffset="591.1100000000002"/>
   </outline>
 </glyph>

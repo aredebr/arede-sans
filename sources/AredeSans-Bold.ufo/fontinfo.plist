@@ -37,9 +37,9 @@
     <key>openTypeOS2WidthClass</key>
     <integer>5</integer>
     <key>openTypeOS2WinAscent</key>
-    <integer>1216</integer>
+    <integer>1218</integer>
     <key>openTypeOS2WinDescent</key>
-    <integer>380</integer>
+    <integer>382</integer>
     <key>postscriptFontName</key>
     <string>AredeSans-Bold</string>
     <key>postscriptUnderlinePosition</key>
@@ -57,7 +57,7 @@
     <key>versionMajor</key>
     <integer>0</integer>
     <key>versionMinor</key>
-    <integer>3</integer>
+    <integer>4</integer>
     <key>xHeight</key>
     <integer>540</integer>
   </dict>

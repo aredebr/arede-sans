@@ -1,0 +1,17 @@
+/* Arede Sans 0.004. Uso institucional privado.
+   Variáveis (eixo wght 100 a 900). Para usar:  font-family: "Arede Sans", system-ui, sans-serif; */
+@font-face {
+  font-family: "Arede Sans";
+  src: url("AredeSans[wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Arede Sans";
+  src: url("AredeSans-Italic[wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+/* Recursos OpenType: numerais tabulares (tabular-nums), zero cortado (slashed-zero), ss01. */

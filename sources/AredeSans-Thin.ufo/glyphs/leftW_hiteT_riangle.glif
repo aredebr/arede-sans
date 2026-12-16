@@ -4,15 +4,15 @@
   <unicode hex="25C1"/>
   <outline>
     <contour>
-      <point x="88.86812390241549" y="342.23541945370033" type="line"/>
-      <point x="551.6681239024155" y="602.2354194537004" type="line"/>
-      <point x="547.3059999999999" y="610.0" type="line"/>
-      <point x="538.4" y="610.0" type="line"/>
-      <point x="538.4" y="90.0" type="line"/>
-      <point x="547.3059999999999" y="90.0" type="line"/>
-      <point x="551.6681239024155" y="97.76458054629965" type="line"/>
-      <point x="88.86812390241549" y="357.76458054629967" type="line"/>
-      <point x="84.50599999999996" y="350.0" type="line"/>
+      <point x="102.70907727482891" y="350.0" type="line"/>
+      <point x="538.4" y="594.7814172613321" type="line"/>
+      <point x="538.41" y="594.7814172613321" type="line"/>
+      <point x="538.42" y="594.7814172613321" type="line"/>
+      <point x="538.4" y="105.21858273866793" type="line"/>
+      <point x="538.41" y="105.21858273866793" type="line"/>
+      <point x="538.42" y="105.21858273866793" type="line"/>
+      <point x="102.68907727482892" y="350.0" type="line"/>
+      <point x="102.69907727482891" y="350.0" type="line"/>
     </contour>
     <contour>
       <point x="80.14387609758442" y="357.76458054629967" type="line" smooth="yes"/>

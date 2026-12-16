@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="udotbelow" format="2">
-  <advance width="644"/>
+  <advance width="665"/>
   <unicode hex="1EE5"/>
   <outline>
     <component base="u"/>
-    <component base="dotbelowcomb" xOffset="321.8559328149742" yOffset="-18.085000000000004"/>
+    <component base="dotbelowcomb" xOffset="323.4764992117228" yOffset="-18.085000000000008"/>
   </outline>
 </glyph>

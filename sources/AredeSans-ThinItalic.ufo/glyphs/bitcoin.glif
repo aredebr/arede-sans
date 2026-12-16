@@ -5,9 +5,9 @@
   <outline>
     <contour>
       <point x="200.6446507923541" y="20.0" type="curve" smooth="yes"/>
-      <point x="200.6446507923541" y="680.0" type="line"/>
-      <point x="188.7696507923541" y="680.0" type="line"/>
-      <point x="188.7696507923541" y="668.125" type="line"/>
+      <point x="200.6446507923541" y="668.125" type="line"/>
+      <point x="200.65465079235412" y="668.125" type="line"/>
+      <point x="200.6646507923541" y="668.125" type="line"/>
       <point x="438.7696507923541" y="668.125" type="line" smooth="yes"/>
       <point x="489.07431029056204" y="668.125"/>
       <point x="530.1042700140994" y="659.4565600242975"/>
