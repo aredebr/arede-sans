@@ -21,7 +21,7 @@ from provas_0002 import recortar  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 REFS = ROOT / "build/refs"
-CAND = ROOT / "fonts/variable"          # a 0.003 é a referência desde 2026-12-16
+CAND = ROOT / "fonts/historico/0.003"   # a 0.003 (hoje arquivada; foi a referência até a 0.004)
 
 
 def arede(key, label, d):
