@@ -2,10 +2,10 @@
 <glyph name="Ohorn" format="2">
   <advance width="654"/>
   <unicode hex="01A0"/>
-  <anchor x="386.05925788255075" y="755.0043941377186" name="top"/>
-  <anchor x="386.0579153483482" y="-25.0" name="bottom"/>
+  <anchor x="386.51126717068973" y="755.0043941377186" name="top"/>
+  <anchor x="386.5099246364872" y="-25.0" name="bottom"/>
   <outline>
     <component base="O"/>
-    <component base="horncomb" xOffset="685.1869153483489" yOffset="618.375"/>
+    <component base="horncomb" xOffset="685.6389246364878" yOffset="618.375"/>
   </outline>
 </glyph>

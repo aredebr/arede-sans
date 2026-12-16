@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.003 candidata (investigação óptica, privada, não adotada)
+## 0.003 (investigação óptica; referência de desenvolvimento desde 2026-12-16, privada, não publicada)
 
-A referência continua sendo a 0.002 (`fonts/variable`, tag `v0.002`). A candidata fica em `fonts/candidata/0.003/` até a apreciação. Relatório: `documentation/investigacao-0.003.md`.
+Adotada pelo Marcel em 2026-12-16 como referência de desenvolvimento: `fonts/variable` e `sources/` passam a ser a 0.003 (build padrão). A 0.002 fica em `fonts/historico/0.002/`, na tag `v0.002` e reproduzível bit a bit com `ARDE_EXP=v0002` (verificado na CI). Relatório: `documentation/investigacao-0.003.md`.
 
 - Quatro experimentos compilados separadamente (romano e itálico, 100 a 900), por operadores paramétricos do build, inativos por padrão: `scripts/arede_sans/optica.py`, `overshoot.py`, `superelipse.py`, `encontros.py`; `scripts/exp.sh` compila variantes em `build/exp/`. Sem `ARDE_EXP` a 0.002 sai idêntica bit a bit.
 - Adotado na candidata: altura-x 540 com metade do crescimento na largura; Regular com haste 64 (100 e 900 iguais); overshoot de 6 (minúsculas) e 8 (capitulares e algarismos); h com o arco do n; m 6% mais largo. Ascendentes em 700, t sobe 20, ganchos de f, g, j, y reduzidos, pingos, acentos e pontuação da zona da altura-x acompanham.

@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="tcommaaccent" format="2">
-  <advance width="437"/>
+  <advance width="450"/>
   <unicode hex="021B"/>
   <outline>
     <component base="t"/>
-    <component base="commaaccentcomb" xOffset="217.13450000000014" yOffset="-41.68800000000002"/>
+    <component base="commaaccentcomb" xOffset="223.54488039857372" yOffset="-41.68800000000001"/>
   </outline>
 </glyph>

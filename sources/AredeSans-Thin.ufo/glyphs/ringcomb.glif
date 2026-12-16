@@ -1,8 +1,8 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="ringcomb" format="2">
   <unicode hex="030A"/>
-  <anchor x="-0.04999999999999716" y="14.375017361113208" name="_top"/>
-  <anchor x="-0.04999999999999716" y="201.63011913485204" name="top"/>
+  <anchor x="-0.051396235570720705" y="14.379394137718435" name="_top"/>
+  <anchor x="-0.051396235570720705" y="201.63011913485204" name="top"/>
   <outline>
     <contour>
       <point x="-0.00807291666666464" y="158.3750028030964" type="line"/>

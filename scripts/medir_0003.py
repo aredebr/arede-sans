@@ -29,6 +29,8 @@ def caminho(nome):
     if nome in REFS:
         return ROOT / REFS[nome]
     if nome == "0.002":
+        return ROOT / "fonts/historico/0.002/AredeSans[wght].ttf"
+    if nome in ("0.003", "referencia"):
         return ROOT / "fonts/variable/AredeSans[wght].ttf"
     p = Path(nome)
     if p.exists():

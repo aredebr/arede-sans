@@ -4,7 +4,7 @@
   <unicode hex="004C"/>
   <anchor x="325.80317658600336" y="732.012611917957" name="top"/>
   <anchor x="315.4489389098328" y="33.88692124683658" name="cedilla"/>
-  <anchor x="329.1155571735906" y="-25.00000000000001" name="bottom"/>
+  <anchor x="329.1155571735906" y="-22.96083757721921" name="bottom"/>
   <outline>
     <contour>
       <point x="49.599170521686375" y="639.5" type="curve" smooth="yes"/>

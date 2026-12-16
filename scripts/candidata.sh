@@ -1,10 +1,14 @@
 #!/usr/bin/env bash
-# Compila a candidata 0.003 (experimento c0003 de scripts/arede_sans/optica.py) e a guarda em
-# fonts/candidata/0.003/, separada da versão de referência (fonts/variable, 0.002).
+# Compila uma candidata a partir de um experimento de scripts/arede_sans/optica.py e a guarda em
+# fonts/candidata/<versão>/, separada da versão de referência (fonts/variable).
 # Requer build/gen e build/composites_*.json (./scripts/build.sh uma vez antes).
+#
+# Uso: ./scripts/candidata.sh <versão> <experimento>     ex.: ./scripts/candidata.sh 0.004 c0004
 set -euo pipefail
 cd "$(dirname "$0")/.."
-./scripts/exp.sh c0003
-mkdir -p fonts/candidata/0.003
-cp build/exp/c0003/fonts/variable/*.ttf fonts/candidata/0.003/
-ls -l fonts/candidata/0.003/
+VER="$1"
+EXP="$2"
+./scripts/exp.sh "$EXP" "$EXP"
+mkdir -p "fonts/candidata/$VER"
+cp "build/exp/$EXP/fonts/variable/"*.ttf "fonts/candidata/$VER/"
+ls -l "fonts/candidata/$VER/"

@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Gcommaaccent" format="2">
-  <advance width="728"/>
+  <advance width="731"/>
   <unicode hex="0122"/>
   <outline>
     <component base="G"/>
-    <component base="cedillacomb" xOffset="374.68043158725857" yOffset="-4.509000000000008"/>
+    <component base="cedillacomb" xOffset="376.78348520675445" yOffset="-4.509000000000008"/>
   </outline>
 </glyph>

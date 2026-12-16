@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="leftBlackTriangle" format="2">
-  <advance width="590"/>
+  <advance width="593"/>
   <unicode hex="25C0"/>
   <outline>
     <contour>
-      <point x="92.04366769230771" y="350.0" type="line"/>
-      <point x="554.8436676923077" y="90.0" type="line"/>
-      <point x="554.8436676923077" y="610.0" type="line"/>
+      <point x="92.15499795476157" y="350.0" type="line"/>
+      <point x="557.5694170751098" y="89.12114291682471" type="line"/>
+      <point x="557.5694170751098" y="610.8788570831753" type="line"/>
     </contour>
   </outline>
 </glyph>

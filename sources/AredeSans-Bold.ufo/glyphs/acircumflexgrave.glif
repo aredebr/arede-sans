@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="acircumflexgrave" format="2">
-  <advance width="535"/>
+  <advance width="558"/>
   <unicode hex="1EA7"/>
   <outline>
     <component base="a"/>
-    <component base="circumflexcomb" xOffset="261.4462362669895" yOffset="551.1339999999989"/>
-    <component base="gravecomb" xOffset="268.94623626698944" yOffset="774.8529999999996"/>
+    <component base="circumflexcomb" xOffset="273.17289919934177" yOffset="591.133999999999"/>
+    <component base="gravecomb" xOffset="280.67265317589016" yOffset="814.8529999999996"/>
   </outline>
 </glyph>

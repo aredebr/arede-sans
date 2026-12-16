@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="eogonek" format="2">
-  <advance width="512"/>
+  <advance width="541"/>
   <unicode hex="0119"/>
   <outline>
     <component base="e"/>
-    <component base="ogonekcomb" xOffset="358.1286253197537" yOffset="-4.701999999999998"/>
+    <component base="ogonekcomb" xOffset="376.8127447421456" yOffset="-3.12315714778547"/>
   </outline>
 </glyph>

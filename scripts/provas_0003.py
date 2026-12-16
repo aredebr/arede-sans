@@ -21,7 +21,7 @@ from provas_0002 import recortar  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 REFS = ROOT / "build/refs"
-CAND = ROOT / "fonts/candidata/0.003"
+CAND = ROOT / "fonts/variable"          # a 0.003 é a referência desde 2026-12-16
 
 
 def arede(key, label, d):
@@ -33,7 +33,7 @@ def exp(nome, label=None):
     return arede("x_" + nome.replace(".", "_"), label or nome, ROOT / f"build/exp/{nome}/fonts/variable")
 
 
-A2 = arede("a2", "Arede Sans 0.002", ROOT / "fonts/variable")
+A2 = arede("a2", "Arede Sans 0.002", ROOT / "fonts/historico/0.002")
 A3 = arede("a3", "Arede Sans 0.003 (candidata)", CAND)
 SS3 = Face("ss3", "Source Sans 3", REFS / "SourceSans3[wght].ttf", REFS / "SourceSans3-Italic[wght].ttf", wght_range=(200, 900))
 MR = Face("mr", "Manrope", REFS / "Manrope[wght].ttf", None, wght_range=(200, 800))

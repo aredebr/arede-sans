@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Abrevedotbelow" format="2">
-  <advance width="628"/>
+  <advance width="631"/>
   <unicode hex="1EB6"/>
   <outline>
     <component base="A"/>
-    <component base="dotbelowcomb" xOffset="321.7615161573093" yOffset="-21.235999999999997"/>
-    <component base="brevecomb" xOffset="321.76151615730964" yOffset="704.3600000000002"/>
+    <component base="dotbelowcomb" xOffset="323.4997897065683" yOffset="-21.235999999999997"/>
+    <component base="brevecomb" xOffset="323.49978970656866" yOffset="704.3600000000002"/>
   </outline>
 </glyph>

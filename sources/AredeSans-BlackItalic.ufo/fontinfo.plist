@@ -13,7 +13,7 @@
     <key>familyName</key>
     <string>Arede Sans</string>
     <key>italicAngle</key>
-    <real>-9.65</real>
+    <real>-9.67</real>
     <key>openTypeHheaAscender</key>
     <integer>910</integer>
     <key>openTypeHheaDescender</key>
@@ -59,8 +59,8 @@
     <key>versionMajor</key>
     <integer>0</integer>
     <key>versionMinor</key>
-    <integer>2</integer>
+    <integer>3</integer>
     <key>xHeight</key>
-    <integer>500</integer>
+    <integer>540</integer>
   </dict>
 </plist>

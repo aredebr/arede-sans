@@ -24,10 +24,17 @@ jobs:
         run: ./scripts/build.sh
       - name: Check fonts (shaping tests and Fontbakery, Google Fonts profile)
         run: ./scripts/qa.sh
-      - name: Build candidate 0.003 (kept apart from the reference fonts)
-        run: ./scripts/candidata.sh
-      - name: Check candidate 0.003
-        run: ./scripts/qa.sh fonts/candidata/0.003
+      - name: Reproduce 0.002 (archived, must stay bit-identical)
+        run: |
+          ./scripts/exp.sh v0002 v0002
+          python - <<'PY'
+          from fontTools.ttLib import TTFont
+          for f in ("AredeSans[wght].ttf", "AredeSans-Italic[wght].ttf"):
+              a, b = TTFont("fonts/historico/0.002/" + f), TTFont("build/exp/v0002/fonts/variable/" + f)
+              for t in ("glyf", "gvar", "hmtx", "GPOS", "GSUB", "GDEF", "OS/2", "cmap"):
+                  assert a.getTableData(t) == b.getTableData(t), (f, t)
+          print("0.002 reproduced bit-identical")
+          PY
       - name: Upload fonts and report
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1

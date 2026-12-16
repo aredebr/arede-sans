@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Ohorngrave" format="2">
-  <advance width="654"/>
+  <advance width="662"/>
   <unicode hex="1EDC"/>
   <outline>
     <component base="O"/>
-    <component base="horncomb" xOffset="692.336323087086" yOffset="607.9749999999997"/>
-    <component base="gravecomb" xOffset="393.9353230870862" yOffset="765.025"/>
+    <component base="horncomb" xOffset="696.3232763951748" yOffset="607.9749999999997"/>
+    <component base="gravecomb" xOffset="397.92227639517506" yOffset="765.025"/>
   </outline>
 </glyph>

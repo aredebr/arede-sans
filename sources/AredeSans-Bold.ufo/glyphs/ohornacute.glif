@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="ohornacute" format="2">
-  <advance width="551"/>
+  <advance width="577"/>
   <unicode hex="1EDB"/>
   <outline>
     <component base="o"/>
-    <component base="horncomb" xOffset="523.951017100666" yOffset="398.46099999999973"/>
-    <component base="acutecomb" xOffset="268.1760171006656" yOffset="573.6800000000002"/>
+    <component base="horncomb" xOffset="547.5002683818975" yOffset="433.0081977270688"/>
+    <component base="acutecomb" xOffset="281.02738528141657" yOffset="613.6800000000002"/>
   </outline>
 </glyph>

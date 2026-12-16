@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="otilde" format="2">
-  <advance width="541"/>
+  <advance width="570"/>
   <unicode hex="00F5"/>
   <outline>
     <component base="o"/>
-    <component base="tildecomb" xOffset="270.44295794157875" yOffset="500.05500000000023"/>
+    <component base="tildecomb" xOffset="285.1811568663852" yOffset="540.0550000000003"/>
   </outline>
 </glyph>

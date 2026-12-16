@@ -1,22 +1,22 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="dotaccentcomb" format="2">
   <unicode hex="0307"/>
-  <anchor x="0.0" y="0.0" name="_top"/>
-  <anchor x="0.0" y="76.46969883398822" name="top"/>
+  <anchor x="-0.020200196501150458" y="-2.2735504560899926" name="_top"/>
+  <anchor x="-0.020200196501150458" y="75.49842064452176" name="top"/>
   <outline>
     <contour>
-      <point x="28.23" y="28.23" type="curve" smooth="yes"/>
-      <point x="28.23" y="43.8209984877233"/>
-      <point x="15.590998487723303" y="56.46"/>
-      <point x="0.0" y="56.46" type="curve" smooth="yes"/>
-      <point x="-15.590998487723303" y="56.46"/>
-      <point x="-28.23" y="43.8209984877233"/>
-      <point x="-28.23" y="28.23" type="curve" smooth="yes"/>
-      <point x="-28.23" y="12.639001512276698"/>
-      <point x="-15.590998487723303" y="0.0"/>
-      <point x="0.0" y="0.0" type="curve" smooth="yes"/>
-      <point x="15.590998487723303" y="0.0"/>
-      <point x="28.23" y="12.639001512276698"/>
+      <point x="31.73" y="28.23" type="curve" smooth="yes"/>
+      <point x="31.73" y="45.71253888854288"/>
+      <point x="17.482538888542887" y="59.96"/>
+      <point x="0.0" y="59.96" type="curve" smooth="yes"/>
+      <point x="-17.482538888542887" y="59.96"/>
+      <point x="-31.73" y="45.71253888854288"/>
+      <point x="-31.73" y="28.23" type="curve" smooth="yes"/>
+      <point x="-31.73" y="10.747461111457117"/>
+      <point x="-17.482538888542884" y="-3.5"/>
+      <point x="0.0" y="-3.5" type="curve" smooth="yes"/>
+      <point x="17.482538888542884" y="-3.5"/>
+      <point x="31.73" y="10.747461111457117"/>
     </contour>
   </outline>
 </glyph>

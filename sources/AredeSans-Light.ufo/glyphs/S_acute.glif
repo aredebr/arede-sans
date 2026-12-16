@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Sacute" format="2">
-  <advance width="601"/>
+  <advance width="608"/>
   <unicode hex="015A"/>
   <outline>
     <component base="S"/>
-    <component base="acutecomb" xOffset="296.62240497573947" yOffset="738.125"/>
+    <component base="acutecomb" xOffset="300.21883215824874" yOffset="738.125"/>
   </outline>
 </glyph>

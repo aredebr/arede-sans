@@ -4,7 +4,7 @@
   <unicode hex="1EB4"/>
   <outline>
     <component base="A"/>
-    <component base="brevecomb" xOffset="305.8316975111933" yOffset="696.875"/>
-    <component base="tildecomb" xOffset="305.83169751119306" yOffset="831.125"/>
+    <component base="brevecomb" xOffset="305.83612335216975" yOffset="696.875"/>
+    <component base="tildecomb" xOffset="305.8361233521695" yOffset="831.125"/>
   </outline>
 </glyph>
