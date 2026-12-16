@@ -1,15 +1,15 @@
 # Arede Sans: guia de uso institucional privado
 
-A Arede Sans 0.004 está aprovada artisticamente e o nome é definitivo (decisões do Marcel em 2026-12-16). Este guia serve a Marca, Comunicação, Experience e Sistema de Design. A licença é a SIL Open Font License 1.1, sem Reserved Font Name (`OFL.txt`), decidida em 2026-12-16; publicação externa ainda não está decidida, e até lá os arquivos circulam dentro da a.rede. Detalhes em `documentation/licenciamento.md`.
+A Arede Sans 1.000 é a versão publicada da família: o desenho da 0.004 foi aprovado artisticamente e o nome é definitivo (decisões do Marcel em 2026-12-16). Este guia serve a Marca, Comunicação, Experience e Sistema de Design. A licença é a SIL Open Font License 1.1, sem Reserved Font Name (`OFL.txt`), e a publicação pública foi autorizada em 2026-12-16. Detalhes em `documentation/licenciamento.md`.
 
 ## Qual arquivo usar
 
 | Onde | Arquivo | Pasta |
 | --- | --- | --- |
-| Figma, navegadores e aplicativos de design com suporte a eixos de fonte variável | `AredeSans[wght].ttf` e `AredeSans-Italic[wght].ttf` | `fonts/variable/` |
-| Word, PowerPoint, Excel, Keynote, Pages, InDesign, Illustrator, impressão e qualquer aplicativo sem suporte a eixos | 18 estáticas, ex.: `AredeSans-Regular.ttf`, `AredeSans-BoldItalic.ttf` | `fonts/estaticas/` |
-| Sites e produtos web | `AredeSans[wght].woff2`, `AredeSans-Italic[wght].woff2` e `arede-sans.css` | `fonts/web/` |
-| Comparações técnicas | as variáveis sem hinting | `fonts/sem-hinting/` |
+| Figma, navegadores e aplicativos de design com suporte a eixos de fonte variável | `AredeSans[wght].ttf` e `AredeSans-Italic[wght].ttf` (sem hinting) | `fonts/variable/` |
+| Word, PowerPoint, Excel, Keynote, Pages, InDesign, Illustrator, impressão e qualquer aplicativo sem suporte a eixos | 18 estáticas, ex.: `AredeSans-Regular.ttf`, `AredeSans-BoldItalic.ttf` | `fonts/ttf/` |
+| Sites e produtos web | `AredeSans[wght].woff2`, `AredeSans-Italic[wght].woff2` e `arede-sans.css` | `fonts/webfonts/` |
+| Variáveis com hinting (ttfautohint), para comparação técnica | as mesmas variáveis | `fonts/com-hinting/` |
 
 Todas têm o mesmo desenho. As estáticas saem da variável (mesmos contornos, mesmas métricas, mesmos recursos OpenType) e foram conferidas contra ela. Instalar as estáticas e a variável ao mesmo tempo no mesmo computador causa duplicidade de nomes: instale uma ou outra.
 

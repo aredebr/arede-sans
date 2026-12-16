@@ -1,120 +1,46 @@
 # Arede Sans
 
-Família tipográfica autoral da a.rede, derivada da assinatura. **Arede Sans é o nome definitivo da família** (aprovado pelo Marcel em 2026-12-16).
+![Arede Sans: nine weights, roman and italic](documentation/imagens/arede-sans.png)
 
-Repositório privado. A concepção R13 é a referência artística oficial e a versão **0.004 foi aprovada artisticamente em 2026-12-16**, com o que a investigação artística da família está encerrada. A família entra em uso institucional privado nas aplicações da a.rede. Licença decidida em 2026-12-16: **SIL Open Font License 1.1, sem Reserved Font Name** (`OFL.txt`), titulares Marcel Arêde e Márcio Arêde (`AUTHORS.txt`). A publicação externa, inclusive no Google Fonts, continua reservada ao Marcel e **não está decidida**. Guia de uso: `documentation/uso-institucional.md`.
+Arede Sans is an original geometric sans-serif type family with nine weights (Thin 100 to Black 900), roman and italic, drawn for the a.rede brand and released as open source. It covers the Google Fonts Latin Core set plus Kernel, Plus and Vietnamese (Latin only, no Greek or Cyrillic), with a variable `wght` axis, proportional figures by default, tabular figures (`tnum`), slashed zero (`zero`), case-sensitive forms (`case`), ligatures, a stylistic alternate (`ss01`) and Romanian/Moldovan localization (`locl`).
 
-## Estado
+Version 1.000. License: [SIL Open Font License 1.1](OFL.txt), without Reserved Font Name. Copyright holders: Marcel Arêde and Márcio Arêde ([AUTHORS.txt](AUTHORS.txt)). Contributors: [CONTRIBUTORS.txt](CONTRIBUTORS.txt).
 
-| Marco | Situação |
-| --- | --- |
-| Concepção R13 | aprovada como referência artística |
-| Fontes editáveis (UFO + designspace) | geradas por script a partir da R13 |
-| Fontes compiladas (VF romano e itálico, eixo `wght` 100 a 900) | 0.004 em `fonts/variable` (com hinting), aprovada artisticamente em 2026-12-16; relatório `documentation/investigacao-0.004.md` |
-| Distribuição interna | 18 instâncias estáticas em `fonts/estaticas`, WOFF2 e CSS em `fonts/web`, variáveis sem hinting em `fonts/sem-hinting` |
-| Versões anteriores | 0.003 em `fonts/historico/0.003` e 0.002 em `fonts/historico/0.002`, reproduzíveis com `ARDE_EXP=c0003` e `ARDE_EXP=v0002`; tags `v0.002`, `v0.003` |
-| Uso | institucional privado, nas aplicações da a.rede |
-| Licença | SIL OFL 1.1, sem Reserved Font Name (decidida em 2026-12-16); `OFL.txt` e `AUTHORS.txt` na raiz |
-| Publicação externa, Google Fonts, adoção institucional formal | não decididas (reservadas ao Marcel) |
+## Download
 
-## Estrutura
+| Where | Files | Folder |
+| --- | --- | --- |
+| Variable fonts (unhinted) | `AredeSans[wght].ttf`, `AredeSans-Italic[wght].ttf` | `fonts/variable/` |
+| Static fonts (hinted, 18 files) | `AredeSans-Regular.ttf`, `AredeSans-BoldItalic.ttf`, ... | `fonts/ttf/` |
+| Web (WOFF2 and CSS) | `AredeSans[wght].woff2`, `AredeSans-Italic[wght].woff2`, `arede-sans.css` | `fonts/webfonts/` |
+| Variable fonts with ttfautohint | same names as above | `fonts/com-hinting/` |
 
-```
-heritage/           patrimônio preservado, somente leitura
-  r13/              pacote R13 (vetores SVG, medições, espaçamento, refinar.py)
-  MANIFEST-R13.sha256, BASE-R12.sha256
-scripts/
-  arede_sans/       geom, svgglyph, stroker, reference, inventory, kerning
-  build_sources.py  R13 -> UFOs + designspaces (5 mestres por estilo)
-  build.sh          UFOs -> VFs (gftools builder) -> meta
-  qa.sh             testes de modelagem + Fontbakery
-  build_specimen.py gera documentation/especime/index.html (HTML único, fontes embutidas)
-  postprocess.py    tabela meta
-  proof.py          provas visuais (HarfBuzz + FreeType)
-  audit_svg.py, audit_compat.py, check_family.py
-sources/            fontes editáveis (UFO, designspace, config.yaml do gftools)
-fonts/variable/     AredeSans[wght].ttf, AredeSans-Italic[wght].ttf (referência, 0.004, com hinting)
-fonts/sem-hinting/  as mesmas variáveis sem hinting
-fonts/estaticas/    18 instâncias TTF (9 pesos, romano e itálico), com hinting
-fonts/web/          WOFF2 das variáveis e arede-sans.css
-fonts/historico/    versões anteriores compiladas (0.002, 0.003)
-documentation/      guia de uso, licenciamento, relatórios e espécime tipográfico navegável (especime/template.html + index.html gerado)
-tests/              testes de modelagem (HarfBuzz)
-build/              saídas locais (fora do Git)
-```
+Tagged releases carry the same files in a zip. Earlier builds (0.002, 0.003) are kept in `fonts/historico/` and can be rebuilt from source with `ARDE_EXP=v0002` and `ARDE_EXP=c0003`.
 
-## Como a família é construída
+## Sources
 
-- A R13 e as versões anteriores ficam intactas em `heritage/`.
-- Os contornos nascem dos esqueletos de traço da R13 por um conversor analítico próprio. Os pesos têm estrutura idêntica, o que dá compatibilidade de interpolação por construção.
-- Cinco mestres por estilo: 100, 300, 400 (padrão), 700 e 900. A interpolação linear entre eles reproduz a R13 dentro de cerca de 1 unidade (UPM 1000), por isso não há tabela `avar`.
-- O itálico não é cisalhamento do romano. Tem glifos mais estreitos e posicionamento próprio. Ângulo -9,65°.
-- Cobertura: Google Fonts Kernel + Core + Plus + Vietnamese (glyphsets 1.1.3), 528 posições, mais 72 alternados (só romano).
-- Espaçamento óptico (0.002): a margem de cada lado vale S(peso) menos K vezes o branco do lado, medido na zona do tipo (altura de x ou capitais) e calibrado em Source Sans 3 e Manrope (`scripts/fit_espacamento.py`). No itálico a medida é feita no desenho desinclinado, então o ritmo é o do romano. Espaço entre palavras 200.
-- Kerning óptico calibrado nos 40 pares da R13 (1.753 pares de classes, 120 classes). O itálico herda a tabela do romano com folga mínima reverificada na geometria do itálico; letra+j é calculado no próprio itálico.
-- Provas e medidas: `scripts/medir.py`, `scripts/provas_0002.py`, `scripts/raster_estudo.py`, `scripts/varrer_pares.py`; relatório em `documentation/refinamento-0.002.md`.
-- 0.003 (anterior, `ARDE_EXP=c0003`): altura-x 540 com metade do crescimento na largura, Regular com haste 64, overshoot, h com o arco do n e m 6% mais largo, aplicados no build pelos operadores de `scripts/arede_sans/optica.py` (`REFERENCIA`). `ARDE_EXP=v0002` desliga tudo e reproduz a 0.002 bit a bit. Variantes experimentais: `./scripts/exp.sh <nome>` em `build/exp/`. Provas em `provas/0.003/`, medidas em `scripts/medir_0003.py`, relatório em `documentation/investigacao-0.003.md`.
-- 0.004 (referência, `c0004`, build padrão): a 0.003 mais pesos fortes remapeados da R13 (requer `python scripts/gen_stage1.py --todos`), correções de contorno e alinhamento, ŀ Ŀ ⁰ ₀, sinais matemáticos com largura única e hinting (`scripts/autohint.py`). Provas em `provas/0.004/`.
-- Marcas: âncoras sintetizadas para todas as letras latinas a partir das medianas medidas na R13, empilhamento (`mkmk`), `ccmp` com i/j sem pingo, círculo pontilhado para marcas soltas.
-- Recursos OpenType: `kern`, `mark`, `mkmk`, `ccmp`, `locl` (romeno/moldavo), `liga` (fi fl ff ffi ffl), `dlig`, `ss01`, `zero`, `tnum`, `case`.
-- Verticais: ascender 910, descender -290 (hhea 1200); win calculado para a família inteira.
+Editable sources are UFO masters and designspace files in `sources/` (five masters per style: 100, 300, 400, 700, 900), with `sources/config.yaml` for [gftools builder](https://github.com/googlefonts/gftools). The UFOs are generated by script from the original vector drawings kept in `heritage/r13/` (the R13 design, preserved as the artistic reference); `scripts/build_sources.py` turns those into UFOs, so edit the generator inputs, not the UFOs, which are overwritten on the next build.
 
-## Ambiente
+## Building
 
 ```
-uv venv --python 3.12 .venv
+uv venv --python 3.12 .venv        # or: python3.12 -m venv .venv
 uv pip install -r requirements.txt
 source .venv/bin/activate
-./scripts/build.sh      # fontes editáveis, VFs com e sem hinting, estáticas, WOFF2 e CSS
-./scripts/qa.sh         # testes de modelagem e Fontbakery (perfil Google Fonts)
-python scripts/build_specimen.py   # espécime navegável; abrir documentation/especime/index.html
+./scripts/build.sh                 # sources, variable fonts, hinted statics, WOFF2 and CSS
+./scripts/qa.sh                    # shaping tests and Fontbakery (Google Fonts profile)
 ```
 
-Os UFOs são gerados por script. Edição manual neles é sobrescrita no próximo `build_sources.py`.
+`build.sh` rebuilds everything from what is in Git. Continuous integration runs the same build and requires the result to be identical to the committed fonts. Do not run `heritage/r13/refinar.py` over the masters: it regenerates the vector sources.
 
-**Nunca rodar `heritage/r13/refinar.py` sobre as masters profissionais:** ele regenera `vetores/`.
+## How the family was made
 
-## Verificações
+Art direction and approval of the design are Marcel Arêde's. AI tools were used in the project: the construction scripts, the build pipeline, the tests and the documentation were developed with Claude (Anthropic), under his direction, and AI tools also took part in the design work behind the R13 concept.
 
-```
-python tests/test_shaping.py       # 12 testes de modelagem com HarfBuzz (ARDE_FONTS_DIR troca a pasta das fontes)
-python scripts/audit_svg.py        # estrutura dos 9.540 SVGs
-python scripts/audit_compat.py     # compatibilidade entre os 9 pesos
-python scripts/check_family.py --style redonda --only-compat
-python scripts/check_family.py --style italico
-```
+## Trademark
 
-`check_family.py` converte cada glifo nos 9 pesos e compara o resultado com o desenho de referência (Skia), por rasterização.
+The OFL does not grant rights to the a.rede logomark or signature. They are not part of this project and are not licensed by the OFL.
 
-## Fontbakery
+## More documentation
 
-Resultado atual do perfil Google Fonts (`--skip-network`): 0 ERROR e 0 FAIL, fora de duas checagens que dependem de decisão do Marcel e por isso `qa.sh` as exclui. Há ainda um aviso da mesma natureza.
-
-- `googlefonts/font_copyright` (FAIL): exige URL pública do repositório. O repositório é privado.
-- `googlefonts/name/version_format` (FAIL): exige versão 1.000 ou maior. A versão atual é 0.004.
-- `googlefonts/vendor_id` (aviso): o ID de fabricante depende da publicação.
-
-Avisos conhecidos e aceitos por ora: ausência de `avar` (progressão já linear), sobreposições nos contornos de traço (normais em VF), pontos de partida diferentes entre mestres em alguns glifos (a interpolação foi verificada visualmente), `article` e `unreachable_subsetting` (dependem de METADATA.pb).
-
-## Alertas do Dependabot
-
-Os alertas abertos vêm todos de `heritage/r13/requirements.txt`, arquivo do patrimônio preservado que fixa uma versão antiga de Pillow. Esse arquivo não é usado na construção; o ambiente de trabalho usa o `requirements.txt` da raiz. Não alterei o patrimônio. Cabe ao Marcel decidir se os alertas são dispensados como não aplicáveis.
-
-## Registro de pontos de desenho deixados como estão
-
-A investigação artística está encerrada (2026-12-16). Estes itens ficam registrados, não são pendência de desenvolvimento, e qualquer mudança neles é decisão do Marcel:
-
-- Espaçamento da R13 é muito justo, de display. Para texto corrido talvez valha um eixo `opsz` ou uma versão de texto mais aberta.
-- Espaço entre palavras: proposta de 180 (a R13 usa 200 entre tintas).
-- Irregularidades de largura da R13 suavizadas pela interpolação (por exemplo `u` no peso 800).
-- Raio do ponto com inflexão no peso 200.
-- Conjunto de mestres mudou para incluir 400 como padrão.
-- Kerning do itálico ainda sem ajuste individual: pares T/V/A ficam um pouco mais soltos que no romano.
-- `caroncomb.alt` (caron em L, d, t) está igual ao caron comum. Um caron em forma de apóstrofo seria uma opção artística.
-- Superiores, inferiores e frações vêm da R13 em escala reduzida; ⁴ e ¼ fecham a contraforma a partir de 800. Refazê-los com compensação de traço é decisão de desenho.
-- Âncoras de ogonek e corno só existem nas bases pré-compostas.
-- O gancho do j é longo. O kerning de letra+j foi corrigido, mas palavras que começam com j ainda abrem um vão. Encurtar o gancho seria decisão artística. O j sem pingo (ĵ, ǰ) vem da R13 mais estreito (255) que o j comum (373).
-
-## Fora do escopo desta fase
-
-Publicação externa, submissão ao Google Fonts, URL de copyright (só com o repositório público), versão 1.000, vendor ID, renomear a Arede Display.
+Documentation is mostly in Portuguese: [development notes](documentation/notas-de-desenvolvimento.md), [usage guide](documentation/uso-institucional.md), [licensing](documentation/licenciamento.md), and the investigation reports for [0.002](documentation/refinamento-0.002.md), [0.003](documentation/investigacao-0.003.md) and [0.004](documentation/investigacao-0.004.md). See also [CHANGELOG.md](CHANGELOG.md) and a [browsable specimen](documentation/especime/index.html).

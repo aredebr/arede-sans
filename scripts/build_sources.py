@@ -512,9 +512,9 @@ def ufo_for(style, rec, anchors, mi, order, features, kern):
     info.capHeight = 700
     info.ascender = 800
     info.descender = -190
-    info.versionMajor = 0
+    info.versionMajor = int(optica.P.get("major", 0))
     info.versionMinor = int(optica.P.get("version", 2))
-    info.copyright = "Copyright 2026 The Arede Sans Project Authors"
+    info.copyright = "Copyright 2026 The Arede Sans Project Authors (https://github.com/aredebr/arede-sans)"
     info.openTypeNameLicense = ("This Font Software is licensed under the SIL Open Font License, Version 1.1. "
                                 "This license is available with a FAQ at: https://openfontlicense.org")
     info.openTypeNameLicenseURL = "https://openfontlicense.org"

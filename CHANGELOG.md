@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.000 (2026-12-16; publicação pública sob a OFL 1.1)
+
+Marcel autorizou a publicação pública e a submissão ao Google Fonts. Desenho idêntico ao da 0.004 aprovada: só mudam `name` (versão, copyright com a URL do repositório) e `head`; todas as demais tabelas das variáveis são idênticas.
+
+- Versão 1.000 (`head.fontRevision`, nameID 5).
+- Copyright com a URL do repositório nas fontes (nameID 0) e na primeira linha de `OFL.txt`.
+- Pastas no formato do Google Fonts: `fonts/variable` passa a ser a variável **sem hinting** (o que o Google Fonts recebe para famílias novas), `fonts/com-hinting` guarda a variável com ttfautohint, `fonts/ttf` (antes `fonts/estaticas`, 18 estáticas com hinting) e `fonts/webfonts` (antes `fonts/web`). `fonts/sem-hinting` deixa de existir.
+- `CONTRIBUTORS.txt`; README público em inglês, com imagem, instruções de construção e declaração do uso de IA; as notas técnicas em português vão para `documentation/notas-de-desenvolvimento.md`.
+- `scripts/qa.sh` sem nenhuma exclusão: Fontbakery 0 FAIL e 0 ERROR, 12 avisos revisados.
+
 ## Licença (2026-12-16)
 
 SIL Open Font License 1.1 sem Reserved Font Name, decidida pelo Marcel; titulares Marcel Arêde e Márcio Arêde. Acrescenta `OFL.txt`, `AUTHORS.txt` e as strings de licença nas tabelas `name` (IDs 13 e 14). Desenho idêntico ao da 0.004: só `name` e `head.modified` mudam. A versão da fonte segue 0.004. `scripts/qa.sh` passa a excluir também `googlefonts/license/OFL_copyright`, que só fecha com a URL do repositório público.

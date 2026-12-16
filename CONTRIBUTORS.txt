@@ -1,0 +1,6 @@
+# This is the list of people who have contributed to the Arede Sans project.
+# This file is distinct from the AUTHORS.txt file, which lists the copyright holders.
+# See the Google Fonts guide for how to credit contributors.
+
+Marcel Arêde
+Márcio Arêde

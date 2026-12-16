@@ -22,7 +22,7 @@ jobs:
         run: pip install -r requirements.txt
       - name: Keep the committed fonts for comparison
         run: mkdir -p build/committed && cp -r fonts build/committed/
-      - name: Build fonts (0.004, reference; hinting, static instances, WOFF2)
+      - name: Build fonts (1.000, reference; variable, hinted statics, WOFF2)
         run: ./scripts/build.sh
       - name: Check fonts (shaping tests and Fontbakery, Google Fonts profile)
         run: ./scripts/qa.sh
@@ -32,7 +32,7 @@ jobs:
           from pathlib import Path
           from fontTools.ttLib import TTFont
           n = 0
-          for pasta in ("variable", "sem-hinting", "estaticas", "web"):
+          for pasta in ("variable", "com-hinting", "ttf", "webfonts"):
               for novo in sorted(Path("fonts", pasta).glob("*.*")):
                   if novo.suffix not in (".ttf", ".woff2"):
                       continue
