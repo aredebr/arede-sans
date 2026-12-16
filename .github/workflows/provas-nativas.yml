@@ -1,7 +1,7 @@
 # Provas nativas de renderização: a mesma página (tests/nativas) aberta no Chrome de cada sistema,
-# com a candidata sem hinting e com ttfautohint lado a lado. Windows (DirectWrite), macOS (Core Text)
+# com a variável sem hinting (fonts/sem-hinting) e com ttfautohint (fonts/variable) lado a lado. Windows (DirectWrite), macOS (Core Text)
 # e Linux (FreeType) rasterizam de verdade; as simulações locais (scripts/hinting.py) são só FreeType.
-# Roda só quando a candidata ou a página mudam, para economizar minutos.
+# Roda sob demanda (workflow_dispatch) ou quando a página de prova muda, para economizar minutos.
 name: provas-nativas
 
 on:
@@ -9,7 +9,8 @@ on:
   push:
     branches: ["maturidade/**"]
     paths:
-      - "fonts/candidata/**"
+      - "fonts/variable/**"
+      - "fonts/sem-hinting/**"
       - "tests/nativas/**"
       - ".github/workflows/provas-nativas.yml"
 
@@ -34,10 +35,9 @@ jobs:
           python-version: "3.12"
       - name: Fontes na página
         run: |
-          V=$(ls -d fonts/candidata/*/ | sort | tail -1)
           mkdir -p tests/nativas/fontes/sem tests/nativas/fontes/com
-          cp "$V"sem-hinting/*.ttf tests/nativas/fontes/sem/
-          cp "$V"*.ttf tests/nativas/fontes/com/
+          cp fonts/sem-hinting/*.ttf tests/nativas/fontes/sem/
+          cp fonts/variable/*.ttf tests/nativas/fontes/com/
           ls -R tests/nativas/fontes
       - name: Servidor local
         run: |

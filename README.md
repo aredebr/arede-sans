@@ -1,8 +1,8 @@
 # Arede Sans
 
-Família tipográfica autoral da a.rede, derivada da assinatura. **Arede Sans é nome de trabalho.**
+Família tipográfica autoral da a.rede, derivada da assinatura. **Arede Sans é o nome definitivo da família** (aprovado pelo Marcel em 2026-12-16).
 
-Repositório privado. A concepção R13 foi aprovada como referência artística oficial para a realização. Isso não é homologação da fonte compilada. Licença, publicação, nome definitivo e adoção institucional continuam reservados à aprovação do Marcel e **não estão decididos**. Este repositório não tem licença de propósito.
+Repositório privado. A concepção R13 é a referência artística oficial e a versão **0.004 foi aprovada artisticamente em 2026-12-16**, com o que a investigação artística da família está encerrada. A família entra em uso institucional privado nas aplicações da a.rede. Licença e publicação externa continuam reservadas ao Marcel e **não estão decididas** (condições em `documentation/licenciamento.md`). Este repositório não tem licença de propósito. Guia de uso: `documentation/uso-institucional.md`.
 
 ## Estado
 
@@ -10,11 +10,11 @@ Repositório privado. A concepção R13 foi aprovada como referência artística
 | --- | --- |
 | Concepção R13 | aprovada como referência artística |
 | Fontes editáveis (UFO + designspace) | geradas por script a partir da R13 |
-| Fontes compiladas (VF romano e itálico, eixo `wght` 100 a 900) | 0.003 em `fonts/variable`, referência de desenvolvimento adotada em 2026-12-16, para apreciação privada |
-| Candidata | 0.004 em `fonts/candidata/0.004` (com hinting; sem hinting em `sem-hinting/`), para apreciação: `documentation/investigacao-0.004.md` |
-| Versões anteriores | 0.002 em `fonts/historico/0.002` (reproduzível com `./scripts/exp.sh v0002 v0002`), tags `v0.002` e `v0.003` |
-| Fonte qualificada | não: faltam revisão artística da compilada e decisões de publicação |
-| Publicação, licença, adoção | não decididas |
+| Fontes compiladas (VF romano e itálico, eixo `wght` 100 a 900) | 0.004 em `fonts/variable` (com hinting), aprovada artisticamente em 2026-12-16; relatório `documentation/investigacao-0.004.md` |
+| Distribuição interna | 18 instâncias estáticas em `fonts/estaticas`, WOFF2 e CSS em `fonts/web`, variáveis sem hinting em `fonts/sem-hinting` |
+| Versões anteriores | 0.003 em `fonts/historico/0.003` e 0.002 em `fonts/historico/0.002`, reproduzíveis com `ARDE_EXP=c0003` e `ARDE_EXP=v0002`; tags `v0.002`, `v0.003` |
+| Uso | institucional privado, nas aplicações da a.rede |
+| Publicação externa, licença, adoção institucional formal | não decididas (reservadas ao Marcel) |
 
 ## Estrutura
 
@@ -32,10 +32,12 @@ scripts/
   proof.py          provas visuais (HarfBuzz + FreeType)
   audit_svg.py, audit_compat.py, check_family.py
 sources/            fontes editáveis (UFO, designspace, config.yaml do gftools)
-fonts/variable/     AredeSans[wght].ttf, AredeSans-Italic[wght].ttf (referência, 0.003)
-fonts/historico/    versões anteriores compiladas (0.002)
-fonts/candidata/    candidatas em apreciação, quando houver
-documentation/      espécime tipográfico navegável (especime/template.html + index.html gerado)
+fonts/variable/     AredeSans[wght].ttf, AredeSans-Italic[wght].ttf (referência, 0.004, com hinting)
+fonts/sem-hinting/  as mesmas variáveis sem hinting
+fonts/estaticas/    18 instâncias TTF (9 pesos, romano e itálico), com hinting
+fonts/web/          WOFF2 das variáveis e arede-sans.css
+fonts/historico/    versões anteriores compiladas (0.002, 0.003)
+documentation/      guia de uso, licenciamento, relatórios e espécime tipográfico navegável (especime/template.html + index.html gerado)
 tests/              testes de modelagem (HarfBuzz)
 build/              saídas locais (fora do Git)
 ```
@@ -50,8 +52,8 @@ build/              saídas locais (fora do Git)
 - Espaçamento óptico (0.002): a margem de cada lado vale S(peso) menos K vezes o branco do lado, medido na zona do tipo (altura de x ou capitais) e calibrado em Source Sans 3 e Manrope (`scripts/fit_espacamento.py`). No itálico a medida é feita no desenho desinclinado, então o ritmo é o do romano. Espaço entre palavras 200.
 - Kerning óptico calibrado nos 40 pares da R13 (1.753 pares de classes, 120 classes). O itálico herda a tabela do romano com folga mínima reverificada na geometria do itálico; letra+j é calculado no próprio itálico.
 - Provas e medidas: `scripts/medir.py`, `scripts/provas_0002.py`, `scripts/raster_estudo.py`, `scripts/varrer_pares.py`; relatório em `documentation/refinamento-0.002.md`.
-- 0.003 (referência): altura-x 540 com metade do crescimento na largura, Regular com haste 64, overshoot, h com o arco do n e m 6% mais largo, aplicados no build pelos operadores de `scripts/arede_sans/optica.py` (`REFERENCIA`). `ARDE_EXP=v0002` desliga tudo e reproduz a 0.002 bit a bit. Variantes experimentais: `./scripts/exp.sh <nome>` em `build/exp/`; candidatas: `./scripts/candidata.sh <versão> <experimento>`. Provas em `provas/0.003/`, medidas em `scripts/medir_0003.py`, relatório em `documentation/investigacao-0.003.md`.
-- 0.004 (candidata, `c0004`): a 0.003 mais pesos fortes remapeados da R13 (requer `python scripts/gen_stage1.py --todos`), correções de contorno e alinhamento, ŀ Ŀ ⁰ ₀, sinais matemáticos com largura única e hinting (`scripts/autohint.py`). Provas em `provas/0.004/`.
+- 0.003 (anterior, `ARDE_EXP=c0003`): altura-x 540 com metade do crescimento na largura, Regular com haste 64, overshoot, h com o arco do n e m 6% mais largo, aplicados no build pelos operadores de `scripts/arede_sans/optica.py` (`REFERENCIA`). `ARDE_EXP=v0002` desliga tudo e reproduz a 0.002 bit a bit. Variantes experimentais: `./scripts/exp.sh <nome>` em `build/exp/`. Provas em `provas/0.003/`, medidas em `scripts/medir_0003.py`, relatório em `documentation/investigacao-0.003.md`.
+- 0.004 (referência, `c0004`, build padrão): a 0.003 mais pesos fortes remapeados da R13 (requer `python scripts/gen_stage1.py --todos`), correções de contorno e alinhamento, ŀ Ŀ ⁰ ₀, sinais matemáticos com largura única e hinting (`scripts/autohint.py`). Provas em `provas/0.004/`.
 - Marcas: âncoras sintetizadas para todas as letras latinas a partir das medianas medidas na R13, empilhamento (`mkmk`), `ccmp` com i/j sem pingo, círculo pontilhado para marcas soltas.
 - Recursos OpenType: `kern`, `mark`, `mkmk`, `ccmp`, `locl` (romeno/moldavo), `liga` (fi fl ff ffi ffl), `dlig`, `ss01`, `zero`, `tnum`, `case`.
 - Verticais: ascender 910, descender -290 (hhea 1200); win calculado para a família inteira.
@@ -62,8 +64,8 @@ build/              saídas locais (fora do Git)
 uv venv --python 3.12 .venv
 uv pip install -r requirements.txt
 source .venv/bin/activate
-./scripts/build.sh      # gera as fontes editáveis e as VFs
-./scripts/qa.sh         # testes de modelagem e Fontbakery (perfil Google Fonts); ./scripts/qa.sh fonts/candidata/0.004
+./scripts/build.sh      # fontes editáveis, VFs com e sem hinting, estáticas, WOFF2 e CSS
+./scripts/qa.sh         # testes de modelagem e Fontbakery (perfil Google Fonts)
 python scripts/build_specimen.py   # espécime navegável; abrir documentation/especime/index.html
 ```
 
@@ -88,7 +90,7 @@ python scripts/check_family.py --style italico
 Resultado atual do perfil Google Fonts (`--skip-network`): 0 ERROR e 0 FAIL, fora de duas checagens que dependem de decisão do Marcel e por isso `qa.sh` as exclui. Há ainda um aviso da mesma natureza.
 
 - `googlefonts/font_copyright` (FAIL): exige URL pública do repositório. O repositório é privado.
-- `googlefonts/name/version_format` (FAIL): exige versão 1.000 ou maior. A versão atual é 0.1.
+- `googlefonts/name/version_format` (FAIL): exige versão 1.000 ou maior. A versão atual é 0.004.
 - `googlefonts/vendor_id` (aviso): o ID de fabricante depende da publicação.
 
 Avisos conhecidos e aceitos por ora: ausência de `avar` (progressão já linear), sobreposições nos contornos de traço (normais em VF), pontos de partida diferentes entre mestres em alguns glifos (a interpolação foi verificada visualmente), `article` e `unreachable_subsetting` (dependem de METADATA.pb).
@@ -97,9 +99,9 @@ Avisos conhecidos e aceitos por ora: ausência de `avar` (progressão já linear
 
 Os alertas abertos vêm todos de `heritage/r13/requirements.txt`, arquivo do patrimônio preservado que fixa uma versão antiga de Pillow. Esse arquivo não é usado na construção; o ambiente de trabalho usa o `requirements.txt` da raiz. Não alterei o patrimônio. Cabe ao Marcel decidir se os alertas são dispensados como não aplicáveis.
 
-## Pontos para apreciação do Marcel
+## Registro de pontos de desenho deixados como estão
 
-Itens que não apliquei sem decisão dele, por tocarem a personalidade artística ou a publicação:
+A investigação artística está encerrada (2026-12-16). Estes itens ficam registrados, não são pendência de desenvolvimento, e qualquer mudança neles é decisão do Marcel:
 
 - Espaçamento da R13 é muito justo, de display. Para texto corrido talvez valha um eixo `opsz` ou uma versão de texto mais aberta.
 - Espaço entre palavras: proposta de 180 (a R13 usa 200 entre tintas).
@@ -114,4 +116,4 @@ Itens que não apliquei sem decisão dele, por tocarem a personalidade artístic
 
 ## Fora do escopo desta fase
 
-Publicação, licença, URL de copyright, versão 1.000, vendor ID, adoção em produtos, renomear a Arede Display.
+Publicação externa, licença, URL de copyright, versão 1.000, vendor ID, renomear a Arede Display.

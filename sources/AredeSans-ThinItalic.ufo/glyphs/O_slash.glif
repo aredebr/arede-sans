@@ -2,7 +2,7 @@
 <glyph name="Oslash" format="2">
   <advance width="639"/>
   <unicode hex="00D8"/>
-  <anchor x="563.5204509199546" y="795.1640531121695" name="top"/>
+  <anchor x="563.5204509199546" y="792.2532889696317" name="top"/>
   <anchor x="194.80488959522606" y="-85.29383413773432" name="bottom"/>
   <anchor x="186.48038320934367" y="-58.84439061904042" name="cedilla"/>
   <outline>

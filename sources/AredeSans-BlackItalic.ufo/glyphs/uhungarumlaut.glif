@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uhungarumlaut" format="2">
-  <advance width="567"/>
+  <advance width="572"/>
   <unicode hex="0171"/>
   <outline>
     <component base="u"/>
-    <component base="hungarumlautcomb" xOffset="350.1018760300282" yOffset="594.6879999999995"/>
+    <component base="hungarumlautcomb" xOffset="349.8114081903219" yOffset="594.6879999999994"/>
   </outline>
 </glyph>

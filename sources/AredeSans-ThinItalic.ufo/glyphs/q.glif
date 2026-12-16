@@ -2,7 +2,7 @@
 <glyph name="q" format="2">
   <advance width="550"/>
   <unicode hex="0071"/>
-  <anchor x="347.3306788773182" y="574.9151582802564" name="top"/>
+  <anchor x="347.3306788773182" y="572.0043941377187" name="top"/>
   <anchor x="460.0921326295548" y="-200.0199393058225" name="bottom"/>
   <anchor x="451.7676262436724" y="-173.5704957871286" name="cedilla"/>
   <outline>

@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="Uhornhookabove" format="2">
-  <advance width="650"/>
+  <advance width="654"/>
   <unicode hex="1EEC"/>
   <outline>
     <component base="U"/>
-    <component base="horncomb" xOffset="719.5963533147203" yOffset="595.3120000000006"/>
-    <component base="hookabovecomb" xOffset="390.7083533147188" yOffset="777.6879999999998"/>
+    <component base="horncomb" xOffset="719.6954223598257" yOffset="595.3120000000006"/>
+    <component base="hookabovecomb" xOffset="390.8074223598243" yOffset="777.6879999999998"/>
   </outline>
 </glyph>

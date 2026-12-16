@@ -543,6 +543,10 @@
       <string>r_e.dlig</string>
       <string>caroncomb.alt</string>
       <string>dottedcircle</string>
+      <string>ldot</string>
+      <string>Ldot</string>
+      <string>zerosuperior</string>
+      <string>zeroinferior</string>
       <string>zero.tf</string>
       <string>one.tf</string>
       <string>two.tf</string>
@@ -717,6 +721,8 @@
       <key>Lcaron</key>
       <string>base</string>
       <key>Lcommaaccent</key>
+      <string>base</string>
+      <key>Ldot</key>
       <string>base</string>
       <key>Lslash</key>
       <string>base</string>
@@ -1254,6 +1260,8 @@
       <string>base</string>
       <key>lcommaaccent</key>
       <string>base</string>
+      <key>ldot</key>
+      <string>base</string>
       <key>leftArrow</key>
       <string>base</string>
       <key>leftBlackSmallTriangle</key>
@@ -1675,6 +1683,10 @@
       <key>zero.slash.tf</key>
       <string>base</string>
       <key>zero.tf</key>
+      <string>base</string>
+      <key>zeroinferior</key>
+      <string>base</string>
+      <key>zerosuperior</key>
       <string>base</string>
     </dict>
   </dict>

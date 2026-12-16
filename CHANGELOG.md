@@ -1,8 +1,18 @@
 # Changelog
 
-## 0.004 (candidata, em `fonts/candidata/0.004`, privada, não publicada)
+## 0.004 (referência desde 2026-12-16; uso institucional privado, não publicada)
 
-Último passe de maturidade sobre a 0.003. A referência (`fonts/variable`) continua sendo a 0.003, idêntica. Relatório: `documentation/investigacao-0.004.md`.
+Aprovada artisticamente pelo Marcel em 2026-12-16, com o nome **Arede Sans** definitivo e a investigação artística encerrada. `fonts/variable` e `sources/` passam a ser a 0.004 (build padrão); a 0.003 fica em `fonts/historico/0.003` (reproduzível com `ARDE_EXP=c0003`) e a 0.002 em `fonts/historico/0.002`, ambas verificadas bit a bit na CI. Relatório: `documentation/investigacao-0.004.md`.
+
+Integração para uso institucional privado, sem mudança de desenho:
+
+- `fonts/variable` com hinting; as mesmas variáveis sem hinting em `fonts/sem-hinting`.
+- `fonts/estaticas`: 18 instâncias TTF (9 pesos, romano e itálico), com hinting, geradas por `scripts/distribuicao.py` com nomes RIBBI e família tipográfica; conferidas contra a variável (avanços e recursos OpenType) e no Fontbakery (perfil universal, sem falhas).
+- `fonts/web`: WOFF2 das variáveis e `arede-sans.css`.
+- `scripts/build.sh` passa a gerar tudo; a CI reconstrói e exige igualdade com os arquivos versionados.
+- Guia de uso (`documentation/uso-institucional.md`) e condições de licenciamento para decisão (`documentation/licenciamento.md`). Nenhuma licença adicionada; nada publicado.
+
+Conteúdo da 0.004, como aprovado (antes candidata):
 
 - Pesos fortes: mestre 700 a partir do desenho 800 da R13, mestre 900 extrapolado (900 + 0,6 × (900 − 700)) com salvaguarda de contraformas, pontas retas mais quadradas. Haste do l no Black: 112 → 128; passos iguais de 400 a 900. Leves e centrais inalterados.
 - Correções: laços e espinhos dos contornos traçados (furos e fendas nos pesos fortes de t, f, z, Z, M, W, 4, s, a, ç, §); alinhamento vertical de ħ đ ð ß ẞ æ œ ł Ð Þ π ∂ ∑ Ω, moedas, # % ¶ ! ? (desciam até 46 unidades abaixo da linha de base no Black); barras de ħ đ ₫ ð e do f itálico sem furo; margens do 1 proporcional.
@@ -11,9 +21,9 @@
 - Auditorias: `scripts/auditar_furos.py`, `scripts/auditar_contornos.py`; simulação de hinting `scripts/hinting.py`.
 - Provas em `provas/0.004/` com a logomarca original aprovada e a comunicação aprovada.
 - 12 testes passam; Fontbakery 0 FAIL, 0 ERROR, 12 avisos (eram 13). A CI reproduz a candidata (com e sem hinting).
-- Versão 0.004 na candidata.
+- Versão 0.004 (`head.fontRevision`, nameID 5).
 
-## 0.003 (investigação óptica; referência de desenvolvimento desde 2026-12-16, privada, não publicada)
+## 0.003 (investigação óptica; referência de desenvolvimento até a 0.004, privada, não publicada)
 
 Adotada pelo Marcel em 2026-12-16 como referência de desenvolvimento: `fonts/variable` e `sources/` passam a ser a 0.003 (build padrão). A 0.002 fica em `fonts/historico/0.002/`, na tag `v0.002` e reproduzível bit a bit com `ARDE_EXP=v0002` (verificado na CI). Relatório: `documentation/investigacao-0.003.md`.
 

@@ -1,24 +1,24 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="macroncomb" format="2">
   <unicode hex="0304"/>
-  <anchor x="0.0" y="22.347563712732256" name="_top"/>
-  <anchor x="0.0" y="104.7866788118372" name="top"/>
+  <anchor x="0.0" y="21.9005" name="_top"/>
+  <anchor x="0.0" y="104.13407555303631" name="top"/>
   <outline>
     <contour>
-      <point x="-135.0" y="22.347563712732256" type="curve" smooth="yes"/>
-      <point x="135.0" y="22.347563712732256" type="line" smooth="yes"/>
-      <point x="153.01516708864892" y="22.347563712732256"/>
-      <point x="167.13812419151182" y="37.26278779928035"/>
-      <point x="167.13812419151182" y="55.0" type="curve" smooth="yes"/>
-      <point x="167.13812419151182" y="72.73721220071965"/>
-      <point x="153.01516708864892" y="87.65243628726773"/>
-      <point x="135.0" y="87.65243628726773" type="curve" smooth="yes"/>
-      <point x="-135.0" y="87.65243628726773" type="line" smooth="yes"/>
-      <point x="-153.01516708864892" y="87.65243628726773"/>
-      <point x="-167.13812419151182" y="72.73721220071965"/>
-      <point x="-167.13812419151182" y="55.00000000000001" type="curve" smooth="yes"/>
-      <point x="-167.13812419151182" y="37.26278779928037"/>
-      <point x="-153.01516708864892" y="22.34756371273226"/>
+      <point x="-135.0" y="21.9005" type="curve" smooth="yes"/>
+      <point x="135.0" y="21.9005" type="line" smooth="yes"/>
+      <point x="153.28034907702434" y="21.9005"/>
+      <point x="168.0995" y="36.71965092297565"/>
+      <point x="168.0995" y="55.0" type="curve" smooth="yes"/>
+      <point x="168.0995" y="73.28034907702434"/>
+      <point x="153.28034907702434" y="88.0995"/>
+      <point x="135.0" y="88.0995" type="curve" smooth="yes"/>
+      <point x="-135.0" y="88.0995" type="line" smooth="yes"/>
+      <point x="-153.28034907702434" y="88.0995"/>
+      <point x="-168.0995" y="73.28034907702435"/>
+      <point x="-168.0995" y="55.00000000000001" type="curve" smooth="yes"/>
+      <point x="-168.0995" y="36.71965092297566"/>
+      <point x="-153.28034907702434" y="21.900500000000005"/>
     </contour>
   </outline>
 </glyph>

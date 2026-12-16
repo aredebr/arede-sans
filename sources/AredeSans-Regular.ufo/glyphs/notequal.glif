@@ -4,7 +4,7 @@
   <unicode hex="2260"/>
   <outline>
     <contour>
-      <point x="99.33" y="409.795" type="curve" smooth="yes"/>
+      <point x="99.32999999999998" y="409.795" type="curve" smooth="yes"/>
       <point x="529.33" y="409.795" type="line" smooth="yes"/>
       <point x="545.980668700948" y="409.795"/>
       <point x="558.6600000000001" y="423.8222163992569"/>
@@ -12,7 +12,7 @@
       <point x="558.6600000000001" y="456.1777836007431"/>
       <point x="545.980668700948" y="470.205"/>
       <point x="529.33" y="470.205" type="curve" smooth="yes"/>
-      <point x="99.33" y="470.205" type="line" smooth="yes"/>
+      <point x="99.32999999999998" y="470.205" type="line" smooth="yes"/>
       <point x="82.67933129905202" y="470.205"/>
       <point x="70.0" y="456.1777836007431"/>
       <point x="70.0" y="440.0" type="curve" smooth="yes"/>
@@ -20,7 +20,7 @@
       <point x="82.67933129905202" y="409.795"/>
     </contour>
     <contour>
-      <point x="99.33" y="189.79500000000002" type="curve" smooth="yes"/>
+      <point x="99.32999999999998" y="189.79500000000002" type="curve" smooth="yes"/>
       <point x="529.33" y="189.79500000000002" type="line" smooth="yes"/>
       <point x="545.980668700948" y="189.79500000000002"/>
       <point x="558.6600000000001" y="203.82221639925694"/>
@@ -28,7 +28,7 @@
       <point x="558.6600000000001" y="236.17778360074306"/>
       <point x="545.980668700948" y="250.20499999999998"/>
       <point x="529.33" y="250.20499999999998" type="curve" smooth="yes"/>
-      <point x="99.33" y="250.20499999999998" type="line" smooth="yes"/>
+      <point x="99.32999999999998" y="250.20499999999998" type="line" smooth="yes"/>
       <point x="82.67933129905202" y="250.20499999999998"/>
       <point x="70.0" y="236.17778360074306"/>
       <point x="70.0" y="220.0" type="curve" smooth="yes"/>

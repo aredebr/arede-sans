@@ -4,7 +4,7 @@
   <unicode hex="1ED5"/>
   <outline>
     <component base="o"/>
-    <component base="circumflexcomb" xOffset="312.26992580963395" yOffset="591.1100000000005"/>
-    <component base="hookabovecomb" xOffset="298.59643994078345" yOffset="814.8289999999989"/>
+    <component base="circumflexcomb" xOffset="310.0589752735448" yOffset="591.1100000000002"/>
+    <component base="hookabovecomb" xOffset="296.37989403746053" yOffset="814.828999999999"/>
   </outline>
 </glyph>

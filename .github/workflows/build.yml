@@ -20,41 +20,45 @@ jobs:
           cache: pip
       - name: Install build tools
         run: pip install -r requirements.txt
-      - name: Build fonts
+      - name: Keep the committed fonts for comparison
+        run: mkdir -p build/committed && cp -r fonts build/committed/
+      - name: Build fonts (0.004, reference; hinting, static instances, WOFF2)
         run: ./scripts/build.sh
       - name: Check fonts (shaping tests and Fontbakery, Google Fonts profile)
         run: ./scripts/qa.sh
-      - name: Reproduce 0.002 (archived, must stay bit-identical)
+      - name: Rebuilt fonts must equal the committed ones
         run: |
+          python - <<'PY'
+          from pathlib import Path
+          from fontTools.ttLib import TTFont
+          n = 0
+          for pasta in ("variable", "sem-hinting", "estaticas", "web"):
+              for novo in sorted(Path("fonts", pasta).glob("*.*")):
+                  if novo.suffix not in (".ttf", ".woff2"):
+                      continue
+                  antigo = Path("build/committed/fonts", pasta, novo.name)
+                  a, b = TTFont(antigo), TTFont(novo)
+                  assert set(a.keys()) == set(b.keys()), (novo, "tabelas")
+                  for t in a.keys():
+                      if t in ("head", "GlyphOrder"):
+                          continue
+                      assert a.getTableData(t) == b.getTableData(t), (str(novo), t)
+                  n += 1
+          print(n, "fonts rebuilt identical to the committed ones")
+          PY
+      - name: Reproduce 0.003 and 0.002 (archived, must stay bit-identical)
+        run: |
+          ./scripts/exp.sh c0003 c0003
           ./scripts/exp.sh v0002 v0002
           python - <<'PY'
           from fontTools.ttLib import TTFont
-          for f in ("AredeSans[wght].ttf", "AredeSans-Italic[wght].ttf"):
-              a, b = TTFont("fonts/historico/0.002/" + f), TTFont("build/exp/v0002/fonts/variable/" + f)
-              for t in ("glyf", "gvar", "hmtx", "GPOS", "GSUB", "GDEF", "OS/2", "cmap"):
-                  assert a.getTableData(t) == b.getTableData(t), (f, t)
-          print("0.002 reproduced bit-identical")
+          for ver, exp in (("0.003", "c0003"), ("0.002", "v0002")):
+              for f in ("AredeSans[wght].ttf", "AredeSans-Italic[wght].ttf"):
+                  a, b = TTFont(f"fonts/historico/{ver}/" + f), TTFont(f"build/exp/{exp}/fonts/variable/" + f)
+                  for t in ("glyf", "gvar", "hmtx", "GPOS", "GSUB", "GDEF", "OS/2", "cmap"):
+                      assert a.getTableData(t) == b.getTableData(t), (ver, f, t)
+              print(ver, "reproduced bit-identical")
           PY
-      - name: Reproduce candidate 0.004 (unhinted and hinted, must match the committed files)
-        run: |
-          python scripts/gen_stage1.py --todos
-          ./scripts/exp.sh c0004 c0004
-          mkdir -p build/hint-ci
-          for f in "AredeSans[wght].ttf" "AredeSans-Italic[wght].ttf"; do
-            python scripts/autohint.py "build/exp/c0004/fonts/variable/$f" "build/hint-ci/$f"
-          done
-          python - <<'PY'
-          from fontTools.ttLib import TTFont
-          for f in ("AredeSans[wght].ttf", "AredeSans-Italic[wght].ttf"):
-              a, b = TTFont("fonts/candidata/0.004/sem-hinting/" + f), TTFont("build/exp/c0004/fonts/variable/" + f)
-              for t in ("glyf", "gvar", "hmtx", "GPOS", "GSUB", "GDEF", "OS/2", "cmap"):
-                  assert a.getTableData(t) == b.getTableData(t), (f, t)
-              a, b = TTFont("fonts/candidata/0.004/" + f), TTFont("build/hint-ci/" + f)
-              for t in ("glyf", "fpgm", "prep", "cvt ", "gasp"):
-                  assert a.getTableData(t) == b.getTableData(t), (f, t)
-          print("candidate 0.004 reproduced (unhinted and hinted)")
-          PY
-          ./scripts/qa.sh fonts/candidata/0.004
       - name: Upload fonts and report
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1

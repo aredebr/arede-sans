@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Provas compiladas da candidata 0.004 (Chrome headless, fontes embutidas).
 
-Parte A, o que mudou em relação à 0.003 (fonts/variable, a referência):
+Parte A, o que mudou em relação à 0.003 (fonts/historico/0.003):
   A1 escala de pesos · A2 correções de glifos · A3 numerais, moedas, pontuação e sinais de trabalho
 Parte B, a candidata em aplicações reais (scripts/aplicacoes_0004.py: só a logomarca original e a
 comunicação aprovada): sozinha em retina, contra a 0.003 no mesmo corpo e contra Source Sans 3, Manrope e
@@ -31,8 +31,8 @@ def arede(key, label, d):
     return Face(key, label, d / "AredeSans[wght].ttf", d / "AredeSans-Italic[wght].ttf")
 
 
-A3 = arede("a3", "Arede Sans 0.003 (referência)", ROOT / "fonts/variable")
-A4 = arede("a4", "Arede Sans 0.004 (candidata)", ROOT / "fonts/candidata/0.004")
+A3 = arede("a3", "Arede Sans 0.003 (anterior)", ROOT / "fonts/historico/0.003")
+A4 = arede("a4", "Arede Sans 0.004", ROOT / "fonts/variable")
 SS3 = Face("ss3", "Source Sans 3", REFS / "SourceSans3[wght].ttf", REFS / "SourceSans3-Italic[wght].ttf", wght_range=(200, 900))
 MR = Face("mr", "Manrope", REFS / "Manrope[wght].ttf", None, wght_range=(200, 800))
 SS4 = Face("ss4", "Source Serif 4", REFS / "sourceserif4/SourceSerif4-VariableFont_opsz,wght.ttf",

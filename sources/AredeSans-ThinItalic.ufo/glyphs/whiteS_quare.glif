@@ -4,18 +4,18 @@
   <unicode hex="25A1"/>
   <outline>
     <contour>
-      <point x="171.08794400776446" y="601.094" type="line"/>
-      <point x="691.0879440077645" y="601.094" type="line"/>
-      <point x="691.0879440077645" y="610.0" type="line"/>
-      <point x="682.1819440077645" y="610.0" type="line"/>
-      <point x="682.1819440077645" y="90.0" type="line"/>
-      <point x="691.0879440077645" y="90.0" type="line"/>
-      <point x="691.0879440077645" y="98.906" type="line"/>
-      <point x="171.08794400776446" y="98.906" type="line"/>
-      <point x="171.08794400776446" y="90.0" type="line"/>
-      <point x="179.99394400776447" y="90.0" type="line"/>
-      <point x="179.99394400776447" y="610.0" type="line"/>
-      <point x="171.08794400776446" y="610.0" type="line"/>
+      <point x="180.01394400776445" y="601.094" type="line"/>
+      <point x="682.1819440077645" y="601.094" type="line"/>
+      <point x="682.1919440077645" y="601.094" type="line"/>
+      <point x="682.2019440077645" y="601.094" type="line"/>
+      <point x="682.1819440077645" y="98.906" type="line"/>
+      <point x="682.1919440077645" y="98.906" type="line"/>
+      <point x="682.2019440077645" y="98.906" type="line"/>
+      <point x="179.99394400776447" y="98.906" type="line"/>
+      <point x="180.00394400776446" y="98.906" type="line"/>
+      <point x="180.01394400776445" y="98.906" type="line"/>
+      <point x="179.99394400776447" y="601.094" type="line"/>
+      <point x="180.00394400776446" y="601.094" type="line"/>
     </contour>
     <contour>
       <point x="171.08794400776446" y="618.906" type="line" smooth="yes"/>

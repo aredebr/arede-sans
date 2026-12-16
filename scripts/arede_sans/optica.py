@@ -1,7 +1,7 @@
 """Operadores ópticos paramétricos da Arede Sans.
 
-Sem ARDE_EXP o build usa a referência de desenvolvimento (REFERENCIA, hoje a 0.003). Com ARDE_EXP=v0002 nenhum
-operador age e a 0.002 sai idêntica bit a bit.
+Sem ARDE_EXP o build usa a referência (REFERENCIA, hoje a 0.004, aprovada pelo Marcel em 2026-12-16). Com
+ARDE_EXP=c0003 sai a 0.003 e com ARDE_EXP=v0002 nenhum operador age e a 0.002 sai idêntica bit a bit.
 
 Parâmetros (dicionário; experimentos nomeados em EXPERIMENTS, combináveis com '+' em ARDE_EXP,
 ou JSON livre em ARDE_EXP_JSON, que tem precedência):
@@ -29,9 +29,9 @@ from .geom import flatten_prims, signed_area
 XH0 = 500.0
 T_STROKE = dict(zip(range(100, 1000, 100), [25, 35, 45, 57, 69, 81.4, 95, 108, 121]))
 
-# Referência de desenvolvimento (build padrão, sem ARDE_EXP): a 0.003, adotada pelo Marcel em 2026-12-16.
-# ARDE_EXP=v0002 reproduz a 0.002 bit a bit (nenhum operador ativo).
-REFERENCIA = "c0003"
+# Referência (build padrão, sem ARDE_EXP): a 0.004, aprovada pelo Marcel em 2026-12-16.
+# ARDE_EXP=c0003 reproduz a 0.003; ARDE_EXP=v0002 reproduz a 0.002 bit a bit (nenhum operador ativo).
+REFERENCIA = "c0004"
 
 EXPERIMENTS = {
     "v0002": {},
