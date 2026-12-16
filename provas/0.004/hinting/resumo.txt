@@ -1,0 +1,17 @@
+modo                         100      300      400      500      600      700      800      900    (cinza médio nas bordas; menor = mais nítido)
+sem hinting / sem           0.50     0.44     0.39     0.33     0.28     0.28     0.28     0.28
+sem hinting / auto          0.78     0.44     0.22     0.06     0.00     0.00     0.00     0.00
+ttfautohint / tt            0.44     0.33     0.17     0.11     0.00     0.00     0.00     0.00
+sem hinting / tt            0.50     0.44     0.44     0.33     0.28     0.28     0.28     0.28
+
+altura-x em px (peso 400): 10: 11: 12: 13: 14: 16: 18: 20: 24:
+sem hinting / sem      3.64 4.29 4.78 5.33 6.32 7.54 9.02 10.23 12.57
+sem hinting / auto     4.46 4.33 5.39 5.33 6.83 7.89 9.21 10.35 12.64
+ttfautohint / tt       4.00 3.94 4.74 4.91 6.23 7.23 8.58 9.75 12.13
+sem hinting / tt       3.33 3.92 4.23 4.91 5.81 6.94 8.40 9.61 12.07
+
+tinta cresce com o peso? (12 e 16 px)
+sem hinting / sem      sim
+sem hinting / auto     sim
+ttfautohint / tt       sim
+sem hinting / tt       sim

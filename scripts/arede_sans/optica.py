@@ -50,6 +50,29 @@ EXPERIMENTS = {
     "enc": dict(enc=dict(rel=0.3, m=0.06, h=1.0)),
     # candidata 0.003: o que mostrou mérito, combinado
     "c0003": dict(xh=540, wx=0.5, dens=7.0, ov=6.0, enc=dict(m=0.06, h=1.0), version=3),
+    # 0.004: pesos fortes (experimentos sobre a 0.003)
+    "p_haste": dict(pesados=dict(T={700: 106, 900: 144})),
+    "p_largura": dict(pesados=dict(T={700: 106, 900: 144}, wx={700: 0.02, 900: 0.04})),
+    "p_terminal": dict(pesados=dict(cap=2.8)),
+    "p_abertura": dict(pesados=dict(ap=0.22)),
+    "p_r800": dict(pesados=dict(fonte={700: 800})),
+    "p_r800x": dict(pesados=dict(fonte={700: 800, 900: ["ext", 900, 700, 0.6]})),
+    "p_b1": dict(pesados=dict(fonte={700: 800, 900: ["ext", 900, 700, 0.6]}, cap=2.6, ap=0.2)),
+    "p_b2": dict(pesados=dict(fonte={700: 800, 900: ["ext", 900, 700, 0.6]}, wx={900: 0.025}, cap=2.6, ap=0.2)),
+    "p_b3": dict(pesados=dict(fonte={700: 800, 900: ["ext", 900, 700, 0.6]}, cap=2.6)),
+    "laco": dict(laco=1),
+    "alinha": dict(alinha=1),
+    "barras": dict(barras=1),
+    "extras": dict(extras=1),
+    "matematica": dict(matematica=1),
+    "numerais": dict(numerais=1),
+    # candidata 0.004: a 0.003 + pesos fortes (700 <- R13 800, 900 extrapolado, pontas retas mais quadradas)
+    # + correções (laços e espinhos, alinhamento vertical, barras do ħ/đ/₫/ð e do f itálico, ŀ Ŀ ⁰ ₀,
+    # largura única dos sinais matemáticos, margens do 1 proporcional)
+    "c0004": dict(xh=540, wx=0.5, dens=7.0, ov=6.0, enc=dict(m=0.06, h=1.0),
+                  pesados=dict(fonte={700: 800, 900: ["ext", 900, 700, 0.6]}, cap=2.6),
+                  laco=1, alinha=1, barras=1, extras=1, matematica=1, numerais=1, fillers_eixo=1, version=4),
+    "p_todos": dict(pesados=dict(T={700: 106, 900: 144}, wx={700: 0.02, 900: 0.04}, cap=2.8, ap=0.22)),
     "ct6": dict(ct=0.06), "ct10": dict(ct=0.10),
     # E3 densidade
     "dens4": dict(dens=4.0), "dens7": dict(dens=7.0),
@@ -509,8 +532,177 @@ def mark_map(t, info):
 
 
 # ---------------------------------------------------------------- densidade
+def T_master(w):
+    """Traço do mestre w: o da R13 ou, nos pesos fortes remapeados, o do desenho que o substitui."""
+    src = ((P.get("pesados") or {}).get("fonte") or {}).get(w)
+    if src is None:
+        return T_STROKE[w]
+    if isinstance(src, (int, float)):
+        return T_STROKE[int(src)]
+    _, b, r_, k = src
+    return T_STROKE[b] + k * (T_STROKE[b] - T_STROKE[r_])
+
+
+def peso_fonte(w):
+    """Peso da R13 mais próximo do desenho do mestre w (para o que vem de raster, como o anel do №)."""
+    src = ((P.get("pesados") or {}).get("fonte") or {}).get(w)
+    if src is None:
+        return w
+    return int(src) if isinstance(src, (int, float)) else src[1]
+
+
+def remap(style, fname, E, masters):
+    """Pesos fortes: o mestre w pode vir de outro peso da R13 (ex.: 700 <- 800) ou de uma extrapolação
+    linear entre dois pesos (900 + k (900 - 700)), sempre ponto a ponto (estrutura idêntica entre pesos)."""
+    src = (P.get("pesados") or {}).get("fonte")
+    if not src or not any(w in src for w in masters):
+        return E
+    import pickle
+    from pathlib import Path
+    g9 = Path(__file__).resolve().parent.parent.parent / "build/gen9" / style / fname
+    if not g9.exists():
+        raise SystemExit(f"faltam os 9 pesos da R13 ({g9}); rode: python scripts/gen_stage1.py --todos")
+    E9 = pickle.loads(g9.read_bytes())
+    ALL = list(range(100, 1000, 100))
+    out = []
+    for el, el9 in zip(E, E9):
+        if el is None or el9 is None:
+            out.append(el)
+            continue
+        new = list(el)
+        for mi, w in enumerate(masters):
+            s = src.get(w)
+            if s is None:
+                continue
+            if isinstance(s, (int, float)):
+                new[mi] = el9[ALL.index(int(s))]
+            else:
+                _, b, r_, k = s
+                A, B = el9[ALL.index(b)], el9[ALL.index(r_)]
+                new[mi] = _extrapola(A, B, k, T_STROKE[b], f"{style}/{fname}@{w}")
+        out.append(new)
+    return out
+
+
+EXTRAP_LOG = []
+ALINHA_LOG = []
+LINHAS_BASE = (-190.0, 0.0)
+LINHAS_TOPO = (500.0, 700.0)
+ALINHA_CATS = {"Lu", "Ll", "Lt", "Lo", "Nd", "Sc", "Po"}
+
+
+def alinha(style, tag, per, masters, t, cat=None):
+    """Alinhamento vertical dos glifos que a R13 desenhou com o traço centrado nas linhas.
+
+    Na R13, letras como ħ, đ, ð, ß, æ, ł, Ø, Þ, π e boa parte dos sinais (#, %, &, @, §, moedas, ?, !)
+    crescem para fora das linhas de alinhamento conforme o peso: no Thin ficam alguns pontos para dentro
+    e no Black passam 30 a 45 unidades abaixo da linha de base e acima da altura das maiúsculas.
+    Aqui a borda de baixo e a de cima ficam, em todos os pesos, onde estão na Regular (ou na linha, se a
+    Regular passa a até 8 unidades dela), como nas outras letras da R13; a faixa de cada
+    borda (1,2 traço) se desloca inteira, de modo que a espessura dos traços horizontais não muda, e o
+    meio acompanha com uma transição suave. No itálico o deslocamento segue a inclinação.
+    """
+    def bbox(mi):
+        ys = [float(q[1]) for c in per[mi] for pr in c for q in pr[1:]]
+        return (min(ys), max(ys)) if ys else None
+
+    b0, b1 = bbox(0), bbox(len(masters) - 1)
+    m4 = masters.index(400) if 400 in masters else len(masters) // 2
+    b4 = bbox(m4)
+    if b0 is None or b1 is None or b4 is None:
+        return per
+    alvo_b = alvo_t = None
+    db, dt = b1[0] - b0[0], b1[1] - b0[1]
+    # a borda fica onde está na Regular (o desenho aprovado); se a Regular passa a até 8 unidades da
+    # linha, vai para a linha
+    if db < -15:
+        for L in LINHAS_BASE:
+            if L - 30 <= b4[0] <= L + 16:
+                alvo_b = L if abs(b4[0] - L) <= 8 else b4[0]
+    if dt > 15:
+        for L in LINHAS_TOPO:
+            if L - 16 <= b4[1] <= L + 30:
+                alvo_t = L if abs(b4[1] - L) <= 8 else b4[1]
+    # só uma borda alinhável: vale apenas se a outra não cresce (senão o glifo seria achatado)
+    if alvo_b is None and alvo_t is not None and db < -8:
+        alvo_t = None
+    if alvo_t is None and alvo_b is not None and dt > 8:
+        alvo_b = None
+    if cat == "Sm" and (alvo_b is None or alvo_t is None):
+        return per
+    if alvo_b is None and alvo_t is None:
+        return per
+    out = list(per)
+    for mi, w in enumerate(masters):
+        yb, yt = bbox(mi)
+        T = T_master(w)
+        sb = (alvo_b - yb) if alvo_b is not None else 0.0
+        st = (alvo_t - yt) if alvo_t is not None else 0.0
+        lo, hi = yb + 1.2 * T, yt - 1.2 * T
+        if hi <= lo:
+            lo = hi = (yb + yt) / 2
+
+        def sh(y, sb=sb, st=st, lo=lo, hi=hi):
+            if y <= lo:
+                return sb
+            if y >= hi:
+                return st
+            u = (y - lo) / (hi - lo)
+            u = u * u * (3 - 2 * u)
+            return sb + (st - sb) * u
+
+        def mv(q):
+            q = np.asarray(q, float)
+            d = sh(float(q[1]))
+            return np.array([q[0] + t * d, q[1] + d])
+
+        out[mi] = [[(pr[0],) + tuple(mv(q) for q in pr[1:]) for pr in c] for c in per[mi]]
+        if mi == len(masters) - 1:
+            ALINHA_LOG.append(f"{style}/{tag} base->{alvo_b} topo->{alvo_t} ({sb:+.0f},{st:+.0f} no {w})")
+    return out
+
+
+def _extrapola(A, B, k, T, tag=""):
+    """A + k (A - B), com uma salvaguarda: nenhuma contraforma pode se inverter nem encolher demais
+    (para menos de 80% nos sinais pequenos, de 50% nos demais), senão o grau, os triângulos vazados e os
+    enchimentos de canto fechariam. Se isso acontece, o glifo usa um k menor (até 0, o próprio peso da R13)."""
+    def ext(kk):
+        return [[(pa[0],) + tuple(np.asarray(qa, float) + kk * (np.asarray(qa, float) - np.asarray(qb, float))
+                                  for qa, qb in zip(pa[1:], pb[1:])) for pa, pb in zip(ca, cb)]
+                for ca, cb in zip(A, B)]
+
+    def area(c):
+        return signed_area(flatten_prims(c, 8)) if c else 0.0
+
+    a0 = [area(c) for c in A]
+    big = max([abs(a) for a in a0] or [0.0])
+    lim = 0.8 if big < 100000 else 0.5      # sinais pequenos (grau, triângulos) toleram menos
+    for kk in (k, k * 0.75, k * 0.5, k * 0.25, 0.0):
+        cs = ext(kk)
+        ok = True
+        for c, a in zip(cs, a0):
+            a1 = area(c)
+            if a == 0:
+                continue
+            if a1 * a <= 0:
+                ok = False
+            elif abs(a) < big * 0.6 and abs(a1) < lim * abs(a) and abs(a) > 0.3 * T * T:
+                ok = False
+        if ok:
+            if kk != k:
+                EXTRAP_LOG.append(f"{tag} k={kk:.2f}")
+            return cs
+    return ext(0.0)
+
+
 def density_delta(w):
-    """Acréscimo de haste no mestre w: dens em 400, zero em 100 e 900, curva suave entre eles."""
+    """Acréscimo de haste no mestre w: dens em 400, zero em 100 e 900, curva suave entre eles. Nos pesos
+    fortes (P["pesados"]["T"]) a haste alvo do mestre substitui a curva."""
+    tg = (P.get("pesados") or {}).get("T", {})
+    if w in ((P.get("pesados") or {}).get("fonte") or {}):
+        return 0.0                                   # o desenho remapeado já tem o traço do peso
+    if w in tg:
+        return float(tg[w]) - T_STROKE[w]
     d = float(P.get("dens", 0.0))
     if not d:
         return 0.0
@@ -531,6 +723,12 @@ def apply(style, rec, masters, slant, name_to_cp, log, extra=None):
     t = slant
     asc = 700.0 if style == "redonda" else 678.0
     from . import superelipse, encontros
+    if P.get("alinha"):
+        for name, r in rec.items():
+            ch_ = char_of(r, name_to_cp)
+            cat_ = unicodedata.category(ch_) if ch_ else None
+            if r["kind"] == "flat" and cat_ in ALINHA_CATS | {"Sm"}:
+                r["contours"] = alinha(style, name, r["contours"], masters, t, cat_)
     encontros.prepare(rec, masters, style, t)
     enc = P.get("enc") or {}
     for name, r in rec.items():
@@ -541,7 +739,7 @@ def apply(style, rec, masters, slant, name_to_cp, log, extra=None):
         new = []
         r.setdefault("optica", {})
         for mi, w in enumerate(masters):
-            T = T_STROKE[w]
+            T = T_master(w)
             cs = r["contours"][mi]
             sx_l, k_l = 1.0, 1.0
             kinds, jac = None, None
@@ -550,7 +748,7 @@ def apply(style, rec, masters, slant, name_to_cp, log, extra=None):
                     # o mesmo método (encurtar a haste ou reduzir o gancho) em todos os mestres
                     # pingos e sinais soltos: decididos no mestre mais leve (o mesmo contorno em todos os pesos)
                     kinds0 = [("dot" if cbbox(c)[1] >= XH0 + 30 else "body") for c in r["contours"][0]]
-                    infos = [xh_glyph(r["contours"][j], T_STROKE[ww], t, asc, -190.0, [], name, {"kinds": kinds0})[3]
+                    infos = [xh_glyph(r["contours"][j], T_master(ww), t, asc, -190.0, [], name, {"kinds": kinds0})[3]
                              for j, ww in enumerate(masters)]
                     # ascendente curta (t) ou cheia: decidido no mestre 400
                     c4 = r["contours"][masters.index(400) if 400 in masters else 0]
@@ -596,6 +794,21 @@ def apply(style, rec, masters, slant, name_to_cp, log, extra=None):
                 if xmap is not None:
                     xmaps = r["optica"].setdefault("xmaps", [None] * len(masters))
                     xmaps[mi] = xmap
+            # pesos fortes: a linha média alarga (contraformas mais abertas), o traço é compensado
+            pes = P.get("pesados") or {}
+            fw = 1.0 + float(pes.get("wx", {}).get(w, 0.0)) if r["kind"] == "flat" else 1.0
+            if fw != 1.0:
+                def Fx(A, fw=fw):
+                    B = A.copy()
+                    xd = B[:, 0] - t * B[:, 1]
+                    B[:, 0] = xd * fw + t * B[:, 1]
+                    return B
+                cs = map_contours(cs, Fx)
+                Jw = np.array([[fw, t * (1.0 - fw)], [0.0, 1.0]])
+                jac = [[Jw.copy() for _ in c] for c in cs] if jac is None else [[Jw @ J for J in row] for row in jac]
+                xmaps = r["optica"].setdefault("xmaps", [None] * len(masters))
+                prev = xmaps[mi]
+                xmaps[mi] = (lambda x, y, prev=prev, fw=fw: ((prev(x, y) if prev else x) - t * y) * fw + t * y)
             # um só offset: compensação da escala + contraste + densidade
             ct = float(P.get("ct", 0.0)) * max(0.0, (w - 100) / 800.0) ** P.get("ct_exp", 1.0)
             dd = density_delta(w)
@@ -651,10 +864,154 @@ def apply(style, rec, masters, slant, name_to_cp, log, extra=None):
                 body = offset(body, dfun_dot, skip=set(range(len(cs))) - dots)
                 # enchimentos (cantos internos) seguem o deslocamento do ponto mais próximo do resto
                 if fill:
-                    body = _follow_fillers(cs, body, fill)
+                    body = (_follow_fillers_eixo if P.get("fillers_eixo") else _follow_fillers)(cs, body, fill)
                 cs = body
+            if pes and r["kind"] == "flat" and (pes.get("cap") or pes.get("ap")):
+                from . import pesados
+                cs = pesados.apply(cs, T + dd, w, t, ch, pes)
+            if P.get("laco") and r["kind"] == "flat":
+                from . import desembaraco
+                cs = desembaraco.apply(cs, T + dd, f"{style}/{name}@{w}")
             new.append([_close(c) for c in cs])
         r["contours"] = new
+    if P.get("barras"):
+        barras(style, rec, masters, t)
+        if style == "italico":
+            barra_f_italica(rec, masters, t)
+    if os.environ.get("ARDE_LOG_LACOS"):
+        from . import desembaraco
+        with open(os.environ["ARDE_LOG_LACOS"], "a") as fh:
+            fh.write("\n".join(desembaraco.LOG + EXTRAP_LOG + ALINHA_LOG + BARRAS_LOG) + "\n")
+        desembaraco.LOG.clear()
+        EXTRAP_LOG.clear()
+        ALINHA_LOG.clear()
+        BARRAS_LOG.clear()
+
+
+# barra -> glifo cuja parte de cima a barra não pode encostar (arco do n, bojo do o)
+BARRAS = {"hbar": "n", "dcroat": "o", "dong": "o", "eth": "o"}
+BARRAS_LOG = []
+
+
+def barras(style, rec, masters, t):
+    """Barras do ħ, đ, ₫ e ð: nos pesos fortes a barra encostava no arco (ou no bojo) e deixava um
+    furinho entre os dois, que vira mancha. A barra sobe até ficar a 0,35 traço do arco e, se não couber
+    abaixo do topo da haste, afina (até 62% da espessura); as pontas redondas acompanham. Nos pesos em que
+    já há folga, nada muda."""
+    for name, refn in BARRAS.items():
+        r, ref = rec.get(name), rec.get(refn)
+        if r is None or ref is None:
+            continue
+        for mi, w in enumerate(masters):
+            if w <= 400:
+                continue                     # leves e centrais: como estão
+            cs = r["contours"][mi]
+            Te = T_master(w) + density_delta(w)
+
+            def dsl(c):
+                return np.array([[float(q[0]) - t * float(q[1]), float(q[1])] for pr in c for q in pr[1:]])
+
+            cand = []
+            for ci, c in enumerate(cs):
+                A = dsl(c)
+                h = A[:, 1].max() - A[:, 1].min()
+                if len(c) <= 10 and A[:, 1].min() > 300 and h < 2.2 * Te:
+                    cand.append((A[:, 1].mean(), ci))
+            if not cand:
+                continue
+            ci = max(cand)[1]
+            bar = dsl(cs[ci])
+            outros = np.vstack([dsl(c) for k, c in enumerate(cs) if k != ci])
+            ya = max(float(np.max(dsl(c)[:, 1])) for c in ref["contours"][mi])
+            yb, yt = float(bar[:, 1].min()), float(bar[:, 1].max())
+            tb = yt - yb
+            clr = 0.35 * Te
+            if yb >= ya + clr:
+                continue
+            lim = float(outros[:, 1].max()) - 0.3 * Te
+            nb = ya + clr
+            tb2 = max(min(tb, lim - nb), 0.62 * tb)
+            nb = min(nb, lim - tb2)
+            if nb <= yb:
+                continue
+            s = tb2 / tb
+            xl, xr = float(bar[:, 0].min()) + tb / 2, float(bar[:, 0].max()) - tb / 2
+
+            def mv(q, nb=nb, yb=yb, s=s, xl=xl, xr=xr):
+                x, y = float(q[0]) - t * float(q[1]), float(q[1])
+                y2 = nb + (y - yb) * s
+                if x < xl:
+                    x = xl - (xl - x) * s
+                elif x > xr:
+                    x = xr + (x - xr) * s
+                return np.array([x + t * y2, y2])
+
+            cs = list(cs)
+            cs[ci] = [(pr[0],) + tuple(mv(q) for q in pr[1:]) for pr in cs[ci]]
+            r["contours"][mi] = cs
+            BARRAS_LOG.append(f"{style}/{name}@{w} barra {yb:.0f}-{yt:.0f} -> {nb:.0f}-{nb + tb2:.0f} (arco {ya:.0f})")
+
+
+
+def barra_f_italica(rec, masters, t):
+    """f itálico nos pesos fortes: a ponta do gancho descia até encostar no fim da barra e fechava um
+    furinho. A parte da barra à direita da haste encurta (até 35%) até a ponta ficar a 0,3 traço dela."""
+    from .geom import flatten_prims
+    for name in ("f",):
+        r = rec.get(name)
+        if r is None:
+            continue
+        for mi, w in enumerate(masters):
+            if w <= 400:
+                continue
+            cs = r["contours"][mi]
+            if len(cs) < 2:
+                continue
+            Te = T_master(w) + density_delta(w)
+
+            def dsl(P):
+                P = np.asarray(P, float).copy()
+                P[:, 0] = P[:, 0] - t * P[:, 1]
+                return P
+
+            corpo = dsl(flatten_prims(cs[0], 16))
+            barra = dsl(flatten_prims(cs[1], 16))
+            bt, bb_ = float(barra[:, 1].max()), float(barra[:, 1].min())
+            abaixo = corpo[(corpo[:, 1] < bb_ - 5) & (corpo[:, 1] > bb_ - 200)]
+            if not len(abaixo):
+                continue
+            haste_d = float(abaixo[:, 0].max())          # borda direita da haste logo abaixo da barra
+            gancho = corpo[(corpo[:, 1] > bb_) & (corpo[:, 0] > haste_d + 0.3 * Te)]
+            if not len(gancho):
+                continue
+            clr = 0.3 * Te
+            esc = None
+            for k in np.linspace(1.0, 0.65, 15):
+                B = barra.copy()
+                m_ = B[:, 0] > haste_d
+                B[m_, 0] = haste_d + (B[m_, 0] - haste_d) * k
+                d = np.min(np.hypot(*(B[:, None, :] - gancho[None, :, :]).transpose(2, 0, 1)))
+                if d >= clr:
+                    esc = k
+                    break
+            if esc is None:
+                esc = 0.65
+            if esc >= 0.999:
+                continue
+
+            def mv(q, k=esc, hd=haste_d):
+                x, y = float(q[0]), float(q[1])
+                xd = x - t * y
+                if xd > hd:
+                    xd = hd + (xd - hd) * k
+                return np.array([xd + t * y, y])
+
+            cs = list(cs)
+            cs[1] = [(pr[0],) + tuple(mv(q) for q in pr[1:]) for pr in cs[1]]
+            r["contours"][mi] = cs
+            BARRAS_LOG.append(f"italico/{name}@{w} barra encurtada à direita: {esc:.2f}")
+
+
 
 
 def _close(c):
@@ -668,7 +1025,7 @@ def _close(c):
     return c
 
 
-def _follow_fillers(old, new, fill):
+def _follow_fillers_eixo(old, new, fill):
     """Enchimentos de canto interno (filetes) acompanham os dois traços que os formam: o deslocamento em x
     vem do nó mais próximo cuja normal é horizontal (haste) e o em y do mais próximo de normal vertical (braço)."""
     on, nn, hor = [], [], []
@@ -695,18 +1052,9 @@ def _follow_fillers(old, new, fill):
     return out
 
 
-def _close(c):
-    """Fecha o contorno exatamente quando a ponta final cai a menos de 0,05 un do início."""
-    if not c:
-        return c
-    a, b = np.asarray(c[0][1], float), np.asarray(c[-1][-1], float)
-    if 0 < float(np.hypot(*(a - b))) < 0.05:
-        last = c[-1]
-        c = c[:-1] + [last[:-1] + (a.copy(),)]
-    return c
-
-
 def _follow_fillers(old, new, fill):
+    """Enchimentos acompanham o nó mais próximo do resto do contorno (o comportamento da 0.003; a 0.004 usa
+    _follow_fillers_eixo, que separa os dois eixos)."""
     ref_old = np.array([np.asarray(p[1], float) for i, c in enumerate(old) if i not in fill for p in c])
     ref_new = np.array([np.asarray(p[1], float) for i, c in enumerate(new) if i not in fill for p in c])
     out = list(new)
