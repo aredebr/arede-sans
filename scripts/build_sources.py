@@ -24,10 +24,11 @@ from arede_sans import metrics
 from arede_sans.reference import ref_elements
 from arede_sans.geom import flatten_prims
 from arede_sans import kerning
+from arede_sans import optica
 
 ROOT = Path(__file__).resolve().parent.parent
 GEN = ROOT / "build/gen"
-SRC = ROOT / "sources"
+SRC = Path(os.environ["ARDE_SRC"]) if os.environ.get("ARDE_SRC") else ROOT / "sources"
 VEC = ROOT / "heritage/r13/vetores"
 UPM = 1000
 WNAME = {100: "Thin", 200: "ExtraLight", 300: "Light", 400: "Regular", 500: "Medium", 600: "SemiBold",
@@ -150,6 +151,13 @@ def build_style(style, log):
             E = load_elems(style, alt=fn[:-4])
             rec[gname] = dict(name=gname, cp=None, kind="flat", contours=flat_of(E))
 
+    # ---------------------------------------------------------------- investigação óptica (0.003; inativa sem ARDE_EXP)
+    if optica.active():
+        slant0 = math.tan(math.radians(-italic_angle(rec))) if STYLES[style]["italic"] else 0.0
+        n2c = {v: k for k, v in names.items()}
+        from arede_sans import encontros
+        optica.apply(style, rec, MASTERS, slant0, n2c, log, extra=encontros.hook())
+
     # ---------------------------------------------------------------- métricas dos glifos planos
     # espaçamento óptico (metrics.optical_margins): no itálico a medida é feita no desenho desinclinado
     slant = math.tan(math.radians(-italic_angle(rec))) if STYLES[style]["italic"] else 0.0
@@ -197,6 +205,23 @@ def build_style(style, log):
         base = names[c["base"]]
         marks = [(names[m["cp"]], m["cp"], m["off"]) for m in c["marks"]]
         b = rec[base]
+        mms = b.get("optica", {}).get("mark_maps")
+        xms = b.get("optica", {}).get("xmaps")
+        if mms is not None or xms is not None:    # base transformada (0.003): a marca acompanha o encaixe
+            moved = []
+            for mn_, mcp_, o_ in marks:
+                o2 = []
+                for mi in range(nm):
+                    a_ = MARK_ANCHOR.get(mcp_)
+                    bbm = rec[mn_]["bbox"][mi]
+                    rx, ry = mark_ref(a_, bbm) if a_ and a_ != "horn" else ((bbm[0] + bbm[2]) / 2, (bbm[1] + bbm[3]) / 2)
+                    px, py = o_[mi][0] + rx, o_[mi][1] + ry
+                    qx, qy = mms[mi](px, py) if mms is not None and mms[mi] is not None else (px, py)
+                    if xms is not None and xms[mi] is not None:
+                        qx = xms[mi](qx, qy)
+                    o2.append((o_[mi][0] + qx - px, o_[mi][1] + qy - py))
+                moved.append((mn_, mcp_, o2))
+            marks = moved
         rec[name] = dict(name=name, cp=cp, kind="comp", base=base, adv=list(b["adv"]), bbox=None,
                          comps=[(mn, [(o[mi][0] + b["dx"][mi], o[mi][1]) for mi in range(nm)]) for mn, mcp, o in marks],
                          nfd=[c["base"]] + [m[1] for m in marks])
@@ -472,12 +497,12 @@ def ufo_for(style, rec, anchors, mi, order, features, kern):
     info.styleMapStyleName = ("bold " if w == 700 else "") + ("italic" if st["italic"] else "")
     info.styleMapStyleName = info.styleMapStyleName.strip() or "regular"
     info.unitsPerEm = UPM
-    info.xHeight = 500
+    info.xHeight = int(round(optica.xh()))
     info.capHeight = 700
     info.ascender = 800
     info.descender = -190
     info.versionMajor = 0
-    info.versionMinor = 2
+    info.versionMinor = int(optica.P.get("version", 2))
     info.copyright = "Copyright 2026 The Arede Sans Project Authors"
     info.openTypeNameDesigner = "Arede"
     info.openTypeOS2WeightClass = w
@@ -508,7 +533,7 @@ def ufo_for(style, rec, anchors, mi, order, features, kern):
             continue
         if name in ("space", "nbspace"):
             g = f.newGlyph(name)
-            g.width = SPACE_ADV
+            g.width = round(SPACE_ADV * optica.spacing_factor())
             g.unicodes = [0x20] if name == "space" else [0xA0]
             continue
         r = rec[name]

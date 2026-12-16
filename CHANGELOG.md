@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.003 candidata (investigação óptica, privada, não adotada)
+
+A referência continua sendo a 0.002 (`fonts/variable`, tag `v0.002`). A candidata fica em `fonts/candidata/0.003/` até a apreciação. Relatório: `documentation/investigacao-0.003.md`.
+
+- Quatro experimentos compilados separadamente (romano e itálico, 100 a 900), por operadores paramétricos do build, inativos por padrão: `scripts/arede_sans/optica.py`, `overshoot.py`, `superelipse.py`, `encontros.py`; `scripts/exp.sh` compila variantes em `build/exp/`. Sem `ARDE_EXP` a 0.002 sai idêntica bit a bit.
+- Adotado na candidata: altura-x 540 com metade do crescimento na largura; Regular com haste 64 (100 e 900 iguais); overshoot de 6 (minúsculas) e 8 (capitulares e algarismos); h com o arco do n; m 6% mais largo. Ascendentes em 700, t sobe 20, ganchos de f, g, j, y reduzidos, pingos, acentos e pontuação da zona da altura-x acompanham.
+- Testado e não adotado: superelipse (2% e 4%), contraste mínimo (6% e 10%), alívio genérico dos encontros. Eixo opsz avaliado e não necessário agora.
+- Provas compiladas no Chrome em `provas/0.003/` (experimentos e aplicações reais com a logomarca, contra a 0.002, Source Sans 3, Manrope e Source Serif 4, no mesmo corpo e com altura-x igualada); medidas em `scripts/medir_0003.py`.
+- Candidata: 12 testes passam; Fontbakery 0 FAIL / 0 ERROR; nenhum par A–Z a–z com folga menor que 10 em 400, 700 e 900. A CI compila e verifica a candidata. `scripts/qa.sh` aceita a pasta das fontes.
+- Versão 0.003 na candidata (`head.fontRevision`, nameID 5).
+
 ## 0.002 (refinamento óptico, privado, não publicado)
 
 Preserva os desenhos e a direção artística da R13: nenhum contorno foi alterado. Mudam só espaçamento, kerning e métricas.

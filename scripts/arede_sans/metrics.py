@@ -17,6 +17,9 @@ OPEN = set("rftjJLTFEPR")
 DIAG = set("vwxyzAVWXYZK")
 
 
+from .optica import xh as _xh, spacing_factor as _spf
+_XH = _xh()
+
 def weight_factor(w, style):
     fac = 1.08 if w <= 200 else 1.0 - .12 * max(0, w - 500) / 400
     if style == "italico":
@@ -115,8 +118,8 @@ def profiles(contours, step=10.0):
 
 def zone_for(ymin, ymax):
     """Faixa vertical em que a forma pesa no espaçamento."""
-    if ymax <= 560:
-        return 0.0, 500.0
+    if ymax <= _XH + 60:
+        return 0.0, _XH
     if ymax <= 760 and ymin >= -60:
         return 0.0, 700.0
     top = min(ymax, 700.0)
@@ -205,7 +208,7 @@ OPT = dict(
     ITALIC=float(os.environ.get("ARDE_IT", 0.96)),  # o itálico é espaçado um pouco mais cerrado
 )
 S_OLD = 26.0                                       # margem de haste reta da 0.001 (para escalar o que não é letra)
-LOWER_ZONE = (0.0, 500.0)
+LOWER_ZONE = (0.0, _XH)
 UPPER_ZONE = (0.0, 700.0)
 ZONE_STEP = 10.0
 
@@ -266,6 +269,8 @@ def optical_margins(ch, contours, w, style, t=0.0):
     zone = LOWER_ZONE if base.islower() else UPPER_ZONE
     Wl, Wr, u0, u1 = zone_white(contours, t, zone, OPT["D"])
     S = stem_margin(w, style)
+    if base.islower():
+        S *= _spf()                  # investigação 0.003: margem acompanha a escala da minúscula
     lo = OPT["FLOOR"] * S
     return max(lo, S - OPT["K"] * Wl), max(lo, S - OPT["K"] * Wr), u0, u1
 

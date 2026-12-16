@@ -24,6 +24,10 @@ jobs:
         run: ./scripts/build.sh
       - name: Check fonts (shaping tests and Fontbakery, Google Fonts profile)
         run: ./scripts/qa.sh
+      - name: Build candidate 0.003 (kept apart from the reference fonts)
+        run: ./scripts/candidata.sh
+      - name: Check candidate 0.003
+        run: ./scripts/qa.sh fonts/candidata/0.003
       - name: Upload fonts and report
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -31,4 +35,4 @@ jobs:
           name: arede-sans-fonts
           path: |
             fonts/
-            build/qa/fontbakery.html
+            build/qa/fontbakery*.html
