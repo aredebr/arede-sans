@@ -1,5 +1,8 @@
 # Arede Sans
 
+> [!IMPORTANT]
+> **This repository has moved to [arede-br/arede-fonts](https://github.com/arede-br/arede-fonts/tree/main/families/arede-sans).** New versions, issues and documentation are there. This one stays public, read only, so existing links keep working.
+
 ![Arede Sans: nine weights, roman and italic](documentation/imagens/arede-sans.png)
 
 Arede Sans is an original geometric sans-serif type family with nine weights (Thin 100 to Black 900), roman and italic, drawn for the a.rede brand and released as open source. It covers the Google Fonts Latin Core set plus Kernel, Plus and Vietnamese (Latin only, no Greek or Cyrillic), with a variable `wght` axis, proportional figures by default, tabular figures (`tnum`), slashed zero (`zero`), case-sensitive forms (`case`), ligatures, a stylistic alternate (`ss01`) and Romanian/Moldovan localization (`locl`).
